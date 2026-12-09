@@ -461,6 +461,42 @@ body:not(.role-member) .member-only{display:none!important;}
 .rp-state{font-size:12px;min-width:56px;text-align:right;}
 .rp-note{font-size:12px;color:var(--mt);margin-top:8px;line-height:1.6;}
 @media(max-width:900px){.rp-kpis{grid-template-columns:repeat(2,1fr);}.rp-grid{grid-template-columns:1fr;}}
+.sel-tabs{display:flex;gap:4px;background:var(--bg);border:1px solid var(--br);border-radius:10px;padding:4px;margin-bottom:1rem;}
+.sel-tab{flex:1;padding:8px;border:none;border-radius:7px;background:transparent;color:var(--mt);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;}
+.sel-tab.on{background:var(--bl);color:#fff;}
+.sel-tab.on .cm-count{background:#fff;}
+.sel-card.wide{max-width:760px;}
+.ib-filters{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.ib-filters .cm-chips{margin:0;}
+.ib-item.ib-new{border-color:var(--rdb);box-shadow:0 0 0 2px rgba(252,165,165,.25);}
+.ib-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:8px;}
+.title-pair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;}
+.title-sub{font-size:11px;color:var(--mt);margin-bottom:4px;}
+.title-pair>div{min-width:0;}
+.title-pair input{width:100%;box-sizing:border-box;}
+.title-bar{font-size:20px;color:#CBD5E1;padding-bottom:8px;}
+@media(max-width:600px){.title-pair{grid-template-columns:1fr;}.title-bar{display:none;}}
+.cm-st{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;}
+.cm-st.wait{background:var(--wn);color:var(--wnt);border:1px solid var(--wnb);}
+.cm-st.done{background:var(--gn);color:var(--gnt);border:1px solid var(--gnb);}
+.cm-inline{margin-top:8px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:8px;padding:7px 10px;font-size:12.5px;color:#4C1D95;line-height:1.6;}
+.cm-inline .cm-at{margin-left:4px;}
+.cm-inline-reply{margin-top:4px;color:var(--gnt);}
+tr.has-cm>td{background:#FBFAFF;}
+@keyframes flashbg{0%{background:#FDE68A;}100%{background:transparent;}}
+.flash,.flash>td{animation:flashbg 2.2s ease-out;}
+.hist-summary{font-size:15px!important;}
+.rp-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:13px;color:var(--mt);}
+.detail-table.only-ded tr[data-full="1"]{display:none;}
+.fold-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+details.ev-fold>summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--bld);list-style:none;}
+details.ev-fold>summary::-webkit-details-marker{display:none;}
+details.ev-fold>summary::after{content:" 펼치기 ▾";font-weight:600;color:var(--mt);font-size:11px;}
+details.ev-fold[open]>summary::after{content:" 접기 ▴";}
+details.sec-fold>summary{cursor:pointer;list-style:none;}
+details.sec-fold>summary::-webkit-details-marker{display:none;}
+details.sec-fold>summary::after{content:" ▴ 접기";color:var(--bl);font-size:11px;letter-spacing:0;}
+details.sec-fold:not([open])>summary::after{content:" ▾ 펼치기";}
 .cm-item{background:#fff;border:1px solid var(--br);border-radius:10px;padding:10px 12px;margin-bottom:8px;}
 .cm-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;}
 .cm-tag{background:#F1F5F9;color:#475569;font-weight:700;font-size:11px;padding:2px 8px;border-radius:6px;margin-left:4px;}
@@ -527,11 +563,25 @@ body:not(.role-member) .member-only{display:none!important;}
     <div class="brand-name">성장 코칭 노트</div>
     <div class="brand-sub">CX팀 아이샵케어 · 관리자</div>
   </div>
-  <div class="sel-card">
-    <div class="sel-title">👥 팀원을 선택하세요</div>
-    <div class="sel-sub">구글 시트 '팀원목록' 탭에 추가하면 자동으로 나타나요. (B열 상태가 휴직·퇴사면 아래에 따로 보여요)</div>
-    <div id="unreadWrap"></div>
-    <div id="squadWrap"></div>
+  <div class="sel-card" id="selCard">
+    <div class="sel-tabs">
+      <button class="sel-tab on" id="seltab-members" onclick="switchSelTab('members')">👥 팀원 선택</button>
+      <button class="sel-tab" id="seltab-inbox" onclick="switchSelTab('inbox')">💬 팀원 의견함 <span id="inboxCount"></span></button>
+    </div>
+    <div id="selPane-members">
+      <div class="sel-sub">구글 시트 '팀원목록' 탭에 추가하면 자동으로 나타나요. (B열 상태가 휴직·퇴사면 아래에 따로 보여요)</div>
+      <div id="squadWrap"></div>
+    </div>
+    <div id="selPane-inbox" class="hidden">
+      <div class="ib-filters">
+        <div class="cm-chips" id="ibState"></div>
+        <div style="display:flex;gap:6px;">
+          <select id="ibMember" class="cm-sel" style="width:auto;margin:0;" onchange="renderInbox()"></select>
+          <select id="ibSort" class="cm-sel" style="width:auto;margin:0;" onchange="renderInbox()"><option value="new">최신순</option><option value="old">과거순</option></select>
+        </div>
+      </div>
+      <div id="inboxList"></div>
+    </div>
     <div class="sel-hint">팀원을 선택하면 그 팀원의 성장 기록 화면으로 이동해요 · <button class="login-switch" onclick="logout()">로그아웃</button></div>
   </div>
 </div>
@@ -583,6 +633,7 @@ body:not(.role-member) .member-only{display:none!important;}
       <button class="tab-btn active admin-only" id="tabbtn-new" onclick="switchTab('new')">✏️ 새 성장 기록 작성</button>
       <button class="tab-btn" id="tabbtn-history" onclick="switchTab('history')">📂 성장 히스토리 (<span id="histCount">0</span>)</button>
       <button class="tab-btn" id="tabbtn-report" onclick="switchTab('report')">📈 <span class="member-only">나의 </span>성장 리포트</button>
+      <button class="tab-btn" id="tabbtn-comments" onclick="switchTab('comments')">💬 <span class="admin-only">팀원 의견</span><span class="member-only">나의 의견</span> <span id="cmTabCount"></span></button>
     </div>
 
     <!-- 기록 탭 -->
@@ -607,6 +658,14 @@ body:not(.role-member) .member-only{display:none!important;}
     <!-- 성장 리포트 탭 -->
     <div class="tab-pane" id="tab-report"><div id="reportBody"></div></div>
 
+    <!-- 팀원 의견 탭 -->
+    <div class="tab-pane" id="tab-comments">
+      <div class="card">
+        <div class="card-head"><span class="card-head-title">💬 <span class="admin-only">팀원 의견</span><span class="member-only">나의 의견</span> · 답변</span></div>
+        <div class="card-body"><div id="memberComments"></div></div>
+      </div>
+    </div>
+
     <!-- 새 성장 기록 탭 -->
     <div class="tab-pane active" id="tab-new">
 <div class="new-layout">
@@ -623,16 +682,9 @@ body:not(.role-member) .member-only{display:none!important;}
             <div class="field"><label>작성자 <span style="color:#DC2626;">*</span></label><select id="f-monitor"><option value="">작성자 선택</option></select></div>
           </div>
           <div class="form-grid" style="margin-top:12px;">
-            <div class="field" style="grid-column:1/-1;"><label>한줄 요약 <span style="font-weight:400;color:#94a3b8;text-transform:none;">(예: 설치 일정 안내 | 확인 후 안내 습관화)</span></label><input type="text" id="f-summary" maxlength="80" placeholder="이 기록을 한 줄로 요약해요"/></div>
-            <div class="field"><label>다음 목표</label><input type="text" id="f-goal" maxlength="120" placeholder="예: 거절 전에 사유를 한 문장으로 먼저 설명하기"/></div>
+            <div class="field" style="grid-column:1/-1;"><label>제목</label><input type="text" id="f-summary" maxlength="80"/></div>
+            <div class="field"><label>다음 목표</label><input type="text" id="f-goal" maxlength="120"/></div>
             <div class="field"><label>목표 상태</label><select id="f-goalState"><option value="진행 중">진행 중</option><option value="완료">완료</option><option value="미달성">미달성</option><option value="">선택 안 함</option></select></div>
-          </div>
-          <div class="field" style="margin-top:12px;">
-            <label>📋 이전 기록 불러오기 <span style="font-weight:400;color:#94a3b8;">(점수·메모·코칭 내용을 복사해서 새 기록으로 시작해요)</span></label>
-            <div style="display:flex;gap:8px;">
-              <select id="f-prevRecord" style="flex:1;min-width:0;"><option value="">저장된 기록이 없어요</option></select>
-              <button type="button" class="btn-edit" onclick="loadFromRecord()">불러오기</button>
-            </div>
           </div>
         </div>
       </div>
@@ -737,6 +789,14 @@ try { AUTH = JSON.parse(sessionStorage.getItem("cx_auth") || "null"); } catch(_)
 let ADMINS = ["김유나", "지주영", "유영지", "오해린"];
 const RECORD_TYPES = ["정기 QA", "비정기 QA", "보수교육", "직무 테스트"];
 const SIMPLE_TYPES = ["보수교육", "직무 테스트"];
+/* 기록 유형별 제목 쓰는 법 [형식, 예시] */
+/* 기록 유형별 제목 예시 */
+const TITLE_GUIDE = {
+  "정기 QA":     ["설치 일정 안내 시 확인 후 안내", "고객 요청을 한 번 요약해서 확인한 뒤 안내하기"],
+  "비정기 QA":   ["방문 일정 혼선 클레임",          "불편을 말씀하시면 공감 멘트부터 먼저 하기"],
+  "보수교육":    ["12월 보수교육 · 정산 정책 변경",  "변경된 정산 정책을 상담에서 정확히 안내하기"],
+  "직무 테스트": ["VAN사·카드사 연계 절차 테스트",   "가맹점 해지 예외 조건 다시 학습하기"]
+};
 const isAdmin = () => !!AUTH && AUTH.role === "admin";
 function authPayload() { return AUTH ? { role: AUTH.role, name: AUTH.name || "", code: AUTH.code } : {}; }
 
@@ -982,28 +1042,145 @@ function showSelect() {
     wrap.innerHTML = section("CX팀", active) + (inactive.length ? section("휴직 · 퇴사", inactive) : "");
   }
 
-  const ub = document.getElementById("unreadWrap");
-  const unread = commentsCache.filter(c => !c.read);
-  ub.innerHTML = unread.length ? `
-    <div class="unread-box">
-      <div class="unread-title">💬 확인 안 한 팀원 의견 <span class="cm-count">${unread.length}</span></div>
-      ${unread.slice(0, 8).map(c => `
-        <div class="unread-item" data-name="${esc(c.member)}" data-date="${esc(c.date)}" onclick="openMember(this.dataset.name, this.dataset.date)">
-          <div><b>${esc(c.member)}</b> · ${esc(c.date)} 기록 <span class="cm-tag">${esc(c.type)}</span><span class="unread-at">${esc(c.at)}</span></div>
-          <div class="unread-text">${c.item ? `<span style="color:var(--mt);">[${esc(c.item)}]</span> ` : ""}${esc(c.text)}</div>
-        </div>`).join("")}
-      ${unread.length > 8 ? `<div style="font-size:12px;color:var(--mt);margin-top:6px;">외 ${unread.length - 8}건</div>` : ""}
-    </div>` : "";
+  renderInbox();
 }
 
-async function openMember(name, date) {
+/* ── 팀원 의견함 (관리자) ── */
+let selTab = "members", ibFilter = "unread";
+function switchSelTab(t) {
+  selTab = t;
+  ["members", "inbox"].forEach(k => {
+    document.getElementById("seltab-" + k).classList.toggle("on", k === t);
+    document.getElementById("selPane-" + k).classList.toggle("hidden", k !== t);
+  });
+  document.getElementById("selCard").classList.toggle("wide", t === "inbox");
+  if (t === "inbox") renderInbox();
+}
+
+function ibItemHtml(c, pre, showName) {
+  const rec = historyRowsCache.find(r => (r[2] || "") === c.date && currentMember && currentMember.name === c.member);
+  return `
+    <div class="cm-item ib-item${!isAdmin() || c.read ? "" : " ib-new"}">
+      <div class="cm-head">${replyState(c)}${showName ? `<b style="font-size:13px;">${esc(c.member)}</b><span style="color:var(--mt);">· </span>` : ""}<span style="color:var(--mt);">${esc(c.date)} 기록${rec && rec[COL_SUMMARY] ? " · " + esc(rec[COL_SUMMARY]) : ""}</span>
+        <span class="cm-tag">${esc(c.type)}</span>${c.item ? `<span class="cm-rel">관련 항목: ${esc(c.item)}</span>` : ""}
+        ${isAdmin() && !c.read ? `<span class="badge b-bad">NEW</span>` : ""}<span class="cm-at">${relTime(c.at)}</span></div>
+      <div class="cm-text">${esc(c.text)}</div>
+      ${c.reply ? `<div class="cm-reply"><b>↳ ${esc(c.replier)} 답변</b> <span class="cm-at">${relTime(c.replyAt)}</span><div style="white-space:pre-wrap;">${esc(c.reply)}</div></div>`
+                : (isAdmin() ? "" : `<div style="font-size:12px;color:var(--mt);margin-top:6px;">⏳ 관리자 답변을 기다리고 있어요.</div>`)}
+      ${isAdmin() ? `<div class="cm-reply-form">
+        <select id="${pre}w-${c.id}">${ADMINS.map(a => `<option ${a === c.replier ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
+        <input type="text" id="${pre}t-${c.id}" placeholder="${c.reply ? "답변 고치기…" : "답변 입력…"}" value="${esc(c.reply || "")}"
+          onkeydown="if(event.key==='Enter') this.parentNode.querySelector('.ib-send').click()"/>
+        <button class="btn-edit ib-send" data-id="${esc(c.id)}" data-pre="${pre}" onclick="inboxReply(this)">답변 보내기</button>
+      </div>` : ""}
+      <div class="ib-actions">
+        ${isAdmin() && !c.read ? `<button class="mini-btn" data-id="${esc(c.id)}" onclick="inboxMarkRead(this)">✓ 확인 완료</button>` : ""}
+        <button class="mini-btn" data-name="${esc(c.member)}" data-date="${esc(c.date)}" data-item="${esc(c.item || "")}" onclick="${showName ? "openMember(this.dataset.name, this.dataset.date, this.dataset.item)" : "openRecord(this.dataset.date, this.dataset.item)"}">기록 열기${c.item ? " · " + esc(c.item) : ""} →</button>
+      </div>
+    </div>`;
+}
+
+/* 팀원 화면의 '의견' 탭 — 이 팀원이 남긴 의견을 한곳에 모아 보여줘요 */
+let mcFilter = "all", mcSort = "new";
+function renderMemberComments() {
+  const box = document.getElementById("memberComments"), badge = document.getElementById("cmTabCount");
+  if (!box || !currentMember) return;
+  const all = commentsCache.filter(c => c.member === currentMember.name);
+  const waiting = all.filter(c => !c.reply).length, unread = all.filter(c => !c.read).length;
+  badge.innerHTML = !all.length ? "" : (waiting ? `<span class="cm-count">미답변 ${waiting}</span>` : `<span class="cm-count soft">${all.length}</span>`);
+
+  let list = all;
+  if (mcFilter === "wait") list = list.filter(c => !c.reply);
+  if (mcFilter === "done") list = list.filter(c => c.reply);
+  list = sortComments(list, mcSort);
+
+  const F = [["all", "전체", all.length], ["wait", "미답변", waiting], ["done", "답변 완료", all.length - waiting]];
+  const bar = `<div class="ib-filters">
+      <div class="cm-chips">${F.map(([k, l, n]) => `<button type="button" class="cm-chip${mcFilter === k ? " on" : ""}" onclick="mcFilter='${k}';renderMemberComments()">${l} ${n}</button>`).join("")}</div>
+      <select class="cm-sel" style="width:auto;margin:0;" onchange="mcSort=this.value;renderMemberComments()">
+        <option value="new" ${mcSort === "new" ? "selected" : ""}>최신순</option><option value="old" ${mcSort === "old" ? "selected" : ""}>과거순</option></select>
+    </div>`;
+  const tip = isAdmin()
+    ? `<div class="rp-note" style="margin:0 0 10px;">${esc(currentMember.name)}님이 남긴 의견 ${all.length}건 · 미답변 ${waiting}건${unread ? ` · 확인 안 함 ${unread}건` : ""}</div>`
+    : `<div class="rp-note" style="margin:0 0 10px;">새 의견은 <b>성장 히스토리</b>에서 기록을 펼친 뒤 맨 아래 <b>'나의 의견 남기기'</b>에서 남길 수 있어요.</div>`;
+  box.innerHTML = tip + (all.length ? bar : "") + (list.length ? list.map(c => ibItemHtml(c, "mc", false)).join("")
+    : `<div class="history-empty" style="padding:2rem 1rem;">${all.length ? "해당하는 의견이 없어요." : "아직 남긴 의견이 없어요."}</div>`);
+}
+
+function openRecord(date, item) {
+  switchTab("history");
+  const idx = historyRowsCache.findIndex(r => (r[2] || "") === date);
+  if (idx < 0) return;
+  if (!document.getElementById("hdet-" + idx).classList.contains("open")) toggleHist(idx);
+  renderComments(idx);
+  const row = item ? [...document.querySelectorAll(`#hdet-${idx} tr[data-item]`)].find(tr => tr.dataset.item === item) : null;
+  const target = row || document.getElementById("cm-" + idx);
+  setTimeout(() => {
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    target.classList.remove("flash"); void target.offsetWidth; target.classList.add("flash");
+  }, 150);
+}
+
+function renderInbox() {
+  const unread = commentsCache.filter(c => !c.read).length;
+  document.getElementById("inboxCount").innerHTML = unread ? `<span class="cm-count">${unread}</span>` : "";
+  const F = [["unread", "확인 안 함"], ["noreply", "미답변"], ["replied", "답변 완료"], ["all", "전체"]];
+  const cnt = { unread, noreply: commentsCache.filter(c => !c.reply).length, replied: commentsCache.filter(c => c.reply).length, all: commentsCache.length };
+  document.getElementById("ibState").innerHTML = F.map(([k, l]) =>
+    `<button type="button" class="cm-chip${ibFilter === k ? " on" : ""}" onclick="ibFilter='${k}';renderInbox()">${l} ${cnt[k]}</button>`).join("");
+  const msel = document.getElementById("ibMember"), cur = msel.value;
+  const names = [...new Set(commentsCache.map(c => c.member))];
+  msel.innerHTML = `<option value="">팀원 전체</option>` + names.map(n => `<option ${n === cur ? "selected" : ""}>${esc(n)}</option>`).join("");
+
+  let list = sortComments(commentsCache, document.getElementById("ibSort").value);
+  if (ibFilter === "unread") list = list.filter(c => !c.read);
+  if (ibFilter === "noreply") list = list.filter(c => !c.reply);
+  if (ibFilter === "replied") list = list.filter(c => c.reply);
+  if (msel.value) list = list.filter(c => c.member === msel.value);
+
+  const box = document.getElementById("inboxList");
+  if (!list.length) {
+    box.innerHTML = `<div class="history-empty" style="padding:2.5rem 1rem;">${ibFilter === "unread" ? "확인 안 한 의견이 없어요 👏" : "해당하는 의견이 없어요."}</div>`;
+    return;
+  }
+  box.innerHTML = list.map(c => ibItemHtml(c, "ib", true)).join("");
+}
+
+function refreshComments() {
+  if (document.getElementById("appScreen").style.display !== "none" && currentMember) renderAllComments();
+  else showSelect();
+}
+
+async function inboxReply(btn) {
+  const id = btn.dataset.id, pre = btn.dataset.pre || "ib";
+  const text = (document.getElementById(pre + "t-" + id).value || "").trim();
+  if (!text) { showToast("답변 내용을 입력해주세요.", true); return; }
+  btn.disabled = true; btn.textContent = "보내는 중...";
+  try {
+    const res = await apiCall({ action: "reply", id, text, replier: document.getElementById(pre + "w-" + id).value });
+    if (res.status !== "ok") throw new Error(res.message);
+    await loadComments(); refreshComments();
+    showToast("✅ 답변을 남겼어요.", false);
+  } catch(e) {
+    showToast("❌ 답변을 저장하지 못했어요. " + (e.message || ""), true);
+    btn.disabled = false; btn.textContent = "답변 보내기";
+  }
+}
+
+async function inboxMarkRead(btn) {
+  btn.disabled = true;
+  try {
+    const res = await apiCall({ action: "markRead", ids: [btn.dataset.id] });
+    if (res.status !== "ok") throw new Error(res.message);
+    commentsCache.forEach(c => { if (c.id === btn.dataset.id) c.read = true; });
+    refreshComments();
+  } catch(e) { btn.disabled = false; showToast("❌ 처리하지 못했어요.", true); }
+}
+
+async function openMember(name, date, item) {
   const m = allMembers.find(x => x.name === name) || { name, status: "" };
   await enterMember(m);
-  if (date) {
-    switchTab("history");
-    const idx = historyRowsCache.findIndex(r => (r[2] || "") === date);
-    if (idx >= 0) { if (!document.getElementById("hdet-" + idx).classList.contains("open")) toggleHist(idx); setTimeout(() => document.getElementById("cm-" + idx).scrollIntoView({ behavior: "smooth", block: "center" }), 150); }
-  }
+  if (date) openRecord(date, item);
 }
 
 /* ── 뒤로 (관리자: 팀원 선택 / 팀원: 로그아웃) ── */
@@ -1084,11 +1261,15 @@ function histItemHtml(r, idx) {
     deducted.slice(0, 2).map(x => `<span class="badge ${x.score === 0 ? "b-bad" : "b-warn"}">${esc(x.name)}: ${x.score}/${x.max}</span>`).join("");
 
   let lastCat = null;
+  const fullCount = qaVals.filter(x => x.score >= x.max).length;
   const qaRows = simple ? "" : qaVals.map(x => {
     let head = "";
-    if (x.cat !== lastCat) { head = `<tr><td colspan="2" style="font-weight:700;background:#FAFBFC;padding-top:10px;">${esc(x.cat)}</td></tr>`; lastCat = x.cat; }
+    if (x.cat !== lastCat) {
+      const catFull = qaVals.filter(y => y.cat === x.cat).every(y => y.score >= y.max);
+      head = `<tr data-full="${catFull ? 1 : 0}"><td colspan="2" style="font-weight:700;background:#FAFBFC;padding-top:10px;">${esc(x.cat)}</td></tr>`; lastCat = x.cat;
+    }
     const cls = x.score >= x.max ? "dr-ok" : x.score === 0 ? "dr-bad" : "dr-warn";
-    return `${head}<tr><td class="dt-item">${esc(x.name)}</td><td><span class="detail-result ${cls}">${x.score} / ${x.max}</span>${x.memo ? `<div style="margin-top:4px;">${memoViewHtml(x.memo, "app")}</div>` : ""}</td></tr>`;
+    return `${head}<tr data-full="${x.score >= x.max ? 1 : 0}" data-item="${esc(x.name)}"><td class="dt-item">${esc(x.name)}</td><td><span class="detail-result ${cls}">${x.score} / ${x.max}</span>${x.memo ? `<div style="margin-top:4px;">${memoViewHtml(x.memo, "app")}</div>` : ""}<div class="cm-inline-slot"></div></td></tr>`;
   }).join("");
 
   const ukey = r[COL_TOTAL + 4] || r[2] + '_' + idx;
@@ -1119,11 +1300,16 @@ function histItemHtml(r, idx) {
         <div class="detail-view" id="dview-${idx}" style="padding:0 16px 16px;">
           ${simple
             ? `<div class="detail-section"><div class="detail-label">${esc(type)} 점수</div><div class="detail-text"><b style="font-size:18px;color:var(--bld);">${totalDisp}</b> / 100</div></div>`
-            : `<div class="detail-section"><div class="detail-label">QA 점수 (총점 ${totalDisp} / ${QA_MAX_TOTAL} · ${grade.label})</div><table class="detail-table">${qaRows}</table></div>`}
-          ${coaching ? `<div class="detail-section"><div class="detail-label">코칭 결과</div>${coachingHtml(coaching, "app")}</div>` : ""}
+            : `<div class="detail-section"><div class="fold-bar"><div class="detail-label" style="margin:0;">QA 점수 (총점 ${totalDisp} / ${QA_MAX_TOTAL} · ${grade.label}) · 감점 ${QA_ITEMS.length - fullCount}개</div>
+                ${fullCount ? `<button class="mini-btn" onclick="toggleFullRows(this)">만점 항목 ${fullCount}개도 보기 ▾</button>` : ""}</div>
+                <table class="detail-table only-ded">${qaRows}</table>
+                ${fullCount === QA_ITEMS.length ? `<div style="font-size:12px;color:var(--gnt);padding:6px 10px;">25개 항목 모두 만점이에요 👏</div>` : ""}
+                <div class="fold-bar" style="margin-top:6px;justify-content:flex-end;"><button class="mini-btn" onclick="toggleEvidence(this, true)">근거 발화 모두 펼치기</button><button class="mini-btn" onclick="toggleEvidence(this, false)">모두 접기</button></div></div>`}
+          ${coaching ? `<details class="detail-section sec-fold" open><summary class="detail-label">코칭 결과</summary>${coachingHtml(coaching, "app")}</details>` : ""}
           ${feedback ? `<div class="detail-section"><div class="detail-label">추후 피드백 예정</div><div class="detail-text" style="white-space:pre-wrap;">${esc(feedback)}</div></div>` : ""}
           ${note ? `<div class="detail-section"><div class="detail-label">비고</div><div class="detail-text" style="white-space:pre-wrap;">${esc(note)}</div></div>` : ""}
           <div class="detail-section cm-wrap" id="cm-${idx}"></div>
+          <div style="text-align:center;margin-top:10px;"><button class="mini-btn" onclick="foldHist(${idx})">▲ 이 기록 접기</button></div>
         </div>
         <div class="edit-mode" id="emode-${idx}">
           <div class="edit-header">
@@ -1137,8 +1323,8 @@ function histItemHtml(r, idx) {
             <div class="form-grid">
               <div class="field"><label>작성자</label><select id="em-writer-${idx}">${writerOpts}</select></div>
               <div class="field"><label>목표 상태</label><select id="em-gstate-${idx}">${opt(["", "진행 중", "완료", "미달성"], gstate)}</select></div>
-              <div class="field" style="grid-column:1/-1;"><label>한줄 요약</label><input type="text" id="em-summary-${idx}" value="${esc(summary)}"/></div>
-              <div class="field" style="grid-column:1/-1;"><label>다음 목표</label><input type="text" id="em-goal-${idx}" value="${esc(goal)}"/></div>
+              <div class="field" style="grid-column:1/-1;"><label>제목</label><input type="text" id="em-summary-${idx}" maxlength="80" placeholder="예: ${esc(TITLE_GUIDE[type][0])}" value="${esc(summary)}"/></div>
+              <div class="field" style="grid-column:1/-1;"><label>다음 목표</label><input type="text" id="em-goal-${idx}" placeholder="예: ${esc(TITLE_GUIDE[type][1])}" value="${esc(goal)}"/></div>
             </div>
             ${simple ? `<div class="field"><label>${esc(type)} 점수 (0~100)</label><input type="number" min="0" max="100" id="em-total-${idx}" value="${totalDisp}"/></div>` : `
             <div>
@@ -1168,6 +1354,22 @@ function histItemHtml(r, idx) {
     </div>`;
 }
 
+/* 접기 · 펼치기 */
+function toggleFullRows(btn) {
+  const tbl = btn.closest(".detail-section").querySelector(".detail-table");
+  const hidden = tbl.classList.toggle("only-ded");
+  if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+  btn.textContent = hidden ? btn.dataset.label : "감점 항목만 보기 ▴";
+}
+function toggleEvidence(btn, open) {
+  btn.closest(".detail-section").querySelectorAll("details.ev-fold").forEach(d => d.open = open);
+}
+function foldHist(idx) {
+  const det = document.getElementById("hdet-" + idx);
+  if (det.classList.contains("open")) toggleHist(idx);
+  det.closest(".hist-item").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 /* 목표 상태만 바로 바꾸기 (관리자) */
 async function setGoalState(idx, v) {
   const r = historyRowsCache[idx]; if (!r) return;
@@ -1183,22 +1385,62 @@ async function setGoalState(idx, v) {
 }
 
 /* ── 팀원 의견 · 관리자 답변 ── */
+/* "2026/12/9 오후 10:24:52", "2026. 12. 9. 오후 10:24:52", "2026-12-09 22:24:52" 등을 시간으로 바꿔요 */
+function parseKoTime(str) {
+  const m = String(str || "").match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})\D*?(오전|오후|AM|PM)?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/i);
+  if (!m) return null;
+  let h = Number(m[5]);
+  const ap = (m[4] || "").toUpperCase();
+  if ((ap === "오후" || ap === "PM") && h < 12) h += 12;
+  if ((ap === "오전" || ap === "AM") && h === 12) h = 0;
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), h, Number(m[6]), Number(m[7] || 0));
+}
+function relTime(str) {
+  const d = parseKoTime(str);
+  if (!d) return esc(str || "");
+  const sec = (Date.now() - d.getTime()) / 1000;
+  let t;
+  if (sec < 60) t = "방금 전";
+  else if (sec < 3600) t = Math.floor(sec / 60) + "분 전";
+  else if (sec < 86400) t = Math.floor(sec / 3600) + "시간 전";
+  else if (sec < 86400 * 30) t = Math.floor(sec / 86400) + "일 전";
+  else t = (d.getFullYear() !== new Date().getFullYear() ? d.getFullYear() + "년 " : "") + (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+  return `<span title="${esc(str)}">${t}</span>`;
+}
+const cmTime = c => (parseKoTime(c.at) || new Date(0)).getTime();
+const replyState = c => c.reply ? `<span class="cm-st done">답변 완료</span>` : `<span class="cm-st wait">미답변</span>`;
+function sortComments(list, order) {
+  const idx = new Map(commentsCache.map((c, i) => [c.id, i]));
+  return list.slice().sort((a, b) => ((cmTime(a) - cmTime(b)) || (idx.get(a.id) - idx.get(b.id))) * (order === "old" ? 1 : -1));
+}
+
 const CM_TYPES = ["상황 설명", "다시 검토 요청", "다짐 · 소감"];
-function renderAllComments() { historyRowsCache.forEach((r, idx) => renderComments(idx)); }
+function renderAllComments() { historyRowsCache.forEach((r, idx) => renderComments(idx)); renderMemberComments(); }
 
 function renderComments(idx) {
   const box = document.getElementById("cm-" + idx), badge = document.getElementById("cmb-" + idx);
   const r = historyRowsCache[idx];
   if (!box || !r) return;
-  const list = commentsFor(currentMember.name, r[2] || "");
+  let list = commentsFor(currentMember.name, r[2] || "");
   const unread = list.filter(c => !c.read).length;
   if (badge) badge.innerHTML = list.length ? ` <span class="cm-count${isAdmin() && unread ? "" : " soft"}">💬 ${list.length}${isAdmin() && unread ? " · 새 의견 " + unread : ""}</span>` : "";
 
+  // QA 항목 표에도 "이 항목에 팀원 의견이 있어요" 표시
+  document.querySelectorAll(`#hdet-${idx} tr[data-item]`).forEach(tr => {
+    const mine = list.filter(c => c.item === tr.dataset.item);
+    const slot = tr.querySelector(".cm-inline-slot");
+    if (!slot) return;
+    if (mine.length) tr.dataset.full = "0";                 // 만점 항목이어도 숨기지 않아요
+    tr.classList.toggle("has-cm", mine.length > 0);
+    slot.innerHTML = mine.map(c => `<div class="cm-inline">💬 <b>팀원 의견 · ${esc(c.type)}</b> ${replyState(c)} <span class="cm-at">${relTime(c.at)}</span><div>${esc(c.text)}</div>${c.reply ? `<div class="cm-inline-reply">↳ ${esc(c.replier)}: ${esc(c.reply)}</div>` : ""}</div>`).join("");
+  });
+
+  list = sortComments(list, "old");
   const items = list.map(c => `
     <div class="cm-item">
-      <div class="cm-head"><span class="cm-tag">${esc(c.type)}</span>${c.item ? `<span class="cm-rel">관련 항목: ${esc(c.item)}</span>` : ""}${isAdmin() && !c.read ? `<span class="badge b-bad">NEW</span>` : ""}<span class="cm-at">${esc(c.at)}</span></div>
+      <div class="cm-head">${replyState(c)}<span class="cm-tag">${esc(c.type)}</span>${c.item ? `<span class="cm-rel">관련 항목: ${esc(c.item)}</span>` : ""}${isAdmin() && !c.read ? `<span class="badge b-bad">NEW</span>` : ""}<span class="cm-at">${relTime(c.at)}</span></div>
       <div class="cm-text">${esc(c.text)}</div>
-      ${c.reply ? `<div class="cm-reply"><b>↳ ${esc(c.replier)} 답변</b> <span class="cm-at">${esc(c.replyAt)}</span><div style="white-space:pre-wrap;">${esc(c.reply)}</div></div>` : ""}
+      ${c.reply ? `<div class="cm-reply"><b>↳ ${esc(c.replier)} 답변</b> <span class="cm-at">${relTime(c.replyAt)}</span><div style="white-space:pre-wrap;">${esc(c.reply)}</div></div>` : ""}
       ${isAdmin() ? `
         <div class="cm-reply-form">
           <select id="cmr-who-${c.id}">${ADMINS.map(a => `<option ${a === c.replier ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
@@ -1242,7 +1484,7 @@ async function sendComment(idx, btn) {
     const res = await apiCall({ action: "comment", date: r[2] || "", type: on ? on.textContent : CM_TYPES[0], item: item ? item.value : "", text });
     if (res.status !== "ok") { if (res.auth === false) { showLock(res.message); return; } throw new Error(res.message); }
     await loadComments();
-    renderComments(idx);
+    renderAllComments();
     showToast("💬 의견을 보냈어요. 관리자가 확인 후 답변해 드려요.", false);
   } catch(e) {
     showToast("❌ 의견을 보내지 못했어요. " + (e.message || ""), true);
@@ -1260,7 +1502,7 @@ async function sendReply(btn) {
     const res = await apiCall({ action: "reply", id, text, replier });
     if (res.status !== "ok") throw new Error(res.message);
     await loadComments();
-    renderComments(idx);
+    renderAllComments();
     showToast("✅ 답변을 남겼어요.", false);
   } catch(e) {
     showToast("❌ 답변을 저장하지 못했어요. " + (e.message || ""), true);
@@ -1276,7 +1518,7 @@ async function markCommentsRead(idx) {
   if (!ids.length) return;
   try {
     const res = await apiCall({ action: "markRead", ids });
-    if (res.status === "ok") { commentsCache.forEach(c => { if (ids.includes(c.id)) c.read = true; }); setTimeout(() => renderComments(idx), 4000); }
+    if (res.status === "ok") { commentsCache.forEach(c => { if (ids.includes(c.id)) c.read = true; }); renderMemberComments(); setTimeout(() => renderComments(idx), 4000); }
   } catch(_) {}
 }
 
@@ -1342,7 +1584,11 @@ async function saveRecord() {
 
 /* 기록 유형에 따라 입력 화면 바꾸기 — 보수교육·직무 테스트는 점수만 */
 function onTypeChange() {
-  const simple = SIMPLE_TYPES.includes(document.getElementById("f-type").value);
+  const type = document.getElementById("f-type").value;
+  const simple = SIMPLE_TYPES.includes(type);
+  const g = TITLE_GUIDE[type] || TITLE_GUIDE["정기 QA"];
+  document.getElementById("f-summary").placeholder = "예: " + g[0];
+  document.getElementById("f-goal").placeholder = "예: " + g[1];
   document.getElementById("qaCard").classList.toggle("hidden", simple);
   document.getElementById("simpleCard").classList.toggle("hidden", !simple);
   document.getElementById("coachField").classList.toggle("hidden", simple);
@@ -1448,10 +1694,12 @@ function renderReport() {
   const goals = all.filter(r => (r[COL_GOAL] || "").trim());
   const done = goals.filter(r => r[COL_GSTATE] === "완료").length, doing = goals.filter(r => r[COL_GSTATE] === "진행 중").length;
   const kpi = (l, v, s) => `<div class="rp-kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
-  let html = `<div class="rp-kpis">
+  let html = `<div class="rp-toolbar"><span>${esc(currentMember.name)} 매니저의 성장 기록 ${all.length}건 · ${esc(all[0][2] || "")} ~ ${esc(all[all.length - 1][2] || "")}</span>
+    <button class="btn-edit" onclick="downloadReportPdf(this)">📘 성장 리포트 PDF 저장</button></div>
+  <div class="rp-kpis">
     ${kpi("정기 QA 평균", avgAll === null ? "-" : `${avgAll.toFixed(1)} <small>점</small>`, avg3 === null ? "정기 QA 기록이 아직 없어요" : `최근 ${Math.min(3, regTotals.length)}회 평균 ${avg3.toFixed(1)}점`)}
     ${kpi("첫 기록 대비", firstQa && latestQa && firstQa !== latestQa ? (() => { const d = recTotal(latestQa) - recTotal(firstQa); return `<span class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : ""}${d}</span> <small>점</small>`; })() : "-",
-          firstQa ? `${recTotal(firstQa)}점 → ${recTotal(latestQa)}점 (${qaGrade(recTotal(firstQa)).label} → ${qaGrade(recTotal(latestQa)).label})` : "QA 기록이 아직 없어요")}
+          !firstQa ? "QA 기록이 아직 없어요" : firstQa === latestQa ? "QA 기록이 2회 이상 쌓이면 보여요" : `${recTotal(firstQa)}점 → ${recTotal(latestQa)}점 (${qaGrade(recTotal(firstQa)).label} → ${qaGrade(recTotal(latestQa)).label})`)}
     ${kpi("코칭 목표 완료", goals.length ? `${done} / ${goals.length} <small>건</small>` : "-", goals.length ? (doing ? `${doing}건 진행 중` : "진행 중인 목표 없음") : "등록된 목표가 없어요")}
     ${kpi("교육 · 테스트", `${simple.length} <small>건</small>`, simple.length ? simple.slice(-2).map(r => `${recType(r)} ${recTotal(r)}점`).join(" · ") : "아직 없어요")}
   </div>`;
@@ -1901,10 +2149,13 @@ function memoViewHtml(memo, mode) {
   let h = "";
   if (p.reason) h += `<div style="${base}white-space:pre-wrap;">${esc(p.reason)}</div>`;
   if (p.quotes.length) {
-    h += `<div style="margin-top:${p.reason ? 10 : 0}px;font-size:${pdf ? 11 : 12}px;font-weight:700;color:${accent};">${pdf ? "" : "📍 "}통화 구간 ${esc(p.range || "-")} · 근거 발화 ${p.quotes.length}건</div>`;
-    h += p.quotes.map(q =>
+    const head = `${pdf ? "" : "📍 "}통화 구간 ${esc(p.range || "-")} · 근거 발화 ${p.quotes.length}건`;
+    const lines = p.quotes.map(q =>
       `<div style="${base}margin-top:4px;padding-left:8px;border-left:2px solid #DCEEF9;"><b style="color:${accent};">${esc(q.time)}</b> ${q.speaker ? `<b>${esc(q.speaker)}</b> ` : ""}${esc(q.text)}${q.warn ? ` <span style="color:#B45309;">${esc(q.warn)}</span>` : ""}</div>`
     ).join("");
+    h += pdf
+      ? `<div style="margin-top:${p.reason ? 10 : 0}px;font-size:11px;font-weight:700;color:${accent};">${head}</div>${lines}`
+      : `<details class="ev-fold" style="margin-top:${p.reason ? 8 : 0}px;"><summary>${head}</summary>${lines}</details>`;
   }
   if (p.extra) h += `<div style="${base}margin-top:8px;white-space:pre-wrap;">${esc(p.extra)}</div>`;
   return h;
@@ -2639,6 +2890,84 @@ async function downloadPdf(idx, e) {
     showToast("❌ PDF 생성에 실패했어요.", true);
   } finally {
     document.body.removeChild(overlay);
+  }
+}
+
+/* ── 성장 리포트 PDF — 화면의 리포트를 A4 페이지로 나눠 저장 (그래프는 이미지로 바꿔서 넣어요) ── */
+function svgToImg(svg) {
+  return new Promise(resolve => {
+    const vb = (svg.getAttribute("viewBox") || "0 0 500 300").split(/\s+/).map(Number);
+    const w = vb[2], h = vb[3];
+    const clone = svg.cloneNode(true);
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    clone.setAttribute("width", w); clone.setAttribute("height", h);
+    clone.setAttribute("font-family", "'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif");
+    const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = w * 2; c.height = h * 2;
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      const out = document.createElement("img"); out.src = c.toDataURL("image/png");
+      out.style.cssText = `width:100%;max-width:${w}px;display:block;margin:0 auto;`;
+      resolve(out);
+    };
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+}
+
+async function downloadReportPdf(btn) {
+  if (typeof html2pdf === "undefined") { showToast("❌ PDF 생성 라이브러리를 불러오지 못했어요.", true); return; }
+  if (!historyRowsCache.length) { showToast("기록이 없어서 리포트를 만들 수 없어요.", true); return; }
+  const old = btn.textContent; btn.disabled = true; btn.textContent = "PDF 만드는 중...";
+  const W = 718, LIMIT = 1010;
+  const overlay = document.createElement("div");
+  overlay.style.cssText = "position:fixed;inset:0;background:#fff;z-index:99999;overflow:auto;padding:20px;";
+  const stage = document.createElement("div");
+  overlay.appendChild(stage); document.body.appendChild(overlay);
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const src = document.getElementById("reportBody");
+    const today = new Date(); const ymd = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+    const blocks = [{ type: "html", html: `
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #DCEEF9;padding-bottom:14px;margin-bottom:16px;">
+        <div>
+          <div style="font-size:20px;font-weight:700;">성장 리포트</div>
+          <div style="font-size:13px;color:#64748B;margin-top:4px;">${esc(currentMember.name)} 매니저 | CX팀 · 출력일 ${ymd}</div>
+          <div style="font-size:12px;color:#64748B;margin-top:4px;">${document.getElementById("heroTrend").textContent}</div>
+          ${document.getElementById("heroGoal").textContent ? `<div style="display:inline-block;margin-top:8px;background:#FFFBEB;color:#92400E;border:1px solid #FCD34D;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;">${esc(document.getElementById("heroGoal").textContent)}</div>` : ""}
+        </div>
+        <div style="text-align:right;color:#2E6088;">${document.getElementById("heroScore").innerHTML.replace(/hs-diff up/g, "").replace(/hs-diff dn/g, "")}</div>
+      </div>` }];
+    const kpis = src.querySelector(".rp-kpis");
+    if (kpis) blocks.push({ type: "html", html: `<div class="rp-kpis" style="grid-template-columns:repeat(4,1fr);gap:8px;">${kpis.innerHTML}</div>` });
+    const cards = [...src.querySelectorAll(".rp-grid .card")];
+    // 카드마다 SVG 그래프를 이미지로 바꾼 사본을 만들어요
+    for (const card of cards) {
+      const copy = card.cloneNode(true);
+      const svgs = [...card.querySelectorAll("svg")], targets = [...copy.querySelectorAll("svg")];
+      for (let k = 0; k < svgs.length; k++) { const im = await svgToImg(svgs[k]); if (im) targets[k].replaceWith(im); }
+      const holder = document.createElement("div"); holder.appendChild(copy);
+      blocks.push({ type: "html", html: `<div style="margin-bottom:12px;">${holder.innerHTML}</div>` });
+    }
+    const pages = paginateReport(blocks, stage, W, LIMIT);
+    pages.forEach(pg => pg.querySelectorAll(".rp-kpi .v").forEach(v => v.style.fontSize = "20px"));
+    await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+    const opt = { margin: 10, image: { type: "jpeg", quality: 0.98 }, html2canvas: { scale: 2, backgroundColor: "#ffffff" }, jsPDF: { unit: "mm", format: "a4", orientation: "portrait" } };
+    const pdf = await html2pdf().set(opt).from(pages[0]).toPdf().get("pdf");
+    for (let k = 1; k < pages.length; k++) {
+      const canvas = await html2pdf().set(opt).from(pages[k]).toCanvas().get("canvas");
+      let w = 190, h = canvas.height * w / canvas.width;
+      if (h > 277) { w = w * 277 / h; h = 277; }
+      pdf.addPage(); pdf.addImage(canvas.toDataURL("image/jpeg", 0.98), "JPEG", 10, 10, w, h);
+    }
+    pdf.save(`성장리포트_${currentMember.name}_${ymd}.pdf`);
+  } catch (err) {
+    console.error(err);
+    showToast("❌ PDF 생성에 실패했어요.", true);
+  } finally {
+    document.body.removeChild(overlay);
+    btn.disabled = false; btn.textContent = old;
   }
 }
 
