@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>상담사 모니터링·코칭 관리 | CX팀 아이샵케어</title>
+<title>성장 코칭 노트</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"/>
@@ -407,6 +407,79 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
   .mon-table .col-det,.mon-table thead th:last-child{display:none;}
   .member-grid{grid-template-columns:repeat(2,1fr);}
 }
+/* ── 성장 코칭 노트: 로그인 · 권한 · 리포트 · 의견 ── */
+.login-lbl{font-size:12px;font-weight:600;color:#64748B;margin:0 0 5px;}
+.login-inp{width:100%;padding:11px 14px;border:1.5px solid #E2E8F0;border-radius:8px;font-size:15px;font-family:inherit;outline:none;margin-bottom:12px;}
+.login-inp:focus{border-color:#3E749F;box-shadow:0 0 0 3px rgba(62,116,159,.1);}
+.login-switch{background:none;border:none;color:#2E6088;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;padding:4px;}
+body:not(.role-admin) .admin-only{display:none!important;}
+body:not(.role-member) .member-only{display:none!important;}
+.form-grid-3{grid-template-columns:repeat(3,1fr);}
+@media(max-width:600px){.form-grid-3{grid-template-columns:1fr;}}
+@media(min-width:1180px){.new-layout.no-side{grid-template-columns:minmax(0,1fr);}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100001;margin:0;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(15,23,42,.15);}
+.member-btn{position:relative;}
+.cm-count{display:inline-block;background:var(--rd);color:var(--rdt);border:1px solid var(--rdb);font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;}
+.cm-count.soft{background:var(--bll);color:var(--bld);border-color:var(--blb);}
+.unread-box{background:var(--bll);border:1px solid var(--blb);border-radius:12px;padding:12px 14px;margin-bottom:1.5rem;text-align:left;}
+.unread-title{font-size:13px;font-weight:700;color:var(--bld);margin-bottom:6px;}
+.unread-item{padding:8px 4px;border-top:1px solid var(--blb);cursor:pointer;font-size:13px;}
+.unread-item:hover{background:#fff;}
+.unread-at{float:right;font-size:11px;color:var(--mt);}
+.unread-text{color:var(--tx);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hero-score{margin-left:auto;text-align:right;color:#fff;}
+.hs-num{font-size:34px;font-weight:800;line-height:1;}
+.hs-num span{font-size:15px;font-weight:500;opacity:.8;}
+.hs-diff{font-size:12px;font-weight:700;margin-left:4px;}
+.hs-diff.up{color:#BBF7D0;} .hs-diff.dn{color:#FECACA;}
+.hs-date{font-size:11px;opacity:.75;margin-top:3px;}
+.hero-meta b{color:#fff;}
+.hero-goal{display:inline-block;margin-top:8px;background:#FFFBEB;color:#92400E;border:1px solid #FCD34D;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;}
+.hist-summary{font-size:14px;font-weight:600;color:var(--tx);}
+.hist-goal{font-size:12.5px;color:var(--tx);}
+.hist-goal b{color:#B45309;margin-right:4px;}
+.goal-quick{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--bld);margin-right:auto;}
+.goal-quick select{padding:4px 8px;border:1.5px solid var(--blb);border-radius:7px;font-family:inherit;font-size:12px;}
+.rp-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1.25rem;}
+.rp-kpi{background:#fff;border:1px solid var(--br);border-radius:var(--r);padding:14px 16px;}
+.rp-kpi .l{font-size:12px;color:var(--mt);} .rp-kpi .v{font-size:24px;font-weight:800;margin-top:2px;}
+.rp-kpi .v small{font-size:13px;font-weight:600;color:var(--mt);} .rp-kpi .s{font-size:12px;color:var(--mt);}
+.rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.rp-grid .card{margin-bottom:12px;}
+.rp-lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mt);margin-bottom:4px;}
+.rp-lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;}
+.rp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.rp-table td,.rp-table th{padding:7px 6px;border-bottom:1px solid #F1F5F9;text-align:left;}
+.rp-table th{color:var(--mt);font-weight:600;font-size:12px;}
+.rp-bar{height:8px;border-radius:9px;background:#EEF2F6;position:relative;width:140px;max-width:100%;}
+.rp-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;}
+.up{color:var(--gnt);font-weight:700;} .dn{color:var(--rdt);font-weight:700;}
+.rp-rep{list-style:none;padding:0;margin:0;}
+.rp-rep li{padding:9px 0;border-bottom:1px solid #F1F5F9;display:flex;gap:8px;align-items:center;font-size:13px;}
+.rp-dots{display:flex;gap:3px;margin-left:auto;}
+.rp-dots span{width:15px;height:15px;border-radius:4px;font-size:9px;color:#fff;text-align:center;line-height:15px;}
+.rp-state{font-size:12px;min-width:56px;text-align:right;}
+.rp-note{font-size:12px;color:var(--mt);margin-top:8px;line-height:1.6;}
+@media(max-width:900px){.rp-kpis{grid-template-columns:repeat(2,1fr);}.rp-grid{grid-template-columns:1fr;}}
+.cm-item{background:#fff;border:1px solid var(--br);border-radius:10px;padding:10px 12px;margin-bottom:8px;}
+.cm-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;}
+.cm-tag{background:#F1F5F9;color:#475569;font-weight:700;font-size:11px;padding:2px 8px;border-radius:6px;margin-left:4px;}
+.cm-rel{color:var(--mt);}
+.cm-at{margin-left:auto;color:var(--mt);font-size:11px;}
+.cm-text{font-size:13px;margin-top:6px;white-space:pre-wrap;line-height:1.6;}
+.cm-reply{background:var(--gn);color:var(--gnt);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13px;}
+.cm-reply .cm-at{margin-left:6px;}
+.cm-reply-form{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.cm-reply-form select,.cm-reply-form input{padding:6px 9px;border:1.5px solid var(--br);border-radius:7px;font-family:inherit;font-size:12.5px;}
+.cm-reply-form input{flex:1;min-width:160px;}
+.cm-form{background:var(--bll);border:1.5px solid var(--blb);border-radius:12px;padding:12px 14px;margin-top:6px;}
+.cm-form-title{font-size:13px;font-weight:700;color:var(--bld);margin-bottom:8px;}
+.cm-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.cm-chip{padding:5px 12px;border:1px solid var(--br);background:#fff;color:var(--mt);border-radius:999px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;}
+.cm-chip.on{background:var(--bl);border-color:var(--bl);color:#fff;}
+.cm-sel{width:100%;padding:7px 10px;border:1.5px solid var(--br);border-radius:8px;font-family:inherit;font-size:13px;margin-bottom:8px;background:#fff;}
+.cm-form .text-area{min-height:80px;}
+.cm-form-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;font-size:11.5px;color:var(--mt);}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
 </head>
@@ -419,39 +492,47 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
 </div>
 
 
-<!-- 암호 화면 -->
+<!-- 로그인 화면 -->
 <div id="lockScreen" style="min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2rem;background:linear-gradient(160deg,#F7FBFE 0%,#F5F9FD 55%,#F8FAFC 100%);padding:2rem;">
   <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;">
-    <div style="width:60px;height:60px;background:#3E749F;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:27px;">🎧</div>
-    <div style="font-size:22px;font-weight:700;color:#0F172A;letter-spacing:-.03em;">상담사 모니터링 · 코칭 관리</div>
-    <div style="font-size:14px;color:#64748B;">CX팀 아이샵케어 · 관리자 전용</div>
+    <div style="width:60px;height:60px;background:#3E749F;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:27px;">🌱</div>
+    <div style="font-size:22px;font-weight:700;color:#0F172A;letter-spacing:-.03em;">성장 코칭 노트</div>
+    <div style="font-size:14px;color:#64748B;">CX팀 아이샵케어</div>
   </div>
   <div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:2rem 2.25rem;width:100%;max-width:380px;box-shadow:0 4px 24px rgba(0,0,0,.06);">
-    <div style="font-size:16px;font-weight:700;color:#0F172A;margin-bottom:4px;">🔒 접근 암호 입력</div>
-    <div style="font-size:13px;color:#64748B;margin-bottom:1.5rem;">관리자만 접근할 수 있어요.</div>
-    <input type="password" id="lockInput" placeholder="암호를 입력하세요"
-      style="width:100%;padding:11px 14px;border:1.5px solid #E2E8F0;border-radius:8px;font-size:15px;font-family:inherit;outline:none;margin-bottom:10px;"
+    <div id="loginTitle" style="font-size:16px;font-weight:700;color:#0F172A;margin-bottom:4px;">🌱 팀원 로그인</div>
+    <div id="loginSub" style="font-size:13px;color:#64748B;margin-bottom:1.25rem;"></div>
+    <div id="loginNameWrap">
+      <div class="login-lbl">이름</div>
+      <input type="text" id="loginName" class="login-inp" placeholder="이름 (예: 홍길동)" autocomplete="username"
+        onkeydown="if(event.key==='Enter') document.getElementById('lockInput').focus()"/>
+    </div>
+    <div class="login-lbl">비밀번호</div>
+    <input type="password" id="lockInput" class="login-inp" placeholder="비밀번호를 입력하세요" autocomplete="current-password"
       onkeydown="if(event.key==='Enter') checkLock()"/>
     <button onclick="checkLock()"
-      style="width:100%;padding:12px;background:#3E749F;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;">
-      입장하기
+      style="width:100%;padding:12px;background:#3E749F;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:4px;">
+      들어가기
     </button>
     <div id="lockErr" style="font-size:13px;color:#991B1B;margin-top:8px;min-height:20px;"></div>
+    <div style="text-align:center;margin-top:4px;"><button id="loginSwitch" class="login-switch" onclick="setLoginMode(loginMode === 'member' ? 'admin' : 'member')">관리자 로그인 →</button></div>
   </div>
+  <div style="font-size:12px;color:#94A3B8;text-align:center;line-height:1.7;">팀원: 본인 성장 기록만 볼 수 있어요 (의견 남기기 가능)<br>관리자: 전체 팀원 기록 작성 · 수정</div>
 </div>
 
 <!-- 팀원 선택 -->
 <div id="selectScreen" class="hidden">
   <div class="brand">
-    <div class="brand-mark">🎧</div>
-    <div class="brand-name">상담사 모니터링 · 코칭 관리</div>
-    <div class="brand-sub">CX팀 아이샵케어</div>
+    <div class="brand-mark">🌱</div>
+    <div class="brand-name">성장 코칭 노트</div>
+    <div class="brand-sub">CX팀 아이샵케어 · 관리자</div>
   </div>
   <div class="sel-card">
     <div class="sel-title">👥 팀원을 선택하세요</div>
-    <div class="sel-sub">스쿼드별로 구분돼요. Google Sheets에 추가하면 자동으로 나타나요.</div>
+    <div class="sel-sub">구글 시트 '팀원목록' 탭에 추가하면 자동으로 나타나요. (B열 상태가 휴직·퇴사면 아래에 따로 보여요)</div>
+    <div id="unreadWrap"></div>
     <div id="squadWrap"></div>
-    <div class="sel-hint">팀원 선택 시 해당 팀원 전용 코칭 시트로 이동해요</div>
+    <div class="sel-hint">팀원을 선택하면 그 팀원의 성장 기록 화면으로 이동해요 · <button class="login-switch" onclick="logout()">로그아웃</button></div>
   </div>
 </div>
 
@@ -459,16 +540,18 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
 <div id="appScreen">
   <div class="topbar">
     <div class="topbar-left">
-      <div class="topbar-icon">🎧</div>
-      <span class="topbar-title">모니터링 · 코칭</span>
+      <div class="topbar-icon">🌱</div>
+      <span class="topbar-title">성장 코칭 노트</span>
       <span class="topbar-tag">CX팀 아이샵케어</span>
+      <span class="topbar-tag member-only">팀원 화면 · 읽기 전용</span>
     </div>
-    <button class="back-btn" onclick="goSelect()">← 팀원 선택</button>
+    <button class="back-btn admin-only" onclick="goSelect()">← 팀원 선택</button>
+    <button class="back-btn member-only" onclick="logout()">로그아웃</button>
   </div>
 
   <div class="app-layout">
     <!-- 임시저장 사이드바 -->
-    <div class="draft-sidebar" id="draftSidebar">
+    <div class="draft-sidebar admin-only" id="draftSidebar">
       <div class="sb-inner">
         <div class="sb-title">
           💾 임시저장
@@ -486,25 +569,27 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
       <div>
         <div class="hero-name" id="heroName">-</div>
         <div class="hero-meta">
-          <span class="hero-squad-badge" id="heroSquad">-</span>
+          <span class="hero-squad-badge" id="heroSquad" style="display:none;"></span>
+          <span>누적 성장 기록 <b id="statCount">0</b>회</span>
+          <span id="heroTrend"></span>
         </div>
+        <div id="heroGoal"></div>
       </div>
-      <div class="hero-stats">
-        <div class="stat"><div class="stat-num" id="statCount">0</div><div class="stat-lbl">총 코칭</div></div>
-      </div>
+      <div class="hero-score" id="heroScore"></div>
     </div>
 
     <!-- 탭 -->
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('new', this)">✏️ 새 코칭 입력</button>
-      <button class="tab-btn" onclick="switchTab('history', this)">📂 코칭 기록</button>
+      <button class="tab-btn active admin-only" id="tabbtn-new" onclick="switchTab('new')">✏️ 새 성장 기록 작성</button>
+      <button class="tab-btn" id="tabbtn-history" onclick="switchTab('history')">📂 성장 히스토리 (<span id="histCount">0</span>)</button>
+      <button class="tab-btn" id="tabbtn-report" onclick="switchTab('report')">📈 <span class="member-only">나의 </span>성장 리포트</button>
     </div>
 
     <!-- 기록 탭 -->
     <div class="tab-pane" id="tab-history">
       <div class="card">
         <div class="card-head" style="display:flex;align-items:center;justify-content:space-between;">
-          <span class="card-head-title">📂 코칭 기록</span>
+          <span class="card-head-title">📂 성장 히스토리</span>
           <div style="display:flex;align-items:center;gap:8px;">
             <div id="filterBadge" style="display:none;background:rgba(255,255,255,.25);color:#fff;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;align-items:center;gap:5px;cursor:pointer;" onclick="clearDateFilter()">
               <span id="filterLabel"></span> ✕
@@ -519,7 +604,10 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
       </div>
     </div>
 
-    <!-- 새 코칭 탭 -->
+    <!-- 성장 리포트 탭 -->
+    <div class="tab-pane" id="tab-report"><div id="reportBody"></div></div>
+
+    <!-- 새 성장 기록 탭 -->
     <div class="tab-pane active" id="tab-new">
 <div class="new-layout">
 <div class="new-main">
@@ -528,9 +616,16 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
       <div class="card">
         <div class="card-head"><span class="card-head-title">👤 기본 정보</span></div>
         <div class="card-body">
-          <div class="form-grid">
-            <div class="field"><label>평가 작성 일자</label><input type="date" id="f-date"/></div>
-            <div class="field"><label>모니터링 진행자</label><input type="text" id="f-monitor" placeholder="진행자 이름"/></div>
+          <div class="form-grid form-grid-3">
+            <div class="field"><label>작성 일자</label><input type="date" id="f-date"/></div>
+            <div class="field"><label>기록 유형</label><select id="f-type" onchange="onTypeChange()">
+              <option>정기 QA</option><option>비정기 QA</option><option>보수교육</option><option>직무 테스트</option></select></div>
+            <div class="field"><label>작성자 <span style="color:#DC2626;">*</span></label><select id="f-monitor"><option value="">작성자 선택</option></select></div>
+          </div>
+          <div class="form-grid" style="margin-top:12px;">
+            <div class="field" style="grid-column:1/-1;"><label>한줄 요약 <span style="font-weight:400;color:#94a3b8;text-transform:none;">(예: 설치 일정 안내 | 확인 후 안내 습관화)</span></label><input type="text" id="f-summary" maxlength="80" placeholder="이 기록을 한 줄로 요약해요"/></div>
+            <div class="field"><label>다음 목표</label><input type="text" id="f-goal" maxlength="120" placeholder="예: 거절 전에 사유를 한 문장으로 먼저 설명하기"/></div>
+            <div class="field"><label>목표 상태</label><select id="f-goalState"><option value="진행 중">진행 중</option><option value="완료">완료</option><option value="미달성">미달성</option><option value="">선택 안 함</option></select></div>
           </div>
           <div class="field" style="margin-top:12px;">
             <label>📋 이전 기록 불러오기 <span style="font-weight:400;color:#94a3b8;">(점수·메모·코칭 내용을 복사해서 새 기록으로 시작해요)</span></label>
@@ -542,10 +637,21 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
         </div>
       </div>
 
-      <!-- QA 평가표 -->
-      <div class="card">
+      <!-- 보수교육·직무 테스트: 점수만 -->
+      <div class="card hidden" id="simpleCard">
+        <div class="card-head"><span class="card-head-title">📝 점수</span></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="field"><label>점수 (0~100)</label><input type="number" id="f-simpleTotal" min="0" max="100" placeholder="예: 80"/></div>
+            <div class="field"><label>&nbsp;</label><div style="font-size:12px;color:var(--mt);line-height:1.6;">보수교육·직무 테스트는 25개 QA 항목 없이 점수만 남겨요. 자세한 내용은 아래 '비고'에 적어주세요.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QA 체크표 -->
+      <div class="card" id="qaCard">
         <div class="card-head" style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="card-head-title">📊 QA 평가</span>
+          <span class="card-head-title">📊 QA 점수</span>
           <label class="guide-toggle"><input type="checkbox" id="qaGuideToggle" checked onchange="toggleQaGuide(this.checked)"/> 채점 기준 보기</label>
         </div>
         <div class="auto-result hidden" id="autoResult" style="margin:12px 14px 0;"></div>
@@ -561,7 +667,7 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
         <div class="card-head"><span class="card-head-title">📈 코칭 결과</span></div>
         <div class="card-body">
           <div style="display:grid;gap:14px;">
-            <div class="field">
+            <div class="field" id="coachField">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><label>코칭 내용</label><button type="button" class="mini-btn" onclick="regenCoaching()">🔄 현재 점수 기준으로 다시 작성</button></div>
               <div id="coachEditor"></div></div>
             <div class="field"><label>추후 피드백 예정</label>
@@ -571,12 +677,11 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
           </div>
           <div class="action-bar">
             <button class="btn-save" id="saveBtn" onclick="saveRecord()">
-              <span id="saveBtnText">💾 Google Sheets에 저장</span>
+              <span id="saveBtnText">💾 성장 기록 저장</span>
             </button>
             <button class="btn-reset" onclick="resetForm()">↺ 초기화</button>
 
           </div>
-          <div class="toast" id="toast"></div>
         </div>
       </div>
 
@@ -585,14 +690,14 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
 <aside class="side-panel" id="sidePanel">
   <div class="side-tabs">
     <button class="side-tab active" id="stab-stt" onclick="switchSide('stt')">🎧 녹취록(STT)</button>
-    <button class="side-tab" id="stab-ref" onclick="switchSide('ref')">📎 QA 세부평가표</button>
+    <button class="side-tab" id="stab-ref" onclick="switchSide('ref')">📎 QA 세부 기준표</button>
   </div>
   <div class="side-body" id="side-stt">
     <input type="file" id="sttFile" accept=".txt,.log,.json,text/plain" onchange="loadStt()" style="font-size:13px;width:100%;"/>
     <div id="sttEmpty" class="stt-note" style="margin-top:12px;">STT 파일(.txt)을 올리면 이곳에 녹취록이 고정돼요. 점수를 입력하는 동안에도 계속 보여요.</div>
     <div id="sttWrap" style="display:none;">
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;">
-        <button class="auto-btn" onclick="runAutoScore()">⚙️ 1차 평가 실행</button>
+        <button class="auto-btn" onclick="runAutoScore()">⚙️ 1차 자동 체크</button>
         <span style="font-size:11px;color:var(--mt);line-height:1.5;flex:1;min-width:140px;">문구·패턴으로 잡히는 항목만 1차 채점하고, 점수와 코칭 내용 초안까지 채워줘요.</span>
       </div>
       <div class="stt-tools">
@@ -614,8 +719,10 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
   </div><!-- /app-layout -->
 </div><!-- /appScreen -->
 
+<div class="toast" id="toast"></div>
+
 <!-- 플로팅 임시저장 버튼 -->
-<div class="float-draft" id="floatDraft">
+<div class="float-draft admin-only" id="floatDraft">
   <button class="float-btn-list" id="floatListBtn" onclick="toggleDraftSidebar()">
     <div class="float-dot"></div>
     <span id="floatDraftCount">임시저장 0개</span>
@@ -624,12 +731,17 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
 </div>
 
 <script>
-let ACCESS_CODE = "";
-try { ACCESS_CODE = sessionStorage.getItem("cx_code") || ""; } catch(_) {}
+/* ── 로그인 상태 (관리자 / 팀원) — 비밀번호 확인은 Apps Script(서버)가 해요 ── */
+let AUTH = null;   // { role: "admin" | "member", name, code }
+try { AUTH = JSON.parse(sessionStorage.getItem("cx_auth") || "null"); } catch(_) { AUTH = null; }
+let ADMINS = ["김유나", "지주영", "유영지", "오해린"];
+const RECORD_TYPES = ["정기 QA", "비정기 QA", "보수교육", "직무 테스트"];
+const SIMPLE_TYPES = ["보수교육", "직무 테스트"];
+const isAdmin = () => !!AUTH && AUTH.role === "admin";
+function authPayload() { return AUTH ? { role: AUTH.role, name: AUTH.name || "", code: AUTH.code } : {}; }
 
-/* Apps Script 호출 (접속 코드는 서버에서 확인해요 — 시트는 계속 비공개) */
 async function apiCall(payload) {
-  const res = await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(Object.assign({ code: ACCESS_CODE }, payload)) });
+  const res = await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(Object.assign(authPayload(), payload)) });
   const text = await res.text();
   let data;
   try { data = JSON.parse(text); } catch(_) { throw new Error("Apps Script 응답이 올바르지 않아요 (새 버전 배포를 확인해주세요)"); }
@@ -637,38 +749,63 @@ async function apiCall(payload) {
 }
 
 function showLock(msg) {
-  ACCESS_CODE = "";
-  try { sessionStorage.removeItem("cx_code"); } catch(_) {}
+  AUTH = null;
+  try { sessionStorage.removeItem("cx_auth"); } catch(_) {}
+  document.body.classList.remove("role-admin", "role-member");
   const ld = document.getElementById("loadingScreen"); if (ld) ld.classList.add("hidden");
   const app = document.getElementById("appScreen"); if (app) app.style.display = "none";
   const sel = document.getElementById("selectScreen"); if (sel) sel.classList.add("hidden");
+  const fd = document.getElementById("floatDraft"); if (fd) fd.classList.remove("visible");
   document.getElementById("lockScreen").style.display = "flex";
   document.getElementById("lockErr").textContent = msg || "";
   document.getElementById("lockInput").value = "";
 }
 
+let loginMode = "member";
+function setLoginMode(mode) {
+  loginMode = mode;
+  document.getElementById("loginNameWrap").style.display = mode === "member" ? "block" : "none";
+  document.getElementById("loginTitle").textContent = mode === "member" ? "🌱 팀원 로그인" : "🔐 관리자 로그인";
+  document.getElementById("loginSub").textContent = mode === "member"
+    ? "이름과 개인 비밀번호를 입력하세요. 본인 기록만 볼 수 있어요."
+    : "관리자 비밀번호만 입력하세요. 작성자는 기록을 저장할 때 선택해요.";
+  document.getElementById("loginSwitch").textContent = mode === "member" ? "관리자 로그인 →" : "← 팀원 로그인";
+  document.getElementById("lockErr").textContent = "";
+  document.getElementById(mode === "member" ? "loginName" : "lockInput").focus();
+}
+
 async function checkLock() {
-  const val = document.getElementById("lockInput").value;
+  const val = document.getElementById("lockInput").value.trim();
+  const name = document.getElementById("loginName").value.trim();
   const err = document.getElementById("lockErr");
-  if (!val) { err.textContent = "암호를 입력해주세요."; return; }
+  if (loginMode === "member" && !name) { err.textContent = "이름을 입력해주세요."; return; }
+  if (!val) { err.textContent = "비밀번호를 입력해주세요."; return; }
   err.textContent = "확인 중...";
-  ACCESS_CODE = val;
+  AUTH = { role: loginMode, name: loginMode === "member" ? name : "", code: val };
   try {
-    const r = await apiCall({ action: "read", kind: "members" });
+    const r = await apiCall({ action: "login" });
     if (r.status === "ok") {
-      try { sessionStorage.setItem("cx_code", val); } catch(_) {}
+      AUTH.name = r.name || AUTH.name;
+      if (Array.isArray(r.admins) && r.admins.length) ADMINS = r.admins;
+      try { sessionStorage.setItem("cx_auth", JSON.stringify(AUTH)); } catch(_) {}
       document.getElementById("lockScreen").style.display = "none";
       err.textContent = "";
-      initAfterAuth(r.values);
+      document.getElementById("lockInput").value = "";
+      initAfterAuth();
     } else {
-      ACCESS_CODE = "";
-      err.textContent = r.auth === false ? "암호가 올바르지 않아요." : (r.message || "확인에 실패했어요.");
+      AUTH = null;
+      err.textContent = r.message || "확인에 실패했어요.";
       document.getElementById("lockInput").value = "";
     }
   } catch(e) {
-    ACCESS_CODE = "";
+    AUTH = null;
     err.textContent = "확인에 실패했어요: " + e.message;
   }
+}
+
+function logout() {
+  try { sessionStorage.removeItem("cx_auth"); } catch(_) {}
+  location.reload();
 }
 
 function normalizeResult(v) {
@@ -726,17 +863,54 @@ let currentMember = null;
 let allMembers    = [];
 let historyRowsCache = [];
 
+/* ── 기록 열 위치 (0부터) ── */
+const COL_TOTAL = 4 + QA_ITEMS.length * 2;          // 54 총점
+const COL_TYPE = COL_TOTAL + 5, COL_SUMMARY = COL_TOTAL + 6, COL_GOAL = COL_TOTAL + 7, COL_GSTATE = COL_TOTAL + 8;
+const recType    = r => RECORD_TYPES.includes(r[COL_TYPE]) ? r[COL_TYPE] : "정기 QA";
+const recSimple  = r => SIMPLE_TYPES.includes(recType(r));
+function recQa(r) {
+  return QA_ITEMS.map((item, i) => {
+    const v = r[4 + i * 2], raw = Number(v);
+    const score = (v === undefined || v === "" || isNaN(raw)) ? item.max : raw;
+    return { ...item, score, memo: r[5 + i * 2] || "" };
+  });
+}
+function recTotal(r) {
+  const t = Number(r[COL_TOTAL]);
+  if (r[COL_TOTAL] !== undefined && r[COL_TOTAL] !== "" && !isNaN(t)) return t;
+  return recSimple(r) ? 0 : recQa(r).reduce((s, x) => s + x.score, 0);
+}
+const TYPE_STYLE = { "정기 QA": ["#E0EFF8", "#2E6088"], "비정기 QA": ["#F5F3FF", "#5B21B6"], "보수교육": ["#FFF7ED", "#9A3412"], "직무 테스트": ["#FFF7ED", "#9A3412"] };
+function typeBadge(t) { const s = TYPE_STYLE[t] || TYPE_STYLE["정기 QA"]; return `<span class="badge" style="background:${s[0]};color:${s[1]};">${esc(t)}</span>`; }
+function goalBadge(st) {
+  if (!st) return "";
+  const m = { "완료": "b-ok", "진행 중": "b-warn", "미달성": "b-bad" }[st] || "b-warn";
+  return `<span class="badge ${m}">🎯 목표 ${esc(st)}</span>`;
+}
+
 /* ── 초기화 ── */
-async function initAfterAuth(preloaded) {
+async function initAfterAuth() {
+  document.body.classList.add(isAdmin() ? "role-admin" : "role-member");
   buildQaBody();
+  fillWriterSelect();
   setToday();
-  const ok = await loadMembers(preloaded);
+  document.getElementById("loadingScreen").classList.remove("hidden");
+  const ok = await loadMembers();
   if (ok === false) return;
-  showSelect();
+  if (isAdmin()) {
+    await loadComments();
+    showSelect();
+  } else {
+    document.getElementById("loadingScreen").classList.add("hidden");
+    const me = allMembers.find(m => m.name === AUTH.name) || { name: AUTH.name, status: "" };
+    await enterMember(me);
+    switchTab("report");
+  }
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  if (ACCESS_CODE) {
+  setLoginMode("member");
+  if (AUTH) {
     document.getElementById("lockScreen").style.display = "none";
     initAfterAuth();
   } else {
@@ -745,20 +919,22 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-/* ── 팀원 목록 로드 (Google Sheets) ── */
-async function loadMembers(preloaded) {
+function fillWriterSelect() {
+  const sel = document.getElementById("f-monitor");
+  if (!sel) return;
+  sel.innerHTML = `<option value="">작성자 선택</option>` + ADMINS.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+}
+
+/* ── 팀원 목록 로드 (A 이름 / B 상태 — 비밀번호는 서버에서만 확인) ── */
+async function loadMembers() {
   try {
-    let values = preloaded;
-    if (!values) {
-      const r = await apiCall({ action: "read", kind: "members" });
-      if (r.status !== "ok") {
-        if (r.auth === false) { showLock("암호를 다시 입력해주세요."); return false; }
-        throw new Error(r.message || "읽기 실패");
-      }
-      values = r.values;
+    const r = await apiCall({ action: "read", kind: "members" });
+    if (r.status !== "ok") {
+      if (r.auth === false) { showLock(r.message || "다시 로그인해주세요."); return false; }
+      throw new Error(r.message || "읽기 실패");
     }
-    allMembers = (values || [])
-      .map(r => ({ name:(r[0]||"").trim(), squad:(r[1]||"").trim() }))
+    allMembers = (r.values || [])
+      .map(x => ({ name: (x[0] || "").trim(), status: (x[1] || "").trim() }))
       .filter(m => m.name);
   } catch(e) {
     allMembers = [];
@@ -766,65 +942,99 @@ async function loadMembers(preloaded) {
   return true;
 }
 
-/* ── 팀원 선택 화면 렌더 ── */
+/* ── 팀원 의견 ── */
+let commentsCache = [];
+async function loadComments() {
+  try {
+    const r = await apiCall({ action: "read", kind: "comments" });
+    if (r.status === "ok") commentsCache = r.values || [];
+    else if (r.auth === false) { showLock(r.message); return false; }
+  } catch(e) { /* 의견을 못 불러와도 나머지 화면은 보여줘요 */ }
+  return true;
+}
+const commentsFor = (name, date) => commentsCache.filter(c => c.member === name && c.date === date);
+
+/* ── 팀원 선택 화면 (관리자) ── */
 function showSelect() {
   document.getElementById("loadingScreen").classList.add("hidden");
-  document.getElementById("selectScreen").classList.remove("hidden");
-
-  const wrap = document.getElementById("squadWrap");
-
-  if (!allMembers.length) {
-    wrap.innerHTML = `<div class="sel-err">⚠️ 팀원 목록을 불러올 수 없어요.<br><small style="opacity:.8;">Apps Script 배포와 암호를 확인해주세요.</small></div>`;
-    return;
-  }
-
-  /* 스쿼드별 그룹핑 — Sheets 순서 유지 */
-  const squads = [...new Set(allMembers.map(m => m.squad))];
-  wrap.innerHTML = squads.map(sq => {
-    const members = allMembers.filter(m => m.squad === sq);
-    return `
-      <div class="squad-section">
-        <div class="squad-header">
-          <span class="squad-label">${sq}</span>
-          <div class="squad-line"></div>
-          <span class="squad-count">${members.length}명</span>
-        </div>
-        <div class="member-grid">
-          ${members.map(m => `
-            <button class="member-btn" onclick="enterMember(allMembers.find(m=>m.name==='${m.name}'))">
-              <span>${m.name}</span>
-            </button>`).join("")}
-        </div>
-      </div>`;
-  }).join("");
-}
-
-/* ── 팀원 선택 화면으로 돌아가기 ── */
-function goSelect() {
   document.getElementById("appScreen").style.display = "none";
   document.getElementById("selectScreen").classList.remove("hidden");
+  const fd = document.getElementById("floatDraft"); if (fd) fd.classList.remove("visible");
+
+  const wrap = document.getElementById("squadWrap");
+  if (!allMembers.length) {
+    wrap.innerHTML = `<div class="sel-err">⚠️ 팀원 목록을 불러올 수 없어요.<br><small style="opacity:.8;">Apps Script 배포와 '팀원목록' 탭을 확인해주세요.</small></div>`;
+  } else {
+    const unreadOf = n => commentsCache.filter(c => c.member === n && !c.read).length;
+    const btn = m => {
+      const u = unreadOf(m.name);
+      return `<button class="member-btn" data-name="${esc(m.name)}" onclick="openMember(this.dataset.name)">
+        <span>${esc(m.name)}${m.status && m.status !== "재직" ? ` <small style="color:var(--mt);">(${esc(m.status)})</small>` : ""}</span>
+        ${u ? `<span class="cm-count">💬 ${u}</span>` : ""}</button>`;
+    };
+    const active = allMembers.filter(m => !m.status || m.status === "재직");
+    const inactive = allMembers.filter(m => m.status && m.status !== "재직");
+    const section = (label, list) => `
+      <div class="squad-section">
+        <div class="squad-header"><span class="squad-label">${label}</span><div class="squad-line"></div><span class="squad-count">${list.length}명</span></div>
+        <div class="member-grid">${list.map(btn).join("")}</div>
+      </div>`;
+    wrap.innerHTML = section("CX팀", active) + (inactive.length ? section("휴직 · 퇴사", inactive) : "");
+  }
+
+  const ub = document.getElementById("unreadWrap");
+  const unread = commentsCache.filter(c => !c.read);
+  ub.innerHTML = unread.length ? `
+    <div class="unread-box">
+      <div class="unread-title">💬 확인 안 한 팀원 의견 <span class="cm-count">${unread.length}</span></div>
+      ${unread.slice(0, 8).map(c => `
+        <div class="unread-item" data-name="${esc(c.member)}" data-date="${esc(c.date)}" onclick="openMember(this.dataset.name, this.dataset.date)">
+          <div><b>${esc(c.member)}</b> · ${esc(c.date)} 기록 <span class="cm-tag">${esc(c.type)}</span><span class="unread-at">${esc(c.at)}</span></div>
+          <div class="unread-text">${c.item ? `<span style="color:var(--mt);">[${esc(c.item)}]</span> ` : ""}${esc(c.text)}</div>
+        </div>`).join("")}
+      ${unread.length > 8 ? `<div style="font-size:12px;color:var(--mt);margin-top:6px;">외 ${unread.length - 8}건</div>` : ""}
+    </div>` : "";
 }
 
-/* ── 팀원 앱 진입 ── */
+async function openMember(name, date) {
+  const m = allMembers.find(x => x.name === name) || { name, status: "" };
+  await enterMember(m);
+  if (date) {
+    switchTab("history");
+    const idx = historyRowsCache.findIndex(r => (r[2] || "") === date);
+    if (idx >= 0) { if (!document.getElementById("hdet-" + idx).classList.contains("open")) toggleHist(idx); setTimeout(() => document.getElementById("cm-" + idx).scrollIntoView({ behavior: "smooth", block: "center" }), 150); }
+  }
+}
+
+/* ── 뒤로 (관리자: 팀원 선택 / 팀원: 로그아웃) ── */
+function goSelect() {
+  if (!isAdmin()) { logout(); return; }
+  loadComments().then(showSelect);
+  showSelect();
+}
+
+/* ── 팀원 화면 진입 ── */
 function showMemberScreen(member) {
   const changed = !currentMember || currentMember.name !== member.name;
   currentMember = member;
   document.getElementById("selectScreen").classList.add("hidden");
   document.getElementById("appScreen").style.display = "block";
-  document.getElementById("heroName").textContent  = member.name;
-  document.getElementById("heroSquad").textContent = member.squad;
+  document.getElementById("heroName").textContent = member.name + " 매니저 | CX팀";
+  const st = document.getElementById("heroSquad");
+  st.textContent = member.status || "";
+  st.style.display = member.status && member.status !== "재직" ? "" : "none";
   if (changed) resetForm();            // 다른 팀원 작성 내용이 섞이지 않게 초기화
-  const fd = document.getElementById("floatDraft");
-  if (fd) fd.classList.add("visible");
+  if (!isAdmin()) switchTab("report");
 }
 
 async function enterMember(member) {
   showMemberScreen(member);
-  await loadHistory();
+  await Promise.all([loadHistory(), loadComments()]);
+  renderAllComments();
   checkDraft();
 }
 
-/* ── 코칭 기록 로드 ── */
+/* ── 성장 히스토리 로드 ── */
 async function loadHistory() {
   const list = document.getElementById("historyList");
   list.innerHTML = `<div class="history-empty">기록 불러오는 중...</div>`;
@@ -832,134 +1042,261 @@ async function loadHistory() {
   try {
     const data = await apiCall({ action: "read", kind: "history" });
     if (data.status !== "ok") {
-      if (data.auth === false) { showLock("암호를 다시 입력해주세요."); return; }
+      if (data.auth === false) { showLock(data.message || "다시 로그인해주세요."); return; }
       throw new Error(data.message || "읽기 실패");
     }
     const rows = (data.values || []).map((r, i) => { r._row = i + 2; return r; }).filter(r => (r[0]||"").trim() === currentMember.name);
-
+    rows.sort((a, b) => (b[2] || "").localeCompare(a[2] || ""));
+    historyRowsCache = rows;
     document.getElementById("statCount").textContent = rows.length;
+    document.getElementById("histCount").textContent = rows.length;
+    fillPrevRecordSelect();
+    renderReport();
 
     if (!rows.length) {
-      list.innerHTML = `<div class="history-empty">아직 코칭 기록이 없어요 😊<br><small style="color:#94a3b8;">새 코칭 입력 탭에서 첫 코칭을 등록해보세요.</small></div>`;
+      list.innerHTML = `<div class="history-empty">아직 성장 기록이 없어요 😊${isAdmin() ? `<br><small style="color:#94a3b8;">'새 성장 기록 작성' 탭에서 첫 기록을 남겨보세요.</small>` : ""}</div>`;
       return;
     }
 
-    rows.sort((a, b) => (b[2] || "").localeCompare(a[2] || ""));
-    historyRowsCache = rows;
-    fillPrevRecordSelect();
-
-    list.innerHTML = rows.map((r, idx) => {
-      const qaVals = QA_ITEMS.map((item, i) => {
-        const raw = Number(r[4 + i * 2]);
-        const score = isNaN(raw) ? item.max : raw;
-        return { ...item, score, memo: r[5 + i * 2] || "" };
-      });
-      const totalScore = Number(r[4 + QA_ITEMS.length * 2]);
-      const totalDisp = isNaN(totalScore) ? qaVals.reduce((s,x)=>s+x.score,0) : totalScore;
-      const grade = qaGrade(totalDisp);
-      const deducted = qaVals.filter(x => x.score < x.max);
-      const badges = `<span class="badge b-ok">총점 ${totalDisp} / ${QA_MAX_TOTAL}</span>` +
-        `<span class="badge" style="background:${grade.bg};color:${grade.color};">${grade.label}</span>` +
-        (deducted.length === 0
-          ? ""
-          : deducted.slice(0, 3).map(x =>
-              `<span class="badge ${x.score === 0 ? "b-bad" : "b-warn"}">${x.name}: ${x.score}/${x.max}</span>`
-            ).join(""));
-
-      // 상세 — QA 항목 행 (카테고리별 그룹)
-      let lastCat = null;
-      const qaRows = qaVals.map(x => {
-        let head = "";
-        if (x.cat !== lastCat) {
-          head = `<tr><td colspan="2" style="font-weight:700;background:#FAFBFC;padding-top:10px;">${x.cat}</td></tr>`;
-          lastCat = x.cat;
-        }
-        const cls = x.score >= x.max ? "dr-ok" : x.score === 0 ? "dr-bad" : "dr-warn";
-        return `${head}<tr><td class="dt-item">${x.name}</td><td><span class="detail-result ${cls}">${x.score} / ${x.max}</span>${x.memo ? `<div style="margin-top:4px;">${memoViewHtml(x.memo, "app")}</div>` : ""}</td></tr>`;
-      }).join("");
-
-      const coaching  = r[4 + QA_ITEMS.length * 2 + 1] || "";
-      const feedback  = r[4 + QA_ITEMS.length * 2 + 2] || "";
-      const note      = r[4 + QA_ITEMS.length * 2 + 3] || "";
-
-      const ukey = r[4 + QA_ITEMS.length * 2 + 4] || r[2] + '_' + idx;
-      return `
-        <div class="hist-item-wrap" data-date="${r[2] || ''}" data-key="${ukey}">
-        <div class="hist-item">
-          <div class="hist-header" onclick="toggleHist(${idx})">
-            <div class="hist-left">
-              <span class="hist-date">📅 평가 작성일: ${r[2] || "-"}</span>
-              <div class="hist-badges">${badges}</div>
-            </div>
-            <span class="hist-chevron" id="chev-${idx}">▾</span>
-          </div>
-          <div class="hist-detail" id="hdet-${idx}">
-            <div class="hist-action-bar">
-              <button class="btn-delete" onclick="deleteRecord(${idx}, event)">🗑 삭제</button>
-              <button class="btn-edit" onclick="openEditMode(${idx}, event)">✏️ 수정</button>
-              <button class="btn-edit" onclick="downloadPdf(${idx}, event)">📄 PDF 저장</button>
-            </div>
-            <div class="detail-view" id="dview-${idx}" style="padding:0 16px 16px;">
-              <div class="detail-section">
-                <div class="detail-label">QA 평가 (총점 ${totalDisp} / ${QA_MAX_TOTAL} · ${grade.label})</div>
-                <table class="detail-table">
-                  ${qaRows}
-                </table>
-              </div>
-              ${coaching ? `<div class="detail-section"><div class="detail-label">코칭 결과</div>${coachingHtml(coaching, "app")}</div>` : ""}
-              ${feedback ? `<div class="detail-section"><div class="detail-label">추후 피드백 예정</div><div class="detail-text" style="white-space:pre-wrap;">${esc(feedback)}</div></div>` : ""}
-              ${note ? `<div class="detail-section"><div class="detail-label">비고</div><div class="detail-text" style="white-space:pre-wrap;">${esc(note)}</div></div>` : ""}
-            </div>
-            <div class="edit-mode" id="emode-${idx}">
-              <div class="edit-header">
-                <span class="edit-header-title">✏️ 코칭 기록 수정</span>
-                <div class="edit-btns">
-                  <button class="btn-edit-cancel" onclick="closeEditMode(${idx})">취소</button>
-                  <button class="btn-edit-save" onclick="saveEditMode(${idx})">💾 저장</button>
-                </div>
-              </div>
-              <div class="edit-body">
-                <div>
-                  <div class="detail-label" style="margin-bottom:8px;">QA 평가</div>
-                  <table class="edit-tbl">
-                    <thead><tr><th style="width:44%">항목</th><th style="width:18%">점수</th><th>메모</th></tr></thead>
-                    <tbody>
-                      ${qaVals.map((x, i) => `<tr>
-                        <td>${x.name}<div style="font-size:10px;color:var(--mt);">${x.cat} · 배점 ${x.max}</div></td>
-                        <td><select class="qa-score-sel ${qaScoreClass(x.score, x.max)}" id="em-qa-${idx}-${i}" data-max="${x.max}" onchange="this.className='qa-score-sel '+qaScoreClass(Number(this.value),${x.max})">
-                          ${Array.from({length:x.max+1},(_,v)=>x.max-v).map(v=>`<option value="${v}" ${v===x.score?'selected':''}>${v}</option>`).join('')}
-                        </select></td>
-                        <td><textarea class="edit-inp" rows="3" id="em-qa-memo-${idx}-${i}" oninput="autoGrow(this)" placeholder="사유(선택)" style="resize:vertical;white-space:pre-wrap;line-height:1.5;">${esc(x.memo)}</textarea></td>
-                      </tr>`).join('')}
-                    </tbody>
-                  </table>
-                </div>
-                <div class="field"><label>코칭 결과</label>
-                  <div>${coachEditorHtml("em" + idx)}</div>
-                </div>
-                <div class="field"><label>추후 피드백 예정</label>
-                  <textarea class="text-area" id="em-feedback-${idx}" oninput="autoGrow(this)" placeholder="추후 피드백 예정 내용">${esc(feedback)}</textarea>
-                </div>
-                <div class="field"><label>비고</label>
-                  <textarea class="text-area" id="em-note-${idx}" oninput="autoGrow(this)" placeholder="기타 메모사항">${esc(note)}</textarea>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        </div>`;
-    }).join("");
-    rows.forEach((r, idx) => coachRender("em" + idx, parseCoaching(r[4 + QA_ITEMS.length * 2 + 1] || "")));
+    list.innerHTML = rows.map((r, idx) => histItemHtml(r, idx)).join("");
+    rows.forEach((r, idx) => { if (!recSimple(r)) coachRender("em" + idx, parseCoaching(r[COL_TOTAL + 1] || "")); });
+    renderAllComments();
 
   } catch(e) {
     console.error("loadHistory error:", e);
-    list.innerHTML = `<div class="history-empty" style="color:var(--rdt);">기록을 불러올 수 없어요.<br><small>${e.message}</small></div>`;
+    list.innerHTML = `<div class="history-empty" style="color:var(--rdt);">기록을 불러올 수 없어요.<br><small>${esc(e.message)}</small></div>`;
   }
 }
 
+function histItemHtml(r, idx) {
+  const type = recType(r), simple = recSimple(r);
+  const qaVals = recQa(r);
+  const totalDisp = recTotal(r);
+  const grade = qaGrade(totalDisp);
+  const summary = r[COL_SUMMARY] || "", goal = r[COL_GOAL] || "", gstate = r[COL_GSTATE] || "";
+  const coaching = r[COL_TOTAL + 1] || "", feedback = r[COL_TOTAL + 2] || "", note = r[COL_TOTAL + 3] || "";
+  const deducted = simple ? [] : qaVals.filter(x => x.score < x.max);
+
+  const badges = typeBadge(type) +
+    (simple ? `<span class="badge" style="background:#EFF6FF;color:#1D4ED8;">${totalDisp}점</span>`
+            : `<span class="badge" style="background:${grade.bg};color:${grade.color};">${grade.label} ${totalDisp}점</span>`) +
+    goalBadge(gstate) +
+    deducted.slice(0, 2).map(x => `<span class="badge ${x.score === 0 ? "b-bad" : "b-warn"}">${esc(x.name)}: ${x.score}/${x.max}</span>`).join("");
+
+  let lastCat = null;
+  const qaRows = simple ? "" : qaVals.map(x => {
+    let head = "";
+    if (x.cat !== lastCat) { head = `<tr><td colspan="2" style="font-weight:700;background:#FAFBFC;padding-top:10px;">${esc(x.cat)}</td></tr>`; lastCat = x.cat; }
+    const cls = x.score >= x.max ? "dr-ok" : x.score === 0 ? "dr-bad" : "dr-warn";
+    return `${head}<tr><td class="dt-item">${esc(x.name)}</td><td><span class="detail-result ${cls}">${x.score} / ${x.max}</span>${x.memo ? `<div style="margin-top:4px;">${memoViewHtml(x.memo, "app")}</div>` : ""}</td></tr>`;
+  }).join("");
+
+  const ukey = r[COL_TOTAL + 4] || r[2] + '_' + idx;
+  const opt = (list, v) => list.map(o => `<option value="${esc(o)}" ${o === v ? "selected" : ""}>${esc(o || "선택 안 함")}</option>`).join("");
+  const writerList = ["", ...ADMINS]; if (r[3] && !ADMINS.includes(r[3])) writerList.push(r[3]);
+  const writerOpts = opt(writerList, r[3] || "");
+
+  return `
+    <div class="hist-item-wrap" data-date="${esc(r[2] || '')}" data-key="${esc(ukey)}">
+    <div class="hist-item">
+      <div class="hist-header" onclick="toggleHist(${idx})">
+        <div class="hist-left">
+          <span class="hist-date">📅 ${esc(r[2] || "-")}<span class="hist-mon">${r[3] ? " · 작성자 " + esc(r[3]) : ""}</span><span class="cm-badge" id="cmb-${idx}"></span></span>
+          <div class="hist-badges">${badges}</div>
+          ${summary ? `<div class="hist-summary">${esc(summary)}</div>` : ""}
+          ${goal ? `<div class="hist-goal"><b>다음 목표</b> ${esc(goal)}</div>` : ""}
+        </div>
+        <span class="hist-chevron" id="chev-${idx}">▾</span>
+      </div>
+      <div class="hist-detail" id="hdet-${idx}">
+        <div class="hist-action-bar" style="gap:8px;flex-wrap:wrap;">
+          <label class="admin-only goal-quick">🎯 목표 상태
+            <select onchange="setGoalState(${idx}, this.value)">${opt(["", "진행 중", "완료", "미달성"], gstate)}</select></label>
+          <button class="btn-delete admin-only" onclick="deleteRecord(${idx}, event)">🗑 삭제</button>
+          <button class="btn-edit admin-only" onclick="openEditMode(${idx}, event)">✏️ 수정</button>
+          <button class="btn-edit" onclick="downloadPdf(${idx}, event)">📄 PDF 저장</button>
+        </div>
+        <div class="detail-view" id="dview-${idx}" style="padding:0 16px 16px;">
+          ${simple
+            ? `<div class="detail-section"><div class="detail-label">${esc(type)} 점수</div><div class="detail-text"><b style="font-size:18px;color:var(--bld);">${totalDisp}</b> / 100</div></div>`
+            : `<div class="detail-section"><div class="detail-label">QA 점수 (총점 ${totalDisp} / ${QA_MAX_TOTAL} · ${grade.label})</div><table class="detail-table">${qaRows}</table></div>`}
+          ${coaching ? `<div class="detail-section"><div class="detail-label">코칭 결과</div>${coachingHtml(coaching, "app")}</div>` : ""}
+          ${feedback ? `<div class="detail-section"><div class="detail-label">추후 피드백 예정</div><div class="detail-text" style="white-space:pre-wrap;">${esc(feedback)}</div></div>` : ""}
+          ${note ? `<div class="detail-section"><div class="detail-label">비고</div><div class="detail-text" style="white-space:pre-wrap;">${esc(note)}</div></div>` : ""}
+          <div class="detail-section cm-wrap" id="cm-${idx}"></div>
+        </div>
+        <div class="edit-mode" id="emode-${idx}">
+          <div class="edit-header">
+            <span class="edit-header-title">✏️ 성장 기록 수정</span>
+            <div class="edit-btns">
+              <button class="btn-edit-cancel" onclick="closeEditMode(${idx})">취소</button>
+              <button class="btn-edit-save" onclick="saveEditMode(${idx})">💾 저장</button>
+            </div>
+          </div>
+          <div class="edit-body">
+            <div class="form-grid">
+              <div class="field"><label>작성자</label><select id="em-writer-${idx}">${writerOpts}</select></div>
+              <div class="field"><label>목표 상태</label><select id="em-gstate-${idx}">${opt(["", "진행 중", "완료", "미달성"], gstate)}</select></div>
+              <div class="field" style="grid-column:1/-1;"><label>한줄 요약</label><input type="text" id="em-summary-${idx}" value="${esc(summary)}"/></div>
+              <div class="field" style="grid-column:1/-1;"><label>다음 목표</label><input type="text" id="em-goal-${idx}" value="${esc(goal)}"/></div>
+            </div>
+            ${simple ? `<div class="field"><label>${esc(type)} 점수 (0~100)</label><input type="number" min="0" max="100" id="em-total-${idx}" value="${totalDisp}"/></div>` : `
+            <div>
+              <div class="detail-label" style="margin-bottom:8px;">QA 점수</div>
+              <table class="edit-tbl">
+                <thead><tr><th style="width:44%">항목</th><th style="width:18%">점수</th><th>메모</th></tr></thead>
+                <tbody>
+                  ${qaVals.map((x, i) => `<tr>
+                    <td>${esc(x.name)}<div style="font-size:10px;color:var(--mt);">${esc(x.cat)} · 배점 ${x.max}</div></td>
+                    <td><select class="qa-score-sel ${qaScoreClass(x.score, x.max)}" id="em-qa-${idx}-${i}" data-max="${x.max}" onchange="this.className='qa-score-sel '+qaScoreClass(Number(this.value),${x.max})">
+                      ${Array.from({length:x.max+1},(_,v)=>x.max-v).map(v=>`<option value="${v}" ${v===x.score?'selected':''}>${v}</option>`).join('')}
+                    </select></td>
+                    <td><textarea class="edit-inp" rows="3" id="em-qa-memo-${idx}-${i}" oninput="autoGrow(this)" placeholder="사유(선택)" style="resize:vertical;white-space:pre-wrap;line-height:1.5;">${esc(x.memo)}</textarea></td>
+                  </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="field"><label>코칭 결과</label><div>${coachEditorHtml("em" + idx)}</div></div>`}
+            <div class="field"><label>추후 피드백 예정</label>
+              <textarea class="text-area" id="em-feedback-${idx}" oninput="autoGrow(this)" placeholder="추후 피드백 예정 내용">${esc(feedback)}</textarea></div>
+            <div class="field"><label>비고</label>
+              <textarea class="text-area" id="em-note-${idx}" oninput="autoGrow(this)" placeholder="기타 메모사항">${esc(note)}</textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>`;
+}
+
+/* 목표 상태만 바로 바꾸기 (관리자) */
+async function setGoalState(idx, v) {
+  const r = historyRowsCache[idx]; if (!r) return;
+  try {
+    const res = await apiCall({ action: "goal", member: currentMember.name, date: r[2] || "", goalState: v });
+    if (res.status !== "ok") throw new Error(res.message);
+    r[COL_GSTATE] = v;
+    showToast("🎯 목표 상태를 '" + (v || "선택 안 함") + "'(으)로 바꿨어요.", false);
+    await loadHistory();
+    document.getElementById("hdet-" + idx)?.classList.add("open");
+    document.getElementById("chev-" + idx)?.classList.add("open");
+  } catch(e) { showToast("❌ 목표 상태를 바꾸지 못했어요. " + (e.message || ""), true); }
+}
+
+/* ── 팀원 의견 · 관리자 답변 ── */
+const CM_TYPES = ["상황 설명", "다시 검토 요청", "다짐 · 소감"];
+function renderAllComments() { historyRowsCache.forEach((r, idx) => renderComments(idx)); }
+
+function renderComments(idx) {
+  const box = document.getElementById("cm-" + idx), badge = document.getElementById("cmb-" + idx);
+  const r = historyRowsCache[idx];
+  if (!box || !r) return;
+  const list = commentsFor(currentMember.name, r[2] || "");
+  const unread = list.filter(c => !c.read).length;
+  if (badge) badge.innerHTML = list.length ? ` <span class="cm-count${isAdmin() && unread ? "" : " soft"}">💬 ${list.length}${isAdmin() && unread ? " · 새 의견 " + unread : ""}</span>` : "";
+
+  const items = list.map(c => `
+    <div class="cm-item">
+      <div class="cm-head"><span class="cm-tag">${esc(c.type)}</span>${c.item ? `<span class="cm-rel">관련 항목: ${esc(c.item)}</span>` : ""}${isAdmin() && !c.read ? `<span class="badge b-bad">NEW</span>` : ""}<span class="cm-at">${esc(c.at)}</span></div>
+      <div class="cm-text">${esc(c.text)}</div>
+      ${c.reply ? `<div class="cm-reply"><b>↳ ${esc(c.replier)} 답변</b> <span class="cm-at">${esc(c.replyAt)}</span><div style="white-space:pre-wrap;">${esc(c.reply)}</div></div>` : ""}
+      ${isAdmin() ? `
+        <div class="cm-reply-form">
+          <select id="cmr-who-${c.id}">${ADMINS.map(a => `<option ${a === c.replier ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
+          <input type="text" id="cmr-text-${c.id}" placeholder="${c.reply ? "답변 고치기…" : "답변 입력…"}" value="${esc(c.reply || "")}"/>
+          <button class="btn-edit" data-id="${esc(c.id)}" data-idx="${idx}" onclick="sendReply(this)">답변 보내기</button>
+        </div>` : ""}
+    </div>`).join("");
+
+  const deducted = recSimple(r) ? [] : recQa(r).filter(x => x.score < x.max);
+  const form = isAdmin() ? "" : `
+    <div class="cm-form">
+      <div class="cm-form-title">💬 나의 의견 남기기</div>
+      <div class="cm-chips" id="cmt-${idx}">${CM_TYPES.map((t, k) => `<button type="button" class="cm-chip${k === 0 ? " on" : ""}" onclick="pickCmType(${idx}, this)">${t}</button>`).join("")}</div>
+      ${recSimple(r) ? "" : `<select id="cmi-${idx}" class="cm-sel"><option value="">관련 항목 (선택)</option>
+        ${deducted.map(x => `<option value="${esc(x.name)}">${esc(x.name)} (${x.score}/${x.max})</option>`).join("")}
+        ${deducted.length ? `<option disabled>──────────</option>` : ""}
+        ${QA_ITEMS.filter(q => !deducted.some(d => d.name === q.name)).map(q => `<option value="${esc(q.name)}">${esc(q.name)}</option>`).join("")}</select>`}
+      <textarea class="text-area" id="cmx-${idx}" maxlength="1000" oninput="autoGrow(this)" placeholder="이 기록에 대해 하고 싶은 말을 남겨주세요. (상황 설명, 다시 확인을 부탁하고 싶은 부분, 다짐 등)"></textarea>
+      <div class="cm-form-foot"><span>관리자에게만 보여요 · 보낸 뒤에는 수정·삭제할 수 없어요 · 점수는 바뀌지 않아요</span>
+        <button class="btn-edit-save" onclick="sendComment(${idx}, this)">의견 보내기</button></div>
+    </div>`;
+
+  box.innerHTML = (list.length || form)
+    ? `<div class="detail-label">팀원 의견${list.length ? ` (${list.length})` : ""}</div>${items}${form}` : "";
+  if (!list.length && isAdmin()) box.innerHTML = `<div class="detail-label">팀원 의견</div><div style="font-size:12px;color:var(--mt);">아직 남긴 의견이 없어요.</div>`;
+}
+
+function pickCmType(idx, el) {
+  document.querySelectorAll(`#cmt-${idx} .cm-chip`).forEach(b => b.classList.remove("on"));
+  el.classList.add("on");
+}
+
+async function sendComment(idx, btn) {
+  const r = historyRowsCache[idx];
+  const text = (document.getElementById("cmx-" + idx).value || "").trim();
+  if (!text) { showToast("의견 내용을 입력해주세요.", true); return; }
+  const on = document.querySelector(`#cmt-${idx} .cm-chip.on`);
+  const item = document.getElementById("cmi-" + idx);
+  btn.disabled = true; btn.textContent = "보내는 중...";
+  try {
+    const res = await apiCall({ action: "comment", date: r[2] || "", type: on ? on.textContent : CM_TYPES[0], item: item ? item.value : "", text });
+    if (res.status !== "ok") { if (res.auth === false) { showLock(res.message); return; } throw new Error(res.message); }
+    await loadComments();
+    renderComments(idx);
+    showToast("💬 의견을 보냈어요. 관리자가 확인 후 답변해 드려요.", false);
+  } catch(e) {
+    showToast("❌ 의견을 보내지 못했어요. " + (e.message || ""), true);
+    btn.disabled = false; btn.textContent = "의견 보내기";
+  }
+}
+
+async function sendReply(btn) {
+  const id = btn.dataset.id, idx = Number(btn.dataset.idx);
+  const text = (document.getElementById("cmr-text-" + id).value || "").trim();
+  const replier = document.getElementById("cmr-who-" + id).value;
+  if (!text) { showToast("답변 내용을 입력해주세요.", true); return; }
+  btn.disabled = true; btn.textContent = "보내는 중...";
+  try {
+    const res = await apiCall({ action: "reply", id, text, replier });
+    if (res.status !== "ok") throw new Error(res.message);
+    await loadComments();
+    renderComments(idx);
+    showToast("✅ 답변을 남겼어요.", false);
+  } catch(e) {
+    showToast("❌ 답변을 저장하지 못했어요. " + (e.message || ""), true);
+    btn.disabled = false; btn.textContent = "답변 보내기";
+  }
+}
+
+/* 관리자가 기록을 펼치면 그 기록의 새 의견은 '확인'으로 표시해요 */
+async function markCommentsRead(idx) {
+  if (!isAdmin()) return;
+  const r = historyRowsCache[idx]; if (!r) return;
+  const ids = commentsFor(currentMember.name, r[2] || "").filter(c => !c.read).map(c => c.id);
+  if (!ids.length) return;
+  try {
+    const res = await apiCall({ action: "markRead", ids });
+    if (res.status === "ok") { commentsCache.forEach(c => { if (ids.includes(c.id)) c.read = true; }); setTimeout(() => renderComments(idx), 4000); }
+  } catch(_) {}
+}
+
+
+
 /* ── 저장 (Apps Script) ── */
 async function saveRecord() {
-  if (!currentMember) return;
+  if (!currentMember || !isAdmin()) return;
+  const type = document.getElementById("f-type").value;
+  const simple = SIMPLE_TYPES.includes(type);
+  const writer = document.getElementById("f-monitor").value;
+  if (!writer) { showToast("작성자를 선택해주세요.", true); document.getElementById("f-monitor").focus(); return; }
+  const date = document.getElementById("f-date").value;
+  if (!date) { showToast("작성 일자를 입력해주세요.", true); return; }
+  let simpleTotal = 0;
+  if (simple) {
+    const v = document.getElementById("f-simpleTotal").value;
+    simpleTotal = Number(v);
+    if (v === "" || isNaN(simpleTotal) || simpleTotal < 0 || simpleTotal > 100) { showToast("점수를 0~100 사이로 입력해주세요.", true); return; }
+  }
   const btn  = document.getElementById("saveBtn");
   const text = document.getElementById("saveBtnText");
   btn.disabled = true;
@@ -968,37 +1305,199 @@ async function saveRecord() {
   const payload = {
     action:    "create",
     member:    currentMember.name,
-    squad:     currentMember.squad,
-    date:      document.getElementById("f-date").value,
-    monitor:   document.getElementById("f-monitor").value,
-    qa:        QA_ITEMS.map((item, i) => ({
+    date,
+    monitor:   writer,
+    type,
+    summary:   document.getElementById("f-summary").value.trim(),
+    goal:      document.getElementById("f-goal").value.trim(),
+    goalState: document.getElementById("f-goalState").value,
+    qa:        simple ? [] : QA_ITEMS.map((item, i) => ({
       score: Number(document.getElementById(`qa-score-${i}`)?.value) || 0,
       memo:  document.getElementById(`qa-memo-${i}`)?.value || ""
     })),
-    totalScore: QA_ITEMS.reduce((s, item, i) => s + (Number(document.getElementById(`qa-score-${i}`)?.value) || 0), 0),
-    coaching:   getCoachingText(),
+    totalScore: simple ? simpleTotal : QA_ITEMS.reduce((s, item, i) => s + (Number(document.getElementById(`qa-score-${i}`)?.value) || 0), 0),
+    coaching:   simple ? "" : getCoachingText(),
     feedback:   document.getElementById("f-feedback").value,
-    note:       document.getElementById("f-note").value,
-    uniqueKey:  Date.now() + "_" + Math.random().toString(36).slice(2, 7)
+    note:       document.getElementById("f-note").value
   };
 
   try {
-    const res    = await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(Object.assign({ code: ACCESS_CODE }, payload)) });
-    const result = await res.json();
+    const result = await apiCall(payload);
     if (result.status === "ok") {
-      showToast("✅ Google Sheets에 저장되었습니다!", false);
+      showToast("✅ 성장 기록을 저장했어요!", false);
       await loadHistory();
       resetForm();
-      switchTab("history", document.querySelectorAll(".tab-btn")[0]);
+      switchTab("history");
     } else {
+      if (result.auth === false) { showLock(result.message); return; }
       throw new Error(result.message || "저장 실패");
     }
   } catch(e) {
-    showToast("❌ 저장에 실패했어요. Apps Script URL을 확인해주세요.", true);
+    showToast("❌ 저장에 실패했어요. " + (e.message || ""), true);
   }
 
   btn.disabled = false;
-  text.textContent = "💾 Google Sheets에 저장";
+  text.textContent = "💾 성장 기록 저장";
+}
+
+/* 기록 유형에 따라 입력 화면 바꾸기 — 보수교육·직무 테스트는 점수만 */
+function onTypeChange() {
+  const simple = SIMPLE_TYPES.includes(document.getElementById("f-type").value);
+  document.getElementById("qaCard").classList.toggle("hidden", simple);
+  document.getElementById("simpleCard").classList.toggle("hidden", !simple);
+  document.getElementById("coachField").classList.toggle("hidden", simple);
+  document.getElementById("sidePanel").classList.toggle("hidden", simple);
+  document.querySelector(".new-layout").classList.toggle("no-side", simple);
+}
+
+/* ━━━━━━━━━━━━ 성장 리포트 (시트에 쌓인 기록으로 계산 — 추가 입력 없음) ━━━━━━━━━━━━ */
+const QA_CATS = [...new Set(QA_ITEMS.map(q => q.cat))];
+const CAT_SHORT = { "기본 응대 및 음성 품질": "기본 응대·음성", "대기 및 통화 관리": "대기·통화 관리", "본인 및 정보 확인": "본인·정보 확인",
+  "상황 진단 및 공감": "상황 진단·공감", "전문적 안내 및 지식": "전문적 안내·지식", "응대 태도 및 어법": "응대 태도·어법", "해결책 제시 및 사후 관리": "해결책·사후 관리" };
+
+function catPercents(r) {
+  const qa = recQa(r);
+  return QA_CATS.map(cat => {
+    const its = qa.filter(x => x.cat === cat);
+    const got = its.reduce((s, x) => s + x.score, 0), max = its.reduce((s, x) => s + x.max, 0);
+    return max ? Math.round(got / max * 100) : 0;
+  });
+}
+const svgEl = (t, a, inner) => `<${t} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(" ")}>${inner || ""}</${t}>`;
+const shortDate = d => (d || "").slice(5).replace("-", ".");
+
+function radarSvg(first, latest) {
+  const W = 500, H = 320, cx = W / 2, cy = 168, R = 108, n = QA_CATS.length;
+  const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * R * v / 100, cy + Math.sin(a) * R * v / 100]; };
+  const poly = vals => vals.map((v, i) => pt(i, v).map(z => z.toFixed(1)).join(",")).join(" ");
+  let s = "";
+  [25, 50, 75, 100].forEach(l => s += svgEl("polygon", { points: poly(QA_CATS.map(() => l)), fill: "none", stroke: "#E2E8F0" }));
+  QA_CATS.forEach((c, i) => { const [x, y] = pt(i, 100); s += svgEl("line", { x1: cx, y1: cy, x2: x.toFixed(1), y2: y.toFixed(1), stroke: "#E2E8F0" }); });
+  if (first) s += svgEl("polygon", { points: poly(first), fill: "rgba(185,211,232,.35)", stroke: "#9DBFDB", "stroke-width": 1.5, "stroke-dasharray": "4 3" });
+  s += svgEl("polygon", { points: poly(latest), fill: "rgba(62,116,159,.18)", stroke: "#3E749F", "stroke-width": 2.2 });
+  QA_CATS.forEach((c, i) => {
+    const [x, y] = pt(i, latest[i]); s += svgEl("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 3.5, fill: "#3E749F" });
+    const [lx, ly] = pt(i, 130), anc = Math.abs(lx - cx) < 8 ? "middle" : (lx > cx ? "start" : "end");
+    s += svgEl("text", { x: lx.toFixed(1), y: (ly - 2).toFixed(1), "text-anchor": anc, "font-size": 12, fill: "#0F172A", "font-weight": 600 }, esc(CAT_SHORT[c] || c));
+    s += svgEl("text", { x: lx.toFixed(1), y: (ly + 13).toFixed(1), "text-anchor": anc, "font-size": 11.5, fill: "#2E6088", "font-weight": 700 }, first ? `${first[i]}% → ${latest[i]}%` : `${latest[i]}%`);
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block;margin:0 auto;">${s}</svg>`;
+}
+
+function lineSvg(recs) {   // recs: 오래된 순
+  const W = 520, H = 300, X0 = 40, X1 = W - 24, Y0 = 258, Y1 = 26;
+  const totals = recs.map(recTotal);
+  const lo = Math.max(0, Math.min(50, Math.floor((Math.min(...totals) - 5) / 10) * 10)), hi = 100;
+  const n = recs.length, xs = i => n === 1 ? (X0 + X1) / 2 : X0 + i * (X1 - X0) / (n - 1), ys = v => Y0 - (v - lo) / (hi - lo) * (Y0 - Y1);
+  let s = "";
+  for (let v = lo; v <= hi; v += 10) {
+    s += svgEl("line", { x1: X0, x2: X1, y1: ys(v).toFixed(1), y2: ys(v).toFixed(1), stroke: v === 70 ? "#94A3B8" : "#F1F5F9", "stroke-dasharray": v === 70 ? "5 4" : "0" });
+    s += svgEl("text", { x: X0 - 8, y: (ys(v) + 4).toFixed(1), "text-anchor": "end", "font-size": 11, fill: "#64748B" }, v);
+  }
+  const step = Math.ceil(n / 8);
+  recs.forEach((r, i) => { if (i % step === 0 || i === n - 1) s += svgEl("text", { x: xs(i).toFixed(1), y: Y0 + 20, "text-anchor": "middle", "font-size": 11, fill: "#64748B" }, shortDate(r[2])); });
+  const reg = recs.map((r, i) => ({ i, v: totals[i], t: recType(r) })).filter(p => p.t === "정기 QA");
+  if (reg.length > 1) {
+    const pts = reg.map(p => `${xs(p.i).toFixed(1)},${ys(p.v).toFixed(1)}`).join(" ");
+    s += svgEl("path", { d: `M${xs(reg[0].i).toFixed(1)},${Y0} L${pts.replace(/ /g, " L")} L${xs(reg[reg.length - 1].i).toFixed(1)},${Y0}Z`, fill: "rgba(62,116,159,.08)" });
+    s += svgEl("polyline", { points: pts, fill: "none", stroke: "#3E749F", "stroke-width": 2.5 });
+  }
+  recs.forEach((r, i) => {
+    const t = recType(r), v = totals[i], x = xs(i).toFixed(1), y = ys(v).toFixed(1);
+    if (t === "정기 QA") s += svgEl("circle", { cx: x, cy: y, r: 4.5, fill: "#fff", stroke: "#3E749F", "stroke-width": 2.5 });
+    else { const c = t === "비정기 QA" ? "#7C3AED" : "#EA580C"; s += svgEl("rect", { x: (x - 5).toFixed(1), y: (y - 5).toFixed(1), width: 10, height: 10, fill: c, transform: `rotate(45 ${x} ${y})` }); }
+    s += svgEl("text", { x, y: (ys(v) - 11).toFixed(1), "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: t === "정기 QA" ? "#2E6088" : (t === "비정기 QA" ? "#7C3AED" : "#EA580C") }, v);
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block;margin:0 auto;">${s}</svg>`;
+}
+
+function renderReport() {
+  const body = document.getElementById("reportBody");
+  const trend = document.getElementById("heroTrend"), score = document.getElementById("heroScore");
+  if (!body) return;
+  const all = historyRowsCache.slice().reverse();                 // 오래된 순
+  const qaRecs = all.filter(r => !recSimple(r));                 // 정기·비정기 QA
+  const regular = all.filter(r => recType(r) === "정기 QA");
+  const simple = all.filter(recSimple);
+
+  // ── 헤더 요약 ──
+  const lastReg = regular.slice(-6).map(recTotal);
+  trend.innerHTML = lastReg.length ? `정기 QA 최근 ${lastReg.length}회 &nbsp;<b>${lastReg.join(" → ")}점</b>` : "";
+  const latestQa = qaRecs[qaRecs.length - 1];
+  if (latestQa) {
+    const t = recTotal(latestQa), g = qaGrade(t), prev = qaRecs[qaRecs.length - 2];
+    const diff = prev ? t - recTotal(prev) : null;
+    score.innerHTML = `<div class="hs-num">${t}<span> / 100</span></div>
+      <div><span class="badge" style="background:${g.bg};color:${g.color};">${g.label}</span>
+      ${diff !== null ? `<span class="hs-diff ${diff >= 0 ? "up" : "dn"}">직전 대비 ${diff >= 0 ? "+" : ""}${diff}점</span>` : ""}</div>
+      <div class="hs-date">최근 QA ${esc(latestQa[2] || "")}</div>`;
+  } else score.innerHTML = "";
+  const curGoal = historyRowsCache.find(r => (r[COL_GOAL] || "").trim() && r[COL_GSTATE] !== "완료");
+  document.getElementById("heroGoal").innerHTML = curGoal ? `<span class="hero-goal">📌 집중 목표: ${esc(curGoal[COL_GOAL])}</span>` : "";
+
+  if (!all.length) {
+    body.innerHTML = `<div class="card"><div class="card-body"><div class="history-empty">아직 성장 기록이 없어요.<br><small style="color:#94a3b8;">기록이 쌓이면 이곳에 성장 그래프가 그려져요 🌱</small></div></div></div>`;
+    return;
+  }
+
+  // ── KPI ──
+  const avg = a => a.length ? (a.reduce((s, x) => s + x, 0) / a.length) : null;
+  const regTotals = regular.map(recTotal);
+  const avgAll = avg(regTotals), avg3 = avg(regTotals.slice(-3));
+  const firstQa = qaRecs[0];
+  const goals = all.filter(r => (r[COL_GOAL] || "").trim());
+  const done = goals.filter(r => r[COL_GSTATE] === "완료").length, doing = goals.filter(r => r[COL_GSTATE] === "진행 중").length;
+  const kpi = (l, v, s) => `<div class="rp-kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  let html = `<div class="rp-kpis">
+    ${kpi("정기 QA 평균", avgAll === null ? "-" : `${avgAll.toFixed(1)} <small>점</small>`, avg3 === null ? "정기 QA 기록이 아직 없어요" : `최근 ${Math.min(3, regTotals.length)}회 평균 ${avg3.toFixed(1)}점`)}
+    ${kpi("첫 기록 대비", firstQa && latestQa && firstQa !== latestQa ? (() => { const d = recTotal(latestQa) - recTotal(firstQa); return `<span class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : ""}${d}</span> <small>점</small>`; })() : "-",
+          firstQa ? `${recTotal(firstQa)}점 → ${recTotal(latestQa)}점 (${qaGrade(recTotal(firstQa)).label} → ${qaGrade(recTotal(latestQa)).label})` : "QA 기록이 아직 없어요")}
+    ${kpi("코칭 목표 완료", goals.length ? `${done} / ${goals.length} <small>건</small>` : "-", goals.length ? (doing ? `${doing}건 진행 중` : "진행 중인 목표 없음") : "등록된 목표가 없어요")}
+    ${kpi("교육 · 테스트", `${simple.length} <small>건</small>`, simple.length ? simple.slice(-2).map(r => `${recType(r)} ${recTotal(r)}점`).join(" · ") : "아직 없어요")}
+  </div>`;
+
+  // ── 차트 ──
+  const latestCats = latestQa ? catPercents(latestQa) : null;
+  const firstCats = firstQa && firstQa !== latestQa ? catPercents(firstQa) : null;
+  html += `<div class="rp-grid">
+    <div class="card"><div class="card-head"><span class="card-head-title">🕸️ 7개 대항목 역량 (QA 기준표 · 배점 대비 %)</span></div><div class="card-body">
+      ${latestCats ? `<div class="rp-lg">${firstCats ? `<span><i style="background:#B9D3E8"></i>첫 기록 (${esc(firstQa[2])})</span>` : ""}<span><i style="background:#3E749F"></i>최근 기록 (${esc(latestQa[2])})</span></div>${radarSvg(firstCats, latestCats)}`
+                   : `<div class="history-empty">QA 기록이 쌓이면 그려져요.</div>`}
+    </div></div>
+    <div class="card"><div class="card-head"><span class="card-head-title">📈 성장 점수 추이</span></div><div class="card-body">
+      <div class="rp-lg"><span><i style="background:#3E749F"></i>정기 QA</span><span><i style="background:#7C3AED;border-radius:2px;"></i>비정기 QA</span><span><i style="background:#EA580C;border-radius:2px;"></i>보수교육·직무 테스트</span><span style="margin-left:auto;">--- 우수 기준 70점</span></div>
+      ${lineSvg(all.slice(-12))}
+    </div></div>
+  </div>`;
+
+  // ── 대항목 변화 + 반복 보완 항목 ──
+  let catTable = `<div class="history-empty">QA 기록이 쌓이면 보여요.</div>`;
+  if (latestCats) {
+    catTable = `<table class="rp-table"><tr><th>대항목</th><th>최근</th><th></th><th>변화</th></tr>` + QA_CATS.map((c, i) => {
+      const f = firstCats ? firstCats[i] : null, l = latestCats[i], d = f === null ? null : l - f;
+      return `<tr><td>${esc(CAT_SHORT[c] || c)}</td><td><b>${l}%</b></td>
+        <td><div class="rp-bar">${f !== null ? `<i style="width:${f}%;background:#D6E6F2;"></i>` : ""}<i style="width:${l}%;background:${l >= 80 ? "#3E749F" : "#F59E0B"};opacity:.85;"></i></div></td>
+        <td class="${d === null ? "" : d >= 0 ? "up" : "dn"}">${d === null ? "-" : (d >= 0 ? "+" : "") + d + "%p"}</td></tr>`;
+    }).join("") + `</table>`;
+  }
+  const recent = qaRecs.slice(-6);
+  const rep = QA_ITEMS.map((q, i) => {
+    const marks = recent.map(r => recQa(r)[i].score < q.max);
+    return { q, marks, cnt: marks.filter(Boolean).length };
+  }).filter(x => x.cnt >= 2).sort((a, b) => b.cnt - a.cnt).slice(0, 6);
+  const repHtml = !recent.length ? `<div class="history-empty">QA 기록이 쌓이면 보여요.</div>`
+    : !rep.length ? `<div class="history-empty" style="padding:2rem 1rem;">최근 ${recent.length}회 동안 2번 이상 감점된 항목이 없어요 👏</div>`
+    : `<ul class="rp-rep">${rep.map(x => {
+        const fixed = x.marks.length >= 2 && !x.marks[x.marks.length - 1] && !x.marks[x.marks.length - 2];
+        return `<li><b>${esc(x.q.name)}</b><span class="rp-dots">${x.marks.map(m => `<span style="background:${m ? "#F87171" : "#34D399"}">${m ? "−" : "✓"}</span>`).join("")}</span>
+          <span class="rp-state ${fixed ? "up" : "dn"}">${fixed ? "개선됨" : x.cnt >= 3 ? "집중 필요" : "관리 필요"}</span></li>`;
+      }).join("")}</ul>
+      <div class="rp-note">칸 = QA 기록 (왼쪽이 오래된 기록) · <span style="color:#F87171;">■</span> 감점 <span style="color:#34D399;">■</span> 만점 · 3회 이상 감점된 항목은 다음 코칭 목표로 추천해요</div>`;
+  html += `<div class="rp-grid">
+    <div class="card"><div class="card-head"><span class="card-head-title">📊 대항목별 변화 ${firstCats ? "(첫 기록 → 최근)" : ""}</span></div><div class="card-body">${catTable}</div></div>
+    <div class="card"><div class="card-head"><span class="card-head-title">🔁 반복 보완 항목 (최근 ${recent.length}회)</span></div><div class="card-body">${repHtml}</div></div>
+  </div>`;
+  body.innerHTML = html;
 }
 
 /* ── 유틸 ── */
@@ -1451,7 +1950,7 @@ async function renderRef() {
   try { const r = await fetch("qa-sheet.pdf", { method: "HEAD" }); hasPdf = r.ok; } catch (e) {}
   if (hasPdf) {
     box.innerHTML = `<div style="display:flex;justify-content:flex-end;margin-bottom:6px;"><a href="qa-sheet.pdf" target="_blank" style="font-size:12px;color:var(--bld);font-weight:700;">새 탭에서 크게 보기 ↗</a></div>` +
-      `<iframe src="qa-sheet.pdf#view=FitH" title="QA 세부평가표" style="flex:1;width:100%;min-height:420px;border:1px solid var(--br);border-radius:8px;"></iframe>`;
+      `<iframe src="qa-sheet.pdf#view=FitH" title="QA 세부 기준표" style="flex:1;width:100%;min-height:420px;border:1px solid var(--br);border-radius:8px;"></iframe>`;
   } else {
     box.innerHTML = refHtml();
   }
@@ -1549,7 +2048,7 @@ function coachRender(p, d) {
   g.value = (d.good || []).join("\n");
   const list = document.getElementById(`${p}-items`);
   list.innerHTML = (d.items || []).length ? d.items.map(it => coachCardHtml(p, it)).join("")
-    : `<div class="cc-empty">감점 항목이 정리되면 여기에 칸으로 나눠서 보여요. 1차 평가 후 자동으로 채워지고, 아래 '＋ 항목 추가'로 직접 넣을 수도 있어요.</div>`;
+    : `<div class="cc-empty">감점 항목이 정리되면 여기에 칸으로 나눠서 보여요. 1차 자동 체크 후 자동으로 채워지고, 아래 '＋ 항목 추가'로 직접 넣을 수도 있어요.</div>`;
   const fb = document.getElementById(`${p}-freebox`), fr = document.getElementById(`${p}-free`);
   fr.value = d.free || "";
   fb.style.display = d.free ? "block" : "none";
@@ -1691,7 +2190,7 @@ function confirmOverwrite() {
     const sel = document.getElementById(`qa-score-${i}`), memo = document.getElementById(`qa-memo-${i}`);
     return (sel && Number(sel.value) !== q.max) || (memo && memo.value.trim());
   }) || getCoachingText().trim();
-  return !touched || confirm("이미 입력한 점수·메모·코칭 내용이 있어요. 1차 평가 결과로 덮어쓸까요?");
+  return !touched || confirm("이미 입력한 점수·메모·코칭 내용이 있어요. 1차 자동 체크 결과로 덮어쓸까요?");
 }
 
 function findSttLine(e) {
@@ -1748,7 +2247,7 @@ function applyScoreItems(items, meta) {
     `<div style="margin-top:6px;font-size:12px;color:var(--mt);">이제 녹취를 들으며 항목별 점수를 고쳐주세요. <b>수정한 점수가 최종 점수</b>로 저장·PDF에 반영돼요. 아래 코칭 내용도 초안으로 채워졌어요. ('추정'·'직접 확인' 항목을 우선 확인하세요)</div>`;
   box.classList.remove("hidden");
   document.getElementById("qaBody").scrollIntoView({ behavior: "smooth", block: "start" });
-  showToast("✅ 1차 채점이 반영됐어요. 내용을 확인해주세요!");
+  showToast("✅ 1차 자동 체크가 반영됐어요. 내용을 확인해주세요!");
 }
 
 function runAutoScore() {
@@ -1759,7 +2258,7 @@ function runAutoScore() {
     index: it.index, score: it.score, status: it.status, reason: it.reason, conf: it.conf,
     evidence: it.ev.map(k => ({ time: sttLines[k].time, speaker: sttLines[k].speaker, text: sttLines[k].text, verified: true }))
   }));
-  applyScoreItems(items, { callType: r.callType, label: "1차 평가(자동)" });
+  applyScoreItems(items, { callType: r.callType, label: "1차 자동 체크" });
   fillCoachingDraft();
 }
 
@@ -1822,10 +2321,8 @@ function fillPrevRecordSelect() {
   const sel = document.getElementById("f-prevRecord");
   if (!sel) return;
   if (!historyRowsCache.length) { sel.innerHTML = `<option value="">저장된 기록이 없어요</option>`; return; }
-  sel.innerHTML = `<option value="">불러올 기록을 선택하세요</option>` + historyRowsCache.map((r, i) => {
-    const t = Number(r[4 + QA_ITEMS.length * 2]);
-    return `<option value="${i}">${r[2] || "-"} · 총점 ${isNaN(t) ? "-" : t}/${QA_MAX_TOTAL}</option>`;
-  }).join("");
+  sel.innerHTML = `<option value="">불러올 기록을 선택하세요</option>` + historyRowsCache.map((r, i) => recSimple(r) ? "" :
+    `<option value="${i}">${esc(r[2] || "-")} · ${esc(recType(r))} · 총점 ${recTotal(r)}/${QA_MAX_TOTAL}${r[COL_SUMMARY] ? " · " + esc(r[COL_SUMMARY]) : ""}</option>`).join("");
 }
 
 function loadFromRecord() {
@@ -1846,9 +2343,9 @@ function loadFromRecord() {
   const fb = document.getElementById("f-feedback"), nt = document.getElementById("f-note"), mo = document.getElementById("f-monitor");
   if (fb) fb.value = r[base + 2] || "";
   if (nt) nt.value = r[base + 3] || "";
-  if (mo && !mo.value) mo.value = r[3] || "";
+  if (mo && !mo.value && ADMINS.includes(r[3])) mo.value = r[3];
   document.querySelectorAll("#tab-new textarea").forEach(autoGrow);
-  showToast("📋 불러왔어요. 평가 작성 일자는 새로 지정해주세요. (같은 날짜면 기존 기록을 덮어써요)", false);
+  showToast("📋 불러왔어요. 작성 일자는 새로 지정해주세요. (같은 날짜면 기존 기록을 덮어써요)", false);
 }
 
 /* 기록 삭제 */
@@ -1888,18 +2385,18 @@ async function deleteRecord(idx, e) {
   try {
     let result = null;
     try {
-      const res = await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(Object.assign({ code: ACCESS_CODE }, payload)) });
+      const res = await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(Object.assign(authPayload(), payload)) });
       const text = await res.text();
       diag = "HTTP " + res.status + "\n" + text.slice(0, 300);
       try { result = JSON.parse(text); } catch(_) { result = null; }
     } catch (netErr) {
       // 응답을 못 읽는 환경(브라우저 차단 등)이면 응답 없이 한 번 더 보내고, 목록에서 사라졌는지로 판단해요
       diag = "네트워크 오류: " + (netErr && netErr.message);
-      try { await fetch(APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(Object.assign({ code: ACCESS_CODE }, payload)) }); } catch(_) {}
+      try { await fetch(APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(Object.assign(authPayload(), payload)) }); } catch(_) {}
       await new Promise(r => setTimeout(r, 1500));
       await loadHistory();
       if (!historyRowsCache.some(x => x._row === payload.row && (x[2] || "") === payload.date)) {
-        showToast("🗑 코칭 기록이 삭제되었습니다.", false); return;
+        showToast("🗑 성장 기록이 삭제되었습니다.", false); return;
       }
       throw new Error("요청이 Apps Script에 전달되지 않았어요.\n" + diag);
     }
@@ -1907,7 +2404,7 @@ async function deleteRecord(idx, e) {
       await loadHistory();
       const still = historyRowsCache.some(x => x._row === payload.row && (x[2] || "") === payload.date);
       if (still) throw new Error("서버는 삭제했다고 답했지만 목록에 남아 있어요. 잠시 후 새로고침해 보세요.\n" + diag);
-      showToast("🗑 코칭 기록이 삭제되었습니다.", false);
+      showToast("🗑 성장 기록이 삭제되었습니다.", false);
       return;
     }
     if (!result) throw new Error("Apps Script 응답이 올바르지 않아요. 배포 설정(접근: 모든 사용자)과 새 버전 배포를 확인해주세요.\n" + diag);
@@ -1934,37 +2431,39 @@ function closeEditMode(idx) {
 
 async function saveEditMode(idx) {
   const btn = document.querySelector(`#emode-${idx} .btn-edit-save`);
+  const r = historyRowsCache[idx];
+  const simple = recSimple(r);
+  let totalScore = 0, qa = [], coaching = "";
+  if (simple) {
+    totalScore = Number(document.getElementById(`em-total-${idx}`).value);
+    if (isNaN(totalScore) || totalScore < 0 || totalScore > 100) { showToast("점수를 0~100 사이로 입력해주세요.", true); return; }
+  } else {
+    qa = QA_ITEMS.map((item, i) => ({
+      score: Number(document.getElementById(`em-qa-${idx}-${i}`).value) || 0,
+      memo:  document.getElementById(`em-qa-memo-${idx}-${i}`).value || ""
+    }));
+    totalScore = qa.reduce((s, x) => s + x.score, 0);
+    coaching = serializeCoaching(coachCollect("em" + idx));
+  }
   btn.textContent = "저장 중...";
   btn.disabled = true;
 
-  const qa = QA_ITEMS.map((item, i) => ({
-    score: Number(document.getElementById(`em-qa-${idx}-${i}`).value) || 0,
-    memo:  document.getElementById(`em-qa-memo-${idx}-${i}`).value || ""
-  }));
-  const totalScore = qa.reduce((s, x) => s + x.score, 0);
-  const coaching = serializeCoaching(coachCollect("em" + idx));
-  const feedback = document.getElementById(`em-feedback-${idx}`).value;
-  const note = document.getElementById(`em-note-${idx}`).value;
-
-  const rowEl = document.querySelector(`#hdet-${idx}`).closest(".hist-item-wrap");
-  const date   = rowEl ? rowEl.dataset.date  : "";
-  const ukey   = rowEl ? rowEl.dataset.key   : "";
-
   const payload = {
     action:    "update",
-    uniqueKey: ukey,
     member:    currentMember.name,
-    squad:     currentMember.squad,
-    date:      date,
-    monitor:   "",
-    qa,
-    totalScore,
-    coaching, feedback, note
+    date:      r[2] || "",
+    monitor:   document.getElementById(`em-writer-${idx}`).value,
+    type:      recType(r),
+    summary:   document.getElementById(`em-summary-${idx}`).value.trim(),
+    goal:      document.getElementById(`em-goal-${idx}`).value.trim(),
+    goalState: document.getElementById(`em-gstate-${idx}`).value,
+    qa, totalScore, coaching,
+    feedback:  document.getElementById(`em-feedback-${idx}`).value,
+    note:      document.getElementById(`em-note-${idx}`).value
   };
 
   try {
-    const res = await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(Object.assign({ code: ACCESS_CODE }, payload)) });
-    const result = await res.json();
+    const result = await apiCall(payload);
     if (result.status === "ok") {
       showToast("✅ 수정사항이 저장되었습니다!", false);
       closeEditMode(idx);
@@ -1973,7 +2472,7 @@ async function saveEditMode(idx) {
       document.getElementById("chev-"+idx)?.classList.add("open");
     } else { throw new Error(result.message); }
   } catch(e) {
-    showToast("❌ 저장에 실패했어요.", true);
+    showToast("❌ 저장에 실패했어요. " + (e.message || ""), true);
   }
   btn.textContent = "💾 저장";
   btn.disabled = false;
@@ -1991,29 +2490,32 @@ function buildReportBlocks(r, member) {
     const score = isNaN(raw) ? item.max : raw;
     return { ...item, score, memo: r[5 + i * 2] || "" };
   });
-  const totalRaw = Number(r[4 + QA_ITEMS.length * 2]);
-  const total = isNaN(totalRaw) ? qaVals.reduce((s, x) => s + x.score, 0) : totalRaw;
+  const total = recTotal(r);
   const grade = qaGrade(total);
   const coaching = r[4 + QA_ITEMS.length * 2 + 1] || "";
   const feedback = r[4 + QA_ITEMS.length * 2 + 2] || "";
   const note     = r[4 + QA_ITEMS.length * 2 + 3] || "";
 
   const blocks = [];
+  const type = recType(r), simple = recSimple(r);
+  const summary = r[COL_SUMMARY] || "", goal = r[COL_GOAL] || "", gstate = r[COL_GSTATE] || "";
   blocks.push({ type: "html", html: `
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #DCEEF9;padding-bottom:14px;margin-bottom:18px;">
       <div>
-        <div style="font-size:20px;font-weight:700;">QA 코칭 기록</div>
-        <div style="font-size:13px;color:#64748B;margin-top:4px;">${esc(member.name)} · ${esc(member.squad)} · 평가 작성일 ${esc(r[2] || "-")}</div>
+        <div style="font-size:20px;font-weight:700;">성장 코칭 기록 <span style="font-size:13px;font-weight:700;color:#2E6088;background:#E0EFF8;padding:2px 10px;border-radius:999px;vertical-align:3px;">${esc(type)}</span></div>
+        <div style="font-size:13px;color:#64748B;margin-top:4px;">${esc(member.name)} 매니저 | CX팀 · 작성일 ${esc(r[2] || "-")}${r[3] ? " · 작성자 " + esc(r[3]) : ""}</div>
+        ${summary ? `<div style="font-size:14px;font-weight:600;margin-top:6px;">${esc(summary)}</div>` : ""}
       </div>
       <div style="text-align:right;">
-        <div style="font-size:12px;color:#64748B;">총점</div>
-        <div style="font-size:28px;font-weight:700;color:#5B8DB8;">${total} / ${QA_MAX_TOTAL}</div>
-        <div style="display:inline-block;margin-top:4px;background:${grade.bg};color:${grade.color};font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px;">${grade.label}</div>
+        <div style="font-size:12px;color:#64748B;">${simple ? "점수" : "총점"}</div>
+        <div style="font-size:28px;font-weight:700;color:#5B8DB8;">${total} / ${simple ? 100 : QA_MAX_TOTAL}</div>
+        ${simple ? "" : `<div style="display:inline-block;margin-top:4px;background:${grade.bg};color:${grade.color};font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px;">${grade.label}</div>`}
       </div>
     </div>` });
+  if (goal) blocks.push({ type: "html", html: `<div style="background:#FFFBEB;border:1px solid #FCD34D;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:#92400E;"><b>📌 다음 목표</b> ${esc(goal)}${gstate ? ` <span style="font-weight:700;">(${esc(gstate)})</span>` : ""}</div>` });
 
   let lastCat = null;
-  qaVals.forEach(x => {
+  if (!simple) qaVals.forEach(x => {
     let head = "";
     if (x.cat !== lastCat) {
       head = `<tr><td colspan="3" style="background:#F3F4F6;font-weight:700;padding:8px 10px;font-size:12px;">${esc(x.cat)}</td></tr>`;
@@ -2131,7 +2633,7 @@ async function downloadPdf(idx, e) {
       pdf.addPage();
       pdf.addImage(canvas.toDataURL("image/jpeg", 0.98), "JPEG", 10, 10, w, h);
     }
-    pdf.save(`QA코칭_${currentMember.name}_${r[2] || "date"}.pdf`);
+    pdf.save(`성장코칭_${currentMember.name}_${r[2] || "date"}.pdf`);
   } catch (err) {
     console.error(err);
     showToast("❌ PDF 생성에 실패했어요.", true);
@@ -2145,6 +2647,7 @@ function toggleHist(idx) {
   const chev = document.getElementById("chev-" + idx);
   const open = det.classList.toggle("open");
   chev.classList.toggle("open", open);
+  if (open) markCommentsRead(idx);
 }
 
 function setToday() {
@@ -2161,6 +2664,10 @@ function setToday() {
 function resetForm() {
   setToday();
   document.getElementById("f-monitor").value = "";
+  ["f-summary", "f-goal", "f-simpleTotal"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+  document.getElementById("f-type").value = "정기 QA";
+  document.getElementById("f-goalState").value = "진행 중";
+  onTypeChange();
   buildQaBody();
   clearStt();
   setCoachingText("");
@@ -2169,13 +2676,14 @@ function resetForm() {
   });
 }
 
-function switchTab(id, btn) {
+function switchTab(id) {
+  if (id === "new" && !isAdmin()) id = "report";
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
   document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
-  btn.classList.add("active");
+  document.getElementById("tabbtn-" + id).classList.add("active");
   document.getElementById("tab-" + id).classList.add("active");
   const fd = document.getElementById("floatDraft");
-  if (fd) fd.classList.toggle("visible", id === "new");
+  if (fd) fd.classList.toggle("visible", id === "new" && isAdmin());
 }
 
 /* ── 임시저장 (사이드바) ── */
@@ -2242,8 +2750,12 @@ function saveDraft() {
   const draft = Object.assign({
     id:       Date.now(),
     member:   currentMember.name,
-    squad:    currentMember.squad,
     date:     document.getElementById("f-date")?.value || "",
+    type:     document.getElementById("f-type")?.value || "정기 QA",
+    summary:  document.getElementById("f-summary")?.value || "",
+    goal:     document.getElementById("f-goal")?.value || "",
+    goalState: document.getElementById("f-goalState")?.value || "",
+    simpleTotal: document.getElementById("f-simpleTotal")?.value || "",
     monitor:  document.getElementById("f-monitor")?.value || "",
     coaching: getCoachingText(),
     feedback: document.getElementById("f-feedback")?.value || "",
@@ -2266,14 +2778,20 @@ async function loadDraftById(id) {
 
   const sameMember = currentMember && currentMember.name === d.member && document.getElementById("appScreen").style.display !== "none";
   if (!sameMember) {                      // 다른 팀원(또는 팀원 선택 화면)이면 그 팀원 화면으로 먼저 이동
-    const m = allMembers.find(x => x.name === d.member) || { name: d.member, squad: d.squad || "" };
+    const m = allMembers.find(x => x.name === d.member) || { name: d.member, status: "" };
     showMemberScreen(m);
     loadHistory();
   }
-  switchTab("new", document.querySelectorAll(".tab-btn")[0]);
+  switchTab("new");
   buildQaBody(); clearStt();              // 깨끗한 상태에서 복원
   document.getElementById("f-date").value    = d.date || document.getElementById("f-date").value;
-  document.getElementById("f-monitor").value = d.monitor || "";
+  document.getElementById("f-monitor").value = ADMINS.includes(d.monitor) ? d.monitor : "";
+  document.getElementById("f-type").value    = RECORD_TYPES.includes(d.type) ? d.type : "정기 QA";
+  document.getElementById("f-summary").value = d.summary || "";
+  document.getElementById("f-goal").value    = d.goal || "";
+  document.getElementById("f-goalState").value = d.goalState !== undefined ? d.goalState : "진행 중";
+  document.getElementById("f-simpleTotal").value = d.simpleTotal || "";
+  onTypeChange();
   const hasQa = Array.isArray(d.qa);
   if (hasQa) restoreFormState(d);
   setCoachingText(d.coaching || "");
@@ -2305,8 +2823,8 @@ function renderDraftSidebar() {
   list.innerHTML = drafts.map(d => `
     <div class="draft-item" onclick="loadDraftById(${d.id})">
       <button class="draft-item-del" onclick="event.stopPropagation();deleteDraftById(${d.id})">✕</button>
-      <div class="draft-item-name">${d.member}</div>
-      <div class="draft-item-time">${d.date||"-"}${Array.isArray(d.qa) ? " · 총점 " + d.qa.reduce((a, x) => a + (Number(x.score) || 0), 0) + "/100" : ""}<br/>${d.savedAt}</div>
+      <div class="draft-item-name">${esc(d.member)}</div>
+      <div class="draft-item-time">${d.date||"-"} · ${esc(d.type || "정기 QA")}${SIMPLE_TYPES.includes(d.type) ? (d.simpleTotal !== "" && d.simpleTotal !== undefined ? " · " + esc(d.simpleTotal) + "점" : "") : (Array.isArray(d.qa) ? " · 총점 " + d.qa.reduce((a, x) => a + (Number(x.score) || 0), 0) + "/100" : "")}<br/>${d.savedAt}</div>
     </div>`).join("");
 }
 
