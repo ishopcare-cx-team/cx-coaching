@@ -375,6 +375,26 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
 
 /* 임시저장 사이드바 */
 .app-layout{display:flex;position:relative;}
+.member-side{width:190px;flex-shrink:0;position:sticky;top:58px;height:calc(100vh - 58px);background:#fff;border-right:1px solid var(--br);display:flex;flex-direction:column;transition:width .2s ease;z-index:5;}
+.ms-head{display:flex;align-items:center;justify-content:space-between;padding:12px 10px 8px 14px;}
+.ms-title{font-size:13px;font-weight:700;color:var(--bld);white-space:nowrap;}
+.ms-toggle{border:1px solid var(--br);background:#fff;border-radius:7px;width:28px;height:28px;cursor:pointer;color:var(--bld);font-size:15px;line-height:1;flex-shrink:0;}
+.ms-toggle:hover{background:var(--bll);}
+.ms-body{flex:1;overflow-y:auto;padding:0 8px 16px;}
+.ms-search{width:100%;box-sizing:border-box;padding:7px 10px;border:1.5px solid var(--br);border-radius:8px;font-family:inherit;font-size:13px;margin-bottom:6px;outline:none;}
+.ms-search:focus{border-color:var(--bl);}
+.ms-item{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;padding:8px 10px;border:none;background:none;border-radius:8px;font-family:inherit;font-size:14px;color:var(--tx);cursor:pointer;text-align:left;}
+.ms-item:hover{background:var(--bll);}
+.ms-item.on{background:var(--bl);color:#fff;font-weight:700;}
+.ms-item.on .cm-count{background:#fff;}
+.ms-item .cm-count{margin-left:0;font-size:10px;padding:0 6px;}
+.ms-group{margin-top:8px;border-top:1px solid var(--br);padding-top:6px;}
+.ms-group>summary{cursor:pointer;font-size:12px;color:var(--mt);font-weight:600;padding:6px 10px;}
+.ms-group .ms-item{color:var(--mt);}
+.ms-empty{font-size:12px;color:var(--mt);padding:10px;}
+.member-side.collapsed{width:44px;}
+.member-side.collapsed .ms-title,.member-side.collapsed .ms-body{display:none;}
+.member-side.collapsed .ms-head{padding:12px 8px;justify-content:center;}
 .draft-sidebar{width:0;overflow:hidden;transition:width .25s ease;flex-shrink:0;background:#fff;border-right:1px solid var(--br);position:relative;z-index:50;}
 .draft-sidebar.open{width:196px;}
 .sb-inner{width:196px;padding:12px;}
@@ -516,6 +536,38 @@ details.sec-fold:not([open])>summary::after{content:" ▾ 펼치기";}
 .cm-sel{width:100%;padding:7px 10px;border:1.5px solid var(--br);border-radius:8px;font-family:inherit;font-size:13px;margin-bottom:8px;background:#fff;}
 .cm-form .text-area{min-height:80px;}
 .cm-form-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;font-size:11.5px;color:var(--mt);}
+:root{--pb:#D4E8F7;--pbd:#B9D8F0;--pbt:#24527A;--pbtd:#1B3F60;--pbs:#6EA8D8;--pbsd:#5A97C9;}
+.topbar{background:#D8EBF8;box-shadow:0 2px 10px rgba(110,168,216,.18);border-bottom:1px solid #C9E1F4;}
+.topbar-icon{background:#fff;}
+.topbar-title{color:var(--pbtd);}
+.topbar-tag{background:rgba(255,255,255,.7);color:var(--pbt);border-color:var(--pbd);}
+.back-btn{background:#fff;border-color:var(--pbd);color:var(--pbt);}
+.back-btn:hover{background:#F2F8FD;}
+.member-hero{background:#D6EAF8;border:1px solid #C9E1F4;}
+.hero-name{color:var(--pbtd);}
+.hero-meta{color:#4B6F90;} .hero-meta b{color:var(--pbtd);}
+.hero-score{color:var(--pbtd);}
+.hs-diff.up{color:#047857;} .hs-diff.dn{color:#B91C1C;}
+.card-head{background:#E4F1FB;border-bottom:1px solid #D2E6F6;}
+.card-head-title{color:var(--pbt);}
+.tab-btn.active{background:var(--pb);color:var(--pbtd);box-shadow:none;}
+.sel-tab.on{background:var(--pb);color:var(--pbtd);}
+.ms-item.on{background:var(--pb);color:var(--pbtd);}
+.cm-chip.on{background:var(--pb);border-color:var(--pbd);color:var(--pbtd);}
+.btn-save,.float-btn-save,.auto-btn,.btn-edit-save,.cc-no::before{background:var(--pbs);}
+.btn-save:hover,.float-btn-save:hover,.btn-edit-save:hover{background:var(--pbsd);}
+.qa-total-fill{background:var(--pbs);}
+.brand-mark{background:var(--pb);}
+/* 홈 · 사이드바 */
+.topbar-right{display:flex;align-items:center;gap:8px;}
+body.at-home .member-hero:not(.home-hero),body.at-home .tabs,body.at-home .tab-pane{display:none!important;}
+body:not(.at-home) #homePane{display:none!important;}
+.home-hero .hs-num{font-size:30px;}
+.ms-home{font-weight:600;color:var(--pbt);}
+.ms-sep{height:1px;background:var(--br);margin:6px 4px 8px;}
+.ms-sprout{margin-right:6px;font-size:13px;}
+.member-side.collapsed .ms-body{display:none;}
+.app-layout{z-index:1;}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
 </head>
@@ -531,7 +583,7 @@ details.sec-fold:not([open])>summary::after{content:" ▾ 펼치기";}
 <!-- 로그인 화면 -->
 <div id="lockScreen" style="min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2rem;background:linear-gradient(160deg,#F7FBFE 0%,#F5F9FD 55%,#F8FAFC 100%);padding:2rem;">
   <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;">
-    <div style="width:60px;height:60px;background:#3E749F;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:27px;">🌱</div>
+    <div class="theme-ico" style="width:60px;height:60px;background:#D4E8F7;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:27px;">🌱</div>
     <div style="font-size:22px;font-weight:700;color:#0F172A;letter-spacing:-.03em;">성장 코칭 노트</div>
     <div style="font-size:14px;color:#64748B;">CX팀 아이샵케어</div>
   </div>
@@ -547,7 +599,7 @@ details.sec-fold:not([open])>summary::after{content:" ▾ 펼치기";}
     <input type="password" id="lockInput" class="login-inp" placeholder="비밀번호를 입력하세요" autocomplete="current-password"
       onkeydown="if(event.key==='Enter') checkLock()"/>
     <button onclick="checkLock()"
-      style="width:100%;padding:12px;background:#3E749F;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:4px;">
+      style="width:100%;padding:12px;background:#6EA8D8;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:4px;">
       들어가기
     </button>
     <div id="lockErr" style="font-size:13px;color:#991B1B;margin-top:8px;min-height:20px;"></div>
@@ -557,49 +609,33 @@ details.sec-fold:not([open])>summary::after{content:" ▾ 펼치기";}
 </div>
 
 <!-- 팀원 선택 -->
-<div id="selectScreen" class="hidden">
-  <div class="brand">
-    <div class="brand-mark">🌱</div>
-    <div class="brand-name">성장 코칭 노트</div>
-    <div class="brand-sub">CX팀 아이샵케어 · 관리자</div>
-  </div>
-  <div class="sel-card" id="selCard">
-    <div class="sel-tabs">
-      <button class="sel-tab on" id="seltab-members" onclick="switchSelTab('members')">👥 팀원 선택</button>
-      <button class="sel-tab" id="seltab-inbox" onclick="switchSelTab('inbox')">💬 팀원 의견함 <span id="inboxCount"></span></button>
-    </div>
-    <div id="selPane-members">
-      <div class="sel-sub">구글 시트 '팀원목록' 탭에 추가하면 자동으로 나타나요. (B열 상태가 휴직·퇴사면 아래에 따로 보여요)</div>
-      <div id="squadWrap"></div>
-    </div>
-    <div id="selPane-inbox" class="hidden">
-      <div class="ib-filters">
-        <div class="cm-chips" id="ibState"></div>
-        <div style="display:flex;gap:6px;">
-          <select id="ibMember" class="cm-sel" style="width:auto;margin:0;" onchange="renderInbox()"></select>
-          <select id="ibSort" class="cm-sel" style="width:auto;margin:0;" onchange="renderInbox()"><option value="new">최신순</option><option value="old">과거순</option></select>
-        </div>
-      </div>
-      <div id="inboxList"></div>
-    </div>
-    <div class="sel-hint">팀원을 선택하면 그 팀원의 성장 기록 화면으로 이동해요 · <button class="login-switch" onclick="logout()">로그아웃</button></div>
-  </div>
-</div>
-
 <!-- 메인 앱 -->
 <div id="appScreen">
   <div class="topbar">
     <div class="topbar-left">
-      <div class="topbar-icon">🌱</div>
+      <div class="topbar-icon theme-ico">🌱</div>
       <span class="topbar-title">성장 코칭 노트</span>
       <span class="topbar-tag">CX팀 아이샵케어</span>
       <span class="topbar-tag member-only">팀원 화면 · 읽기 전용</span>
     </div>
-    <button class="back-btn admin-only" onclick="goSelect()">← 팀원 선택</button>
-    <button class="back-btn member-only" onclick="logout()">로그아웃</button>
+    <div class="topbar-right">
+      <button class="back-btn" onclick="logout()">로그아웃</button>
+    </div>
   </div>
 
   <div class="app-layout">
+    <!-- 팀원 사이드바 (관리자) -->
+    <aside class="member-side admin-only" id="memberSide">
+      <div class="ms-head">
+        <span class="ms-title">👥 팀원</span>
+        <button class="ms-toggle" onclick="toggleMemberSide()" title="접기 / 펼치기"><span class="ms-ico">«</span></button>
+      </div>
+      <div class="ms-body">
+        <button class="ms-item ms-home" id="msHome" onclick="goHome()"><span>🏠 홈 · 의견함</span><span id="msHomeCount"></span></button>
+        <div class="ms-sep"></div>
+        <div id="msList"></div>
+      </div>
+    </aside>
     <!-- 임시저장 사이드바 -->
     <div class="draft-sidebar admin-only" id="draftSidebar">
       <div class="sb-inner">
@@ -613,6 +649,30 @@ details.sec-fold:not([open])>summary::after{content:" ▾ 펼치기";}
     <!-- 메인 -->
     <div class="app-main">
   <div class="page">
+
+    <!-- 관리자 홈 -->
+    <div id="homePane" class="admin-only">
+      <div class="member-hero home-hero">
+        <div>
+          <div class="hero-name"><span class="theme-ico">🌱</span> 성장 코칭 노트 · 관리자</div>
+          <div class="hero-meta"><span>왼쪽에서 팀원을 선택하면 그 팀원의 성장 기록이 열려요.</span></div>
+        </div>
+        <div class="hero-score" id="homeStats"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-head-title">💬 팀원 의견함 <span id="inboxCount"></span></span></div>
+        <div class="card-body">
+          <div class="ib-filters">
+            <div class="cm-chips" id="ibState"></div>
+            <div style="display:flex;gap:6px;">
+              <select id="ibMember" class="cm-sel" style="width:auto;margin:0;" onchange="renderInbox()"></select>
+              <select id="ibSort" class="cm-sel" style="width:auto;margin:0;" onchange="renderInbox()"><option value="new">최신순</option><option value="old">과거순</option></select>
+            </div>
+          </div>
+          <div id="inboxList"></div>
+        </div>
+      </div>
+    </div>
 
     <!-- 팀원 헤더 -->
     <div class="member-hero">
@@ -951,6 +1011,10 @@ function goalBadge(st) {
 /* ── 초기화 ── */
 async function initAfterAuth() {
   document.body.classList.add(isAdmin() ? "role-admin" : "role-member");
+  if (isAdmin()) {
+    let c = null; try { c = localStorage.getItem("cx_side_collapsed"); } catch(_) {}
+    toggleMemberSide(c === null ? window.innerWidth < 1100 : c === "1");
+  }
   buildQaBody();
   fillWriterSelect();
   setToday();
@@ -1015,47 +1079,27 @@ async function loadComments() {
 const commentsFor = (name, date) => commentsCache.filter(c => c.member === name && c.date === date);
 
 /* ── 팀원 선택 화면 (관리자) ── */
-function showSelect() {
+/* ── 관리자 홈: 사이드바 + 팀원 의견함 ── */
+function showHome() {
   document.getElementById("loadingScreen").classList.add("hidden");
-  document.getElementById("appScreen").style.display = "none";
-  document.getElementById("selectScreen").classList.remove("hidden");
+  document.getElementById("appScreen").style.display = "block";
+  document.body.classList.add("at-home");
+  currentMember = null;
   const fd = document.getElementById("floatDraft"); if (fd) fd.classList.remove("visible");
-
-  const wrap = document.getElementById("squadWrap");
-  if (!allMembers.length) {
-    wrap.innerHTML = `<div class="sel-err">⚠️ 팀원 목록을 불러올 수 없어요.<br><small style="opacity:.8;">Apps Script 배포와 '팀원목록' 탭을 확인해주세요.</small></div>`;
-  } else {
-    const unreadOf = n => commentsCache.filter(c => c.member === n && !c.read).length;
-    const btn = m => {
-      const u = unreadOf(m.name);
-      return `<button class="member-btn" data-name="${esc(m.name)}" onclick="openMember(this.dataset.name)">
-        <span>${esc(m.name)}${m.status && m.status !== "재직" ? ` <small style="color:var(--mt);">(${esc(m.status)})</small>` : ""}</span>
-        ${u ? `<span class="cm-count">💬 ${u}</span>` : ""}</button>`;
-    };
-    const active = allMembers.filter(m => !m.status || m.status === "재직");
-    const inactive = allMembers.filter(m => m.status && m.status !== "재직");
-    const section = (label, list) => `
-      <div class="squad-section">
-        <div class="squad-header"><span class="squad-label">${label}</span><div class="squad-line"></div><span class="squad-count">${list.length}명</span></div>
-        <div class="member-grid">${list.map(btn).join("")}</div>
-      </div>`;
-    wrap.innerHTML = section("CX팀", active) + (inactive.length ? section("휴직 · 퇴사", inactive) : "");
-  }
-
+  const active = allMembers.filter(m => !m.status || m.status === "재직").length;
+  const waiting = commentsCache.filter(c => !c.reply).length;
+  document.getElementById("homeStats").innerHTML = allMembers.length
+    ? `<div class="hs-num">${active}<span> 명</span></div><div class="hs-date">재직 중인 팀원 · 미답변 의견 ${waiting}건</div>`
+    : `<div class="hs-date">⚠️ 팀원 목록을 불러올 수 없어요. Apps Script 배포와 '팀원목록' 탭을 확인해주세요.</div>`;
+  renderMemberSide();
   renderInbox();
+  window.scrollTo({ top: 0 });
 }
+function showSelect() { showHome(); }
+async function goHome() { await loadComments(); showHome(); }
 
 /* ── 팀원 의견함 (관리자) ── */
-let selTab = "members", ibFilter = "unread";
-function switchSelTab(t) {
-  selTab = t;
-  ["members", "inbox"].forEach(k => {
-    document.getElementById("seltab-" + k).classList.toggle("on", k === t);
-    document.getElementById("selPane-" + k).classList.toggle("hidden", k !== t);
-  });
-  document.getElementById("selCard").classList.toggle("wide", t === "inbox");
-  if (t === "inbox") renderInbox();
-}
+let ibFilter = "unread";
 
 function ibItemHtml(c, pre, showName) {
   const rec = historyRowsCache.find(r => (r[2] || "") === c.date && currentMember && currentMember.name === c.member);
@@ -1123,7 +1167,7 @@ function openRecord(date, item) {
 
 function renderInbox() {
   const unread = commentsCache.filter(c => !c.read).length;
-  document.getElementById("inboxCount").innerHTML = unread ? `<span class="cm-count">${unread}</span>` : "";
+  document.getElementById("inboxCount").innerHTML = unread ? `<span class="cm-count">확인 안 함 ${unread}</span>` : "";
   const F = [["unread", "확인 안 함"], ["noreply", "미답변"], ["replied", "답변 완료"], ["all", "전체"]];
   const cnt = { unread, noreply: commentsCache.filter(c => !c.reply).length, replied: commentsCache.filter(c => c.reply).length, all: commentsCache.length };
   document.getElementById("ibState").innerHTML = F.map(([k, l]) =>
@@ -1146,9 +1190,49 @@ function renderInbox() {
   box.innerHTML = list.map(c => ibItemHtml(c, "ib", true)).join("");
 }
 
+/* ── 팀원 사이드바 (관리자): 다른 팀원으로 바로 이동 ── */
+function renderMemberSide() {
+  if (!isAdmin()) return;
+  const box = document.getElementById("msList"); if (!box) return;
+  const unreadOf = n => commentsCache.filter(c => c.member === n && !c.read).length;
+  const home = document.body.classList.contains("at-home");
+  document.getElementById("msHome").classList.toggle("on", home);
+  const totalUnread = commentsCache.filter(c => !c.read).length;
+  document.getElementById("msHomeCount").innerHTML = totalUnread ? `<span class="cm-count">${totalUnread}</span>` : "";
+  const item = m => {
+    const u = unreadOf(m.name), on = !home && currentMember && currentMember.name === m.name;
+    return `<button class="ms-item${on ? " on" : ""}" data-name="${esc(m.name)}" onclick="switchMember(this.dataset.name)">
+      <span><span class="ms-sprout">🌱</span>${esc(m.name)}</span>${u ? `<span class="cm-count">💬 ${u}</span>` : ""}</button>`;
+  };
+  const active = allMembers.filter(m => !m.status || m.status === "재직");
+  const inactive = allMembers.filter(m => m.status && m.status !== "재직");
+  box.innerHTML = active.map(item).join("") +
+    (inactive.length ? `<details class="ms-group"${inactive.some(m => !home && currentMember && m.name === currentMember.name) ? " open" : ""}><summary>휴직 · 퇴사 (${inactive.length})</summary>${inactive.map(item).join("")}</details>` : "") +
+    (!allMembers.length ? `<div class="ms-empty">팀원 목록을 불러오지 못했어요.</div>` : "");
+}
+
+async function switchMember(name) {
+  if (!document.body.classList.contains("at-home") && currentMember && currentMember.name === name) return;
+  const writing = !document.body.classList.contains("at-home") && currentMember && document.getElementById("tab-new").classList.contains("active") && formHasContent();
+  if (writing) {
+    if (!confirm("작성 중인 내용이 있어요.\n\n[확인] 임시저장하고 이동\n[취소] 이동하지 않기")) return;
+    saveDraft();
+  }
+  window.scrollTo({ top: 0 });
+  await openMember(name);
+}
+
+function toggleMemberSide(force) {
+  const el = document.getElementById("memberSide");
+  const collapsed = typeof force === "boolean" ? force : !el.classList.contains("collapsed");
+  el.classList.toggle("collapsed", collapsed);
+  el.querySelector(".ms-ico").textContent = collapsed ? "»" : "«";
+  try { localStorage.setItem("cx_side_collapsed", collapsed ? "1" : "0"); } catch(_) {}
+}
+
 function refreshComments() {
-  if (document.getElementById("appScreen").style.display !== "none" && currentMember) renderAllComments();
-  else showSelect();
+  if (!document.body.classList.contains("at-home") && currentMember) renderAllComments();
+  else showHome();
 }
 
 async function inboxReply(btn) {
@@ -1183,24 +1267,21 @@ async function openMember(name, date, item) {
   if (date) openRecord(date, item);
 }
 
-/* ── 뒤로 (관리자: 팀원 선택 / 팀원: 로그아웃) ── */
-function goSelect() {
-  if (!isAdmin()) { logout(); return; }
-  loadComments().then(showSelect);
-  showSelect();
-}
+function goSelect() { if (isAdmin()) goHome(); else logout(); }
 
 /* ── 팀원 화면 진입 ── */
 function showMemberScreen(member) {
   const changed = !currentMember || currentMember.name !== member.name;
   currentMember = member;
-  document.getElementById("selectScreen").classList.add("hidden");
+  document.body.classList.remove("at-home");
   document.getElementById("appScreen").style.display = "block";
   document.getElementById("heroName").textContent = member.name + " 매니저 | CX팀";
   const st = document.getElementById("heroSquad");
   st.textContent = member.status || "";
   st.style.display = member.status && member.status !== "재직" ? "" : "none";
   if (changed) resetForm();            // 다른 팀원 작성 내용이 섞이지 않게 초기화
+  renderMemberSide();
+  if (isAdmin()) { const on = document.querySelector(".tab-pane.active"); switchTab(on ? on.id.replace("tab-", "") : "history"); }
   if (!isAdmin()) switchTab("report");
 }
 
@@ -1415,7 +1496,7 @@ function sortComments(list, order) {
 }
 
 const CM_TYPES = ["상황 설명", "다시 검토 요청", "다짐 · 소감"];
-function renderAllComments() { historyRowsCache.forEach((r, idx) => renderComments(idx)); renderMemberComments(); }
+function renderAllComments() { historyRowsCache.forEach((r, idx) => renderComments(idx)); renderMemberComments(); renderMemberSide(); }
 
 function renderComments(idx) {
   const box = document.getElementById("cm-" + idx), badge = document.getElementById("cmb-" + idx);
