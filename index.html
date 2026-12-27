@@ -1460,7 +1460,7 @@ function renderHomeTests() {
         <div class="tm-names">${notYet.length ? notYet.map(n => `<span class="tm-name" style="cursor:default;">🌱 ${esc(n)}</span>`).join("") : `<span class="tm-ok">모두 응시했어요 👏</span>`}</div>
         <div class="detail-label" style="margin-top:14px;">문항별 정답률 (팀 전체)</div>
         <table class="rp-table">${t.questions.map((q, i) => `<tr><td style="width:36px;"><b>${i + 1}</b></td>
-          <td>${q.type === "essay" ? `<span class="badge" style="background:#F5F3FF;color:#5B21B6;">서술형</span> ` : ""}${esc(q.q)}<div class="tm-sub">${q.type === "essay" ? "핵심 키워드: " + esc(q.keywords) : "정답: " + (q.multi ? q.answers.map(k => (k + 1) + ". " + esc(q.options[k])).join(" / ") + " (복수 정답)" : esc(q.options[q.answer]))} · ${q.points}점</div></td>
+          <td>${q.type === "essay" ? `<span class="badge" style="background:#F5F3FF;color:#5B21B6;">서술형</span> ` : ""}${esc(q.q)}<div class="tm-sub">${q.type === "essay" ? (String(q.keywords || "").trim() ? "핵심 키워드: " + esc(q.keywords) : "풀이 기준 자동 채점") : "정답: " + (q.multi ? q.answers.map(k => (k + 1) + ". " + esc(q.options[k])).join(" / ") + " (복수 정답)" : esc(q.options[q.answer]))} · ${q.points}점</div></td>
           <td style="width:160px;"><div class="rp-bar"><i style="width:${rate[i] || 0}%;background:${(rate[i] ?? 100) >= 70 ? "#6EA8D8" : "#F59E0B"};"></i></div></td><td style="width:50px;"><b>${rate[i] === null ? "-" : rate[i] + "%"}</b></td></tr>`).join("")}</table>
       </div>` : ""}
     </div>`;
@@ -1470,11 +1470,11 @@ function renderHomeTests() {
     ${cards || `<div class="card"><div class="card-body"><div class="history-empty">아직 시트에 만든 월말 테스트가 없어요.<br><small style="color:#94a3b8;">시트 '월말테스트' 탭에 테스트를, '월말테스트_문제' 탭에 문제를 적은 뒤 '시트 다시 불러오기'를 눌러주세요.</small></div></div></div>`}`;
 }
 function essayReviewHtml(s, e) {
-  const groups = String(e.keywords || "").split(/[,，\n]/).map(g => g.trim()).filter(Boolean);
+  const groups = e.groups || String(e.keywords || "").split(/[,，\n]/).map(g => g.trim()).filter(Boolean);
   return `<div class="es-item">
     <div class="tt-qq"><b>${e.no}. ${esc(e.q)}</b> <span class="tm-sub">(${e.points}점)</span></div>
     <div class="es-ans">${e.answer ? esc(e.answer) : `<span class="tm-none">답을 쓰지 않았어요</span>`}</div>
-    <div class="es-kw">${groups.map((g, k) => `<span class="tt-chip ${e.hit[k] ? "ok" : "no"}">${e.hit[k] ? "✓" : "✗"} ${esc(g)}</span>`).join("")}</div>
+    ${e.mode === "model" ? "" : `<div class="es-kw">${groups.map((g, k) => `<span class="tt-chip ${e.hit[k] ? "ok" : "no"}">${e.hit[k] ? "✓" : "✗"} ${esc(g)}</span>`).join("")}</div>`}
     <div class="es-grade">자동 채점 <b>${e.auto}점</b> →
       최종 <input type="number" min="0" max="${e.points}" step="0.5" value="${e.earned}" id="eg-${esc(s.id)}-${e.no}"/> / ${e.points}점
       <button class="btn-edit-save" data-id="${esc(s.id)}" data-no="${e.no}" onclick="gradeEssay(this)">점수 저장</button>
@@ -1749,7 +1749,7 @@ function resultCardHtml(t) {
       ${R.detail.map(d => d.type === "essay" ? `<div class="tt-qres ${d.earned >= d.points ? "ok" : d.earned > 0 ? "mid" : "no"}">
           <div class="tt-qq"><span class="tt-chip ${d.earned >= d.points ? "ok" : "no"}">서술형 ${d.earned} / ${d.points}점</span> <b>${d.no}. ${esc(d.q)}</b>${d.manual ? ` <span class="badge b-ok">관리자 확인</span>` : ""}</div>
           <div class="te-lbl">내 답</div><div class="es-ans">${String(d.picked || "").trim() ? esc(d.picked) : `<span class="tm-none">답을 쓰지 않았어요</span>`}</div>
-          <div class="te-lbl">핵심 키워드</div><div class="es-kw">${d.groups.map((g, k) => `<span class="tt-chip ${d.hit[k] ? "ok" : "no"}">${d.hit[k] ? "✓" : "✗"} ${esc(g)}</span>`).join("")}</div>
+          ${d.kw ? `<div class="te-lbl">핵심 키워드</div><div class="es-kw">${d.groups.map((g, k) => `<span class="tt-chip ${d.hit[k] ? "ok" : "no"}">${d.hit[k] ? "✓" : "✗"} ${esc(g)}</span>`).join("")}</div>` : ""}
           ${d.model ? `<div class="te-lbl">모범 답안</div><div class="es-ans model">${esc(d.model)}</div>` : ""}
           ${d.explain ? `<div class="tt-ex">💡 ${esc(d.explain)}</div>` : ""}</div>`
         : `<div class="tt-qres ${d.earned ? "ok" : "no"}">
