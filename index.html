@@ -564,6 +564,7 @@ tr.has-cm>td{background:#FBFAFF;}
 .tt-sheet th{background:#E8F0E8;border:1px solid #CBD5C0;padding:5px 7px;font-weight:700;color:#334155;text-align:left;}
 .tt-sheet td{border:1px solid #E2E8F0;padding:5px 7px;}
 .tt-guide-tips{margin:10px 0 0 18px;font-size:13px;line-height:1.85;color:var(--tx);}
+.tt-conv{display:inline-block;margin-top:2px;font-size:12px;color:var(--pbt);background:var(--pb);border-radius:999px;padding:2px 10px;} .tt-conv b{font-size:14px;}
 .tt-sc.ok{color:var(--gnt);} .tt-sc.mid{color:#B45309;} .tt-sc.no{color:var(--rdt);}
 .tt-qres.mid{border-left-color:var(--wnb);}
 .tt-ask{margin-top:12px;background:var(--wn);border:1px solid var(--wnb);border-radius:10px;padding:12px 14px;font-size:13px;color:#78350F;}
@@ -784,7 +785,7 @@ body:not(.at-home) #homePane{display:none!important;}
       <div class="tabs home-tabs">
         <button class="tab-btn active" id="hometab-team" onclick="switchHomeTab('team')">📊 팀 전체 현황</button>
         <button class="tab-btn" id="hometab-inbox" onclick="switchHomeTab('inbox')">💬 팀원 의견함 <span id="inboxCount"></span></button>
-        <button class="tab-btn" id="hometab-test" onclick="switchHomeTab('test')">📝 직무 테스트</button>
+        <button class="tab-btn" id="hometab-test" onclick="switchHomeTab('test')">📝 월말 테스트</button>
       </div>
       <div id="homeTest" class="hidden"><div id="testBody"></div></div>
       <div id="homeTeam"><div id="teamBody"><div class="history-empty">팀 전체 기록을 불러오는 중...</div></div></div>
@@ -823,7 +824,7 @@ body:not(.at-home) #homePane{display:none!important;}
       <button class="tab-btn" id="tabbtn-history" onclick="switchTab('history')">📂 성장 히스토리 (<span id="histCount">0</span>)</button>
       <button class="tab-btn" id="tabbtn-report" onclick="switchTab('report')">📈 <span class="member-only">나의 </span>성장 리포트</button>
       <button class="tab-btn" id="tabbtn-comments" onclick="switchTab('comments')">💬 <span class="admin-only">팀원 의견</span><span class="member-only">나의 의견</span> <span id="cmTabCount"></span></button>
-      <button class="tab-btn" id="tabbtn-tests" onclick="switchTab('tests')">📝 직무 테스트 <span id="testTabCount"></span></button>
+      <button class="tab-btn" id="tabbtn-tests" onclick="switchTab('tests')">📝 월말 테스트 <span id="testTabCount"></span></button>
       <button class="tab-btn admin-only" id="tabbtn-notes" onclick="switchTab('notes')">🗒 관리자 메모 <span id="noteTabCount"></span></button>
     </div>
 
@@ -857,9 +858,9 @@ body:not(.at-home) #homePane{display:none!important;}
       </div>
     </div>
 
-    <!-- 직무 테스트 탭 -->
+    <!-- 월말 테스트 탭 -->
     <div class="tab-pane" id="tab-tests">
-      <div class="card"><div class="card-head"><span class="card-head-title">📝 <span class="member-only">나의 </span>직무 테스트</span></div>
+      <div class="card"><div class="card-head"><span class="card-head-title">📝 <span class="member-only">나의 </span>월말 테스트</span></div>
         <div class="card-body"><div id="mtestBody"></div></div></div>
     </div>
 
@@ -898,7 +899,7 @@ body:not(.at-home) #homePane{display:none!important;}
         <div class="card-body">
           <div class="form-grid">
             <div class="field"><label>점수 (0~100)</label><input type="number" id="f-simpleTotal" min="0" max="100" placeholder="예: 80"/></div>
-            <div class="field"><label>&nbsp;</label><div style="font-size:12px;color:var(--mt);line-height:1.6;">보수교육·직무 테스트는 25개 QA 항목 없이 점수만 남겨요. 자세한 내용은 아래 '비고'에 적어주세요.</div></div>
+            <div class="field"><label>&nbsp;</label><div style="font-size:12px;color:var(--mt);line-height:1.6;">보수교육·월말 테스트는 25개 QA 항목 없이 점수만 남겨요. 자세한 내용은 아래 '비고'에 적어주세요.</div></div>
           </div>
         </div>
       </div>
@@ -990,7 +991,7 @@ body:not(.at-home) #homePane{display:none!important;}
 let AUTH = null;   // { role: "admin" | "member", name, code }
 try { AUTH = JSON.parse(sessionStorage.getItem("cx_auth") || "null"); } catch(_) { AUTH = null; }
 let ADMINS = ["김유나", "지주영", "유영지", "오해린"];
-const RECORD_TYPES = ["정기 QA", "비정기 QA", "민원 코칭", "기타", "보수교육", "직무 테스트"];   // 직무 테스트: 예전 기록 표시용
+const RECORD_TYPES = ["정기 QA", "비정기 QA", "민원 코칭", "기타", "보수교육", "직무 테스트"];   // 월말 테스트: 예전 기록 표시용
 const SIMPLE_TYPES = ["보수교육", "직무 테스트"];
 /* 기록 유형별 제목 쓰는 법 [형식, 예시] */
 /* 기록 유형별 제목 예시 */
@@ -1287,21 +1288,23 @@ async function deleteNote(btn) {
   try { await apiCall({ action: "deleteNote", id: btn.dataset.id }); await loadNotes(); renderNotes(); } catch (_) {}
 }
 
-/* ━━━━━━━━━━━━ 직무 테스트 ━━━━━━━━━━━━ */
+/* ━━━━━━━━━━━━ 월말 테스트 ━━━━━━━━━━━━ */
 let testsData = { tests: [], submits: [] }, memberTests = [], solvingTest = null, openTestId = null, editingTest = null, essayOpen = {};
-let timeOffset = 0, timerId = null, saveTimer = null, timeUp = false;
+let timeOffset = 0, timerId = null, saveTimer = null, timeUp = false, convMax = 0;
+const convHtml = c => convMax ? `<span class="tt-conv">반영 <b>${c}</b> / ${convMax}점</span>` : "";
 async function loadTests() {
   try {
     const r = await apiCall({ action: "read", kind: "tests" });
     if (r.status !== "ok") return;
     if (r.now) timeOffset = r.now - Date.now();
-    if (isAdmin()) testsData = { tests: r.tests || [], submits: r.submits || [] };
+    convMax = r.convMax || 0;
+    if (isAdmin()) testsData = { tests: r.tests || [], submits: r.submits || [], bands: r.bands || [] };
     else memberTests = r.tests || [];
   } catch (_) {}
 }
 const activeNames = () => allMembers.filter(m => !m.status || m.status === "재직").map(m => m.name);
 const srvNow = () => Date.now() + timeOffset;
-function fmtClock(ms) { ms = Math.max(0, ms); const s = Math.floor(ms / 1000); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+function fmtClock(ms) { ms = Math.max(0, ms); const s = Math.ceil(ms / 1000); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
 function usedMin(sb) { return sb.used ? sb.used + "분" : "-"; }
 function testStatusBadge(st) { return st === "공개" ? `<span class="badge b-ok">공개</span>` : st === "마감" ? `<span class="badge b-warn">마감</span>` : `<span class="badge" style="background:#F1F5F9;color:#64748B;">준비 중</span>`; }
 function subBadge(st) { return st === "진행 중" ? `<span class="badge b-warn">⏱ 진행 중</span>` : st === "시간 종료" ? `<span class="badge b-bad">⏰ 시간 종료</span>` : `<span class="badge b-ok">제출</span>`; }
@@ -1309,7 +1312,7 @@ const scoreCls = s => s >= 80 ? "ok" : s >= 60 ? "mid" : "no";
 const kindsText = t => [t.kinds && t.kinds.choice ? `객관식 ${t.kinds.choice}` : "", t.kinds && t.kinds.essay ? `서술형 ${t.kinds.essay}` : ""].filter(Boolean).join(" · ");
 function testKinds(t) { return { choice: t.questions.filter(q => q.type !== "essay").length, essay: t.questions.filter(q => q.type === "essay").length }; }
 
-/* ── 관리자 홈 — 직무 테스트 탭 ── */
+/* ── 관리자 홈 — 월말 테스트 탭 ── */
 function renderHomeTests() {
   const box = document.getElementById("testBody"); if (!box) return;
   if (editingTest) { box.innerHTML = testEditorHtml(); return; }
@@ -1318,6 +1321,7 @@ function renderHomeTests() {
     const subs = testsData.submits.filter(s => s.testId === t.id);
     const done = subs.filter(s => s.status !== "진행 중");
     const avg = done.length ? Math.round(done.reduce((a, s) => a + s.score, 0) / done.length) : null;
+    const avgConv = done.length ? Math.round(done.reduce((a, s) => a + s.conv, 0) / done.length * 10) / 10 : null;
     const notYet = names.filter(n => !subs.some(s => s.member === n));
     const open = openTestId === t.id;
     const rate = t.questions.map((q, i) => { const v = done.map(s => s.qrate[i]).filter(x => x !== null && x !== undefined); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 100) : null; });
@@ -1327,7 +1331,7 @@ function renderHomeTests() {
       <div class="tt-top">
         <div><div class="tt-title">📝 ${esc(t.title)} ${testStatusBadge(t.status)}</div>
           <div class="tt-meta">⏱ ${t.limit}분 · ${kindsText({ kinds: testKinds(t) })} · 만점 ${t.questions.reduce((a, q) => a + q.points, 0)}점${t.fixed ? " · 🔒 문제 확정됨" : ""}${t.desc ? " · " + esc(t.desc) : ""}</div></div>
-        <div class="tt-stats"><div><b>${done.length}</b><span>/ ${names.length}명 응시</span></div><div><b>${avg === null ? "-" : avg}</b><span>평균 점수</span></div></div>
+        <div class="tt-stats"><div><b>${done.length}</b><span>/ ${names.length}명 응시</span></div><div><b>${avg === null ? "-" : avg}</b><span>평균 점수</span></div>${convMax ? `<div><b>${avgConv === null ? "-" : avgConv}</b><span>/ ${convMax} 평균 반영</span></div>` : ""}</div>
       </div>
       <div class="tt-actions">
         <button class="mini-btn" onclick="openTestId=${open ? "null" : `'${t.id}'`};renderHomeTests()">${open ? "결과 접기 ▴" : "결과 보기 ▾"}</button>
@@ -1339,15 +1343,16 @@ function renderHomeTests() {
       ${open ? `
       <div class="tt-result">
         <div class="detail-label">팀원별 점수</div>
-        ${subs.length ? `<table class="tm-table" style="min-width:0;"><thead><tr><th>이름</th><th>점수</th><th>상태</th><th>소요 시간</th><th>제출</th><th></th></tr></thead><tbody>
+        ${subs.length ? `<table class="tm-table" style="min-width:0;"><thead><tr><th>이름</th><th>점수</th>${convMax ? `<th>반영 점수 (${convMax}점)</th>` : ""}<th>상태</th><th>소요 시간</th><th>제출</th><th></th></tr></thead><tbody>
           ${subs.slice().sort((a, b) => b.score - a.score).map(s => `<tr><td><b>🌱 ${esc(s.member)}</b></td>
             <td>${s.status === "진행 중" ? `<span class="tm-none">-</span>` : `<b style="font-size:15px;" class="tt-sc ${scoreCls(s.score)}">${s.score}점</b> <span class="tm-sub">${s.earned}/${s.max}</span>`}</td>
+            ${convMax ? `<td>${s.status === "진행 중" ? `<span class="tm-none">-</span>` : `<b style="font-size:15px;color:var(--pbtd);">${s.conv}</b> <span class="tm-sub">/ ${convMax}</span>`}</td>` : ""}
             <td>${subBadge(s.status)}</td>
             <td class="tm-sub">${s.status === "진행 중" ? `남은 ${fmtClock(s.startedAt + t.limit * 60000 - srvNow())}` : usedMin(s)}</td>
             <td class="tm-sub">${s.status === "진행 중" ? "-" : relTime(s.at)}</td>
             <td style="white-space:nowrap;">${s.essays.length && s.status !== "진행 중" ? `<button class="mini-btn" data-id="${esc(s.id)}" onclick="essayOpen[this.dataset.id]=!essayOpen[this.dataset.id];renderHomeTests()">서술형 채점 확인 ${essayOpen[s.id] ? "▴" : "▾"}</button> ` : ""}
               <button class="nt-del" style="margin-left:0;" data-id="${esc(s.id)}" onclick="resetSubmit(this)">다시 풀기 허용</button></td></tr>
-            ${essayOpen[s.id] ? `<tr><td colspan="6" class="es-wrap">${s.essays.map(e => essayReviewHtml(s, e)).join("")}</td></tr>` : ""}`).join("")}</tbody></table>`
+            ${essayOpen[s.id] ? `<tr><td colspan="${convMax ? 7 : 6}" class="es-wrap">${s.essays.map(e => essayReviewHtml(s, e)).join("")}</td></tr>` : ""}`).join("")}</tbody></table>`
           : `<div class="history-empty" style="padding:1rem;">아직 응시한 팀원이 없어요.</div>`}
         <div class="detail-label" style="margin-top:14px;">미응시 ${notYet.length}명</div>
         <div class="tm-names">${notYet.length ? notYet.map(n => `<span class="tm-name" style="cursor:default;">🌱 ${esc(n)}</span>`).join("") : `<span class="tm-ok">모두 응시했어요 👏</span>`}</div>
@@ -1362,7 +1367,7 @@ function renderHomeTests() {
       <div style="display:flex;gap:6px;"><button class="mini-btn" onclick="showGuide=!showGuide;renderHomeTests()">📄 시트에서 문제 만드는 법 ${showGuide ? "▴" : "▾"}</button>
       <button class="btn-edit-save" style="padding:8px 14px;font-size:13px;" onclick="reloadTests(this)">🔄 시트 다시 불러오기</button></div></div>
     ${showGuide ? guideHtml() : ""}
-    ${cards || `<div class="card"><div class="card-body"><div class="history-empty">아직 시트에 만든 직무 테스트가 없어요.<br><small style="color:#94a3b8;">'📄 시트에서 문제 만드는 법'을 열어 순서대로 해보세요.</small></div></div></div>`}`;
+    ${cards || `<div class="card"><div class="card-body"><div class="history-empty">아직 시트에 만든 월말 테스트가 없어요.<br><small style="color:#94a3b8;">'📄 시트에서 문제 만드는 법'을 열어 순서대로 해보세요.</small></div></div></div>`}`;
 }
 function essayReviewHtml(s, e) {
   const groups = String(e.keywords || "").split(/[,，\n]/).map(g => g.trim()).filter(Boolean);
@@ -1396,17 +1401,17 @@ async function unfixTest(btn) {
 }
 function guideHtml() {
   const th = a => a.map(x => `<th>${x}</th>`).join("");
-  return `<div class="card"><div class="card-head"><span class="card-head-title">📄 매달 직무 테스트 만드는 순서</span></div><div class="card-body tt-guide">
+  return `<div class="card"><div class="card-head"><span class="card-head-title">📄 매달 월말 테스트 만드는 순서</span></div><div class="card-body tt-guide">
     <ol>
-      <li>구글 시트 <b>'직무테스트_문제'</b> 탭에 문제를 한 줄에 하나씩 적어요. <b>테스트명</b>은 모든 줄에 똑같이 적어요 (예: <code>2027년 1월 직무 테스트</code>).</li>
-      <li><b>'직무테스트'</b> 탭에 같은 테스트명으로 한 줄을 추가하고, 상태는 <b>준비 중</b>, 제한 시간은 <b>60</b>으로 둬요.</li>
+      <li>구글 시트 <b>'월말테스트_문제'</b> 탭에 문제를 한 줄에 하나씩 적어요. <b>테스트명</b>은 모든 줄에 똑같이 적어요 (예: <code>2027년 1월 월말 테스트</code>).</li>
+      <li><b>'월말테스트'</b> 탭에 같은 테스트명으로 한 줄을 추가하고, 상태는 <b>준비 중</b>, 제한 시간은 <b>60</b>으로 둬요.</li>
       <li>여기서 <b>🔄 시트 다시 불러오기</b>를 눌러 문제 수와 ⚠️ 안내가 없는지 확인해요.</li>
       <li>시트에서 상태를 <b>공개</b>로 바꾸면 팀원 화면에 나타나요. 기간이 끝나면 <b>마감</b>으로 바꿔요.</li>
     </ol>
-    <div class="detail-label" style="margin-top:12px;">'직무테스트_문제' 탭 쓰는 법</div>
+    <div class="detail-label" style="margin-top:12px;">'월말테스트_문제' 탭 쓰는 법</div>
     <div class="tm-wrap"><table class="tt-sheet"><thead><tr>${th(["테스트명", "유형", "문제", "보기1", "보기2", "보기3", "…보기5", "정답", "핵심 키워드", "배점", "풀이"])}</tr></thead><tbody>
-      <tr><td>2027년 1월 직무 테스트</td><td>객관식</td><td>VAN사 오류로 취소가 안 될 때 안내할 곳은?</td><td>카드사</td><td>VAN사</td><td>본사</td><td></td><td><b>2</b></td><td class="tm-none">(비워요)</td><td>5</td><td>VAN사에서 처리해요</td></tr>
-      <tr><td>2027년 1월 직무 테스트</td><td>서술형</td><td>민원 고객 첫 멘트를 써주세요.</td><td class="tm-none" colspan="4">(비워요)</td><td><b>모범 답안</b>을 적어요</td><td><b>죄송/사과, 불편, 답답</b></td><td>10</td><td></td></tr>
+      <tr><td>2027년 1월 월말 테스트</td><td>객관식</td><td>VAN사 오류로 취소가 안 될 때 안내할 곳은?</td><td>카드사</td><td>VAN사</td><td>본사</td><td></td><td><b>2</b></td><td class="tm-none">(비워요)</td><td>5</td><td>VAN사에서 처리해요</td></tr>
+      <tr><td>2027년 1월 월말 테스트</td><td>서술형</td><td>민원 고객 첫 멘트를 써주세요.</td><td class="tm-none" colspan="4">(비워요)</td><td><b>모범 답안</b>을 적어요</td><td><b>죄송/사과, 불편, 답답</b></td><td>10</td><td></td></tr>
     </tbody></table></div>
     <ul class="tt-guide-tips">
       <li><b>객관식 정답</b> = 정답 보기의 번호 (1~5). 정답이 여러 개면 <code>2,4</code>처럼 쉼표로 적어요 → 팀원은 여러 개를 고르고, <b>모두 정확히</b> 골라야 점수를 받아요 · <b>서술형 정답</b> = 모범 답안 문장</li>
@@ -1414,6 +1419,7 @@ function guideHtml() {
       <li><b>배점</b>을 비우면 5점이에요. 총점은 팀원에게 100점 만점으로 바꿔서 보여줘요.</li>
       <li>문제 순서는 시트에 적힌 순서예요. <b>지난달 테스트 줄은 지우지 말고 그대로 두세요.</b> (지난 결과를 볼 때 필요해요)</li>
       <li>첫 팀원이 시작하면 문제가 <b>🔒 확정</b>돼요. 그 뒤에는 시트를 고쳐도 채점이 바뀌지 않아요.</li>
+      <li><b>반영 점수</b>는 <b>'월말테스트_환산'</b> 탭의 구간표로 계산해요 (최소 점수 이상 → 반영 점수). 구간표를 고치면 지난 결과에도 바로 다시 계산돼요.</li>
     </ul>
   </div></div>`;
 }
@@ -1429,7 +1435,7 @@ function editTest(id) {
 }
 function testEditorHtml() {
   const t = editingTest, L = t.locked, total = t.questions.reduce((a, q) => a + (Number(q.points) || 0), 0);
-  return `<div class="card"><div class="card-head"><span class="card-head-title">${t.id ? "✏️ 직무 테스트 수정" : "＋ 새 직무 테스트"}</span></div><div class="card-body">
+  return `<div class="card"><div class="card-head"><span class="card-head-title">${t.id ? "✏️ 월말 테스트 수정" : "＋ 새 월말 테스트"}</span></div><div class="card-body">
     ${L ? `<div class="tt-warn">이미 응시한 팀원이 있어서 <b>문제·정답·배점은 바꿀 수 없어요.</b> 제목·설명·상태·제한 시간만 바꿀 수 있어요.</div>` : ""}
     <div class="form-grid form-grid-3">
       <div class="field" style="grid-column:span 2;"><label>테스트 제목</label><input type="text" id="te-title" value="${esc(t.title)}" placeholder="예: VAN사·카드사 연계 절차 테스트"/></div>
@@ -1486,7 +1492,7 @@ async function saveTest(btn) {
     const r = await apiCall({ action: "saveTest", id: t.id, title: t.title, desc: t.desc, status: t.status, author: t.author, limit: t.limit, questions: t.questions });
     if (r.status !== "ok") throw new Error(r.message);
     editingTest = null; await loadTests(); openTestId = r.id; renderHomeTests();
-    showToast("✅ 직무 테스트를 저장했어요.", false);
+    showToast("✅ 월말 테스트를 저장했어요.", false);
   } catch (e) { showToast("❌ " + (e.message || "저장하지 못했어요."), true); btn.disabled = false; btn.textContent = "💾 저장"; }
 }
 async function resetSubmit(btn) {
@@ -1494,7 +1500,7 @@ async function resetSubmit(btn) {
   try { await apiCall({ action: "resetSubmit", id: btn.dataset.id }); await loadTests(); renderHomeTests(); renderMemberTests(); showToast("응시 기록을 지웠어요. 다시 풀 수 있어요.", false); } catch (_) {}
 }
 
-/* ── 팀원 화면 — 직무 테스트 탭 (팀원: 풀기·결과 / 관리자: 이 팀원의 점수만) ── */
+/* ── 팀원 화면 — 월말 테스트 탭 (팀원: 풀기·결과 / 관리자: 이 팀원의 점수만) ── */
 function renderMemberTests() {
   const box = document.getElementById("mtestBody"), badge = document.getElementById("testTabCount");
   if (!box || !currentMember) return;
@@ -1502,13 +1508,14 @@ function renderMemberTests() {
     const tests = testsData.tests.filter(t => t.status !== "숨김");
     const mine = testsData.submits.filter(s => s.member === currentMember.name);
     badge.textContent = tests.length ? `(${mine.filter(s => s.status !== "진행 중").length}/${tests.length})` : "";
-    box.innerHTML = tests.length ? `<table class="tm-table" style="min-width:0;"><thead><tr><th>테스트</th><th>점수</th><th>상태</th><th>소요 시간</th><th>제출</th></tr></thead><tbody>
+    box.innerHTML = tests.length ? `<table class="tm-table" style="min-width:0;"><thead><tr><th>테스트</th><th>점수</th>${convMax ? `<th>반영 점수 (${convMax}점)</th>` : ""}<th>상태</th><th>소요 시간</th><th>제출</th></tr></thead><tbody>
       ${tests.slice().reverse().map(t => { const s = mine.find(x => x.testId === t.id);
         return `<tr><td><b>📝 ${esc(t.title)}</b><div class="tm-sub">⏱ ${t.limit}분 · ${kindsText({ kinds: testKinds(t) })}</div></td>
           <td>${s && s.status !== "진행 중" ? `<span class="tt-score ${scoreCls(s.score)}" style="font-size:22px;">${s.score}<small>점</small></span>` : `<span class="tm-none">-</span>`}</td>
+          ${convMax ? `<td>${s && s.status !== "진행 중" ? `<b style="font-size:18px;color:var(--pbtd);">${s.conv}</b> <span class="tm-sub">/ ${convMax}</span>` : `<span class="tm-none">-</span>`}</td>` : ""}
           <td>${s ? subBadge(s.status) : `<span class="badge" style="background:#F1F5F9;color:#64748B;">미응시</span>`}</td>
           <td class="tm-sub">${s && s.status !== "진행 중" ? usedMin(s) : "-"}</td><td class="tm-sub">${s && s.status !== "진행 중" ? relTime(s.at) : "-"}</td></tr>`; }).join("")}</tbody></table>`
-      : `<div class="history-empty">아직 공개된 직무 테스트가 없어요.</div>`;
+      : `<div class="history-empty">아직 공개된 월말 테스트가 없어요.</div>`;
     return;
   }
   const waiting = memberTests.filter(t => !t.result && t.status === "공개").length;
@@ -1522,7 +1529,7 @@ function renderMemberTests() {
         <div class="tt-meta">⏱ 제한 시간 ${t.limit}분 · ${kindsText(t)} · 총 ${t.count}문항${t.desc ? " · " + esc(t.desc) : ""}</div></div>
       <button class="btn-edit-save" style="padding:9px 16px;font-size:13px;" data-id="${esc(t.id)}" onclick="${going ? "resumeTest" : "askStart"}(this.dataset.id)">${going ? "이어서 풀기 →" : "시작하기 →"}</button></div>
       <div id="ask-${esc(t.id)}"></div></div>`;
-  }).join("") : `<div class="history-empty">아직 공개된 직무 테스트가 없어요.</div>`;
+  }).join("") : `<div class="history-empty">아직 공개된 월말 테스트가 없어요.</div>`;
 }
 function askStart(id) {
   const t = memberTests.find(x => x.id === id), box = document.getElementById("ask-" + id);
@@ -1540,7 +1547,12 @@ async function startTest(id, btn) {
     const r = await apiCall({ action: "startTest", testId: id });
     if (r.status !== "ok") throw new Error(r.message);
     timeOffset = r.now - Date.now();
-    await loadTests(); resumeTest(id);
+    // 문제를 다시 불러오지 않고 받은 문제로 바로 시작 → 화면에 뜨는 순간부터 제한 시간이 줄어요
+    const t = memberTests.find(x => x.id === id);
+    t.progress = { startedAt: r.answers && r.answers.length ? r.startedAt : srvNow(), answers: r.answers || [] };   // 처음 시작: 화면에 뜨는 지금부터
+    t.questions = r.questions;
+    resumeTest(id);
+    loadTests();
   } catch (e) { showToast("❌ " + (e.message || "시작하지 못했어요."), true); btn.disabled = false; btn.textContent = "⏱ 지금 시작하기"; }
 }
 function resumeTest(id) {
@@ -1557,7 +1569,7 @@ const answeredCount = t => t.answers.filter((a, i) => t.questions[i].type === "e
 function solveHtml() {
   const t = solvingTest, done = answeredCount(t), n = t.questions.length;
   return `<div class="tt-timer" id="ttTimer"><span class="tt-tname">📝 ${esc(t.title)}</span>
-      <span class="tt-left">⏱ 남은 시간 <b id="ttClock">${fmtClock(t.startedAt + t.limit * 60000 - srvNow())}</b></span>
+      <span class="tt-left">⏱ 남은 시간 <b id="ttClock">${fmtClock(Math.min(t.limit * 60000, t.startedAt + t.limit * 60000 - srvNow()))}</b></span>
       <span class="tt-done" id="ttDone">${done} / ${n} 답함</span><span class="tt-saved" id="ttSaved"></span></div>
     <div class="tt-progress"><div><i id="ttBar" style="width:${done / n * 100}%"></i></div></div>
     ${t.questions.map((q, i) => `<div class="tt-solve">
@@ -1598,7 +1610,7 @@ async function saveProgress() {
 }
 function tickTimer() {
   if (!solvingTest) { clearInterval(timerId); return; }
-  const left = solvingTest.startedAt + solvingTest.limit * 60000 - srvNow();
+  const left = Math.min(solvingTest.limit * 60000, solvingTest.startedAt + solvingTest.limit * 60000 - srvNow());
   const c = document.getElementById("ttClock"), bar = document.getElementById("ttTimer");
   if (c) c.textContent = fmtClock(left);
   if (bar) { bar.classList.toggle("warn", left <= 10 * 60000 && left > 60000); bar.classList.toggle("danger", left <= 60000); }
@@ -1631,7 +1643,7 @@ function resultCardHtml(t) {
   return `<div class="card tt-card">
     <div class="tt-top"><div><div class="tt-title">📝 ${esc(t.title)} ${subBadge(R.status)}</div>
       <div class="tt-meta">${relTime(R.at)} 제출 · 소요 ${usedMin(R)} / ${t.limit}분${t.desc ? " · " + esc(t.desc) : ""}</div></div>
-      <div class="tt-score ${scoreCls(R.score)}">${R.score}<small>점</small></div></div>
+      <div style="text-align:right;"><div class="tt-score ${scoreCls(R.score)}">${R.score}<small>점</small></div>${convHtml(R.conv)}</div></div>
     <div class="tt-meta" style="margin:6px 0 10px;">${R.earned} / ${R.max}점 · 만점 문항 <b class="up">${ok}</b> / ${R.detail.length}${R.detail.some(d => d.type === "essay") ? " · 서술형은 자동 채점이라 관리자 확인 후 점수가 바뀔 수 있어요" : ""}</div>
     <details class="tt-explain" ${openTestId === t.id ? "open" : ""}><summary>문제 · 정답 · 풀이 보기</summary>
       ${R.detail.map(d => d.type === "essay" ? `<div class="tt-qres ${d.earned >= d.points ? "ok" : d.earned > 0 ? "mid" : "no"}">
@@ -2360,7 +2372,7 @@ async function saveRecord() {
   text.textContent = "💾 성장 기록 저장";
 }
 
-/* 기록 유형에 따라 입력 화면 바꾸기 — 보수교육·직무 테스트는 점수만 */
+/* 기록 유형에 따라 입력 화면 바꾸기 — 보수교육·월말 테스트는 점수만 */
 function onTypeChange() {
   const type = document.getElementById("f-type").value;
   const simple = SIMPLE_TYPES.includes(type);
