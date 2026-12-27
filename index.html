@@ -1320,11 +1320,14 @@ const kindsText = t => [t.kinds && t.kinds.choice ? `객관식 ${t.kinds.choice}
 function testKinds(t) { return { choice: t.questions.filter(q => q.type !== "essay").length, essay: t.questions.filter(q => q.type === "essay").length }; }
 
 /* ── 관리자 홈 — 월말 테스트 탭 ── */
+/* 월말 테스트 순서: 테스트명의 'YYYY년 M월' 기준 오래된 달부터 (1월 → 12월), 달이 없으면 시트 순서 */
+function testYm(t) { const m = String(t.title || "").match(/(\d{4})\s*[년.\-\/]\s*(\d{1,2})/); return m ? m[1] + "-" + ("0" + m[2]).slice(-2) : "9999-99"; }
+function testOrder(list) { return list.map((t, i) => ({ t, i })).sort((a, b) => testYm(a.t).localeCompare(testYm(b.t)) || a.i - b.i).map(x => x.t); }
 function renderHomeTests() {
   const box = document.getElementById("testBody"); if (!box) return;
   if (editingTest) { box.innerHTML = testEditorHtml(); return; }
   const names = activeNames();
-  const cards = testsData.tests.slice().reverse().map(t => {
+  const cards = testOrder(testsData.tests).map(t => {
     const subs = testsData.submits.filter(s => s.testId === t.id);
     const done = subs.filter(s => s.status !== "진행 중");
     const avg = done.length ? Math.round(done.reduce((a, s) => a + s.score, 0) / done.length) : null;
@@ -1371,10 +1374,8 @@ function renderHomeTests() {
     </div>`;
   }).join("");
   box.innerHTML = `<div class="rp-toolbar"><span>문제와 답지는 <b>구글 시트</b>에서 만들어요. 시트를 고친 뒤 '다시 불러오기'를 누르면 바로 반영돼요.</span>
-      <div style="display:flex;gap:6px;"><button class="mini-btn" onclick="showGuide=!showGuide;renderHomeTests()">📄 시트에서 문제 만드는 법 ${showGuide ? "▴" : "▾"}</button>
-      <button class="btn-edit-save" style="padding:8px 14px;font-size:13px;" onclick="reloadTests(this)">🔄 시트 다시 불러오기</button></div></div>
-    ${showGuide ? guideHtml() : ""}
-    ${cards || `<div class="card"><div class="card-body"><div class="history-empty">아직 시트에 만든 월말 테스트가 없어요.<br><small style="color:#94a3b8;">'📄 시트에서 문제 만드는 법'을 열어 순서대로 해보세요.</small></div></div></div>`}`;
+      <div style="display:flex;gap:6px;"><button class="btn-edit-save" style="padding:8px 14px;font-size:13px;" onclick="reloadTests(this)">🔄 시트 다시 불러오기</button></div></div>
+    ${cards || `<div class="card"><div class="card-body"><div class="history-empty">아직 시트에 만든 월말 테스트가 없어요.<br><small style="color:#94a3b8;">시트 '월말테스트' 탭에 테스트를, '월말테스트_문제' 탭에 문제를 적은 뒤 '시트 다시 불러오기'를 눌러주세요.</small></div></div></div>`}`;
 }
 function essayReviewHtml(s, e) {
   const groups = String(e.keywords || "").split(/[,，\n]/).map(g => g.trim()).filter(Boolean);
@@ -1516,7 +1517,7 @@ function renderMemberTests() {
     const mine = testsData.submits.filter(s => s.member === currentMember.name);
     badge.textContent = tests.length ? `(${mine.filter(s => s.status !== "진행 중").length}/${tests.length})` : "";
     box.innerHTML = tests.length ? `<table class="tm-table" style="min-width:0;"><thead><tr><th>테스트</th><th>점수</th>${convMax ? `<th>반영 점수 (${convMax}점)</th>` : ""}<th>상태</th><th>소요 시간</th><th>제출</th></tr></thead><tbody>
-      ${tests.slice().reverse().map(t => { const s = mine.find(x => x.testId === t.id);
+      ${testOrder(tests).map(t => { const s = mine.find(x => x.testId === t.id);
         return `<tr><td><b>📝 ${esc(t.title)}</b><div class="tm-sub">⏱ ${t.limit}분 · ${kindsText({ kinds: testKinds(t) })}</div></td>
           <td>${s && s.status !== "진행 중" ? `<span class="tt-score ${scoreCls(s.score)}" style="font-size:22px;">${s.score}<small>점</small></span>` : `<span class="tm-none">-</span>`}</td>
           ${convMax ? `<td>${s && s.status !== "진행 중" ? `<b style="font-size:18px;color:var(--pbtd);">${s.conv}</b> <span class="tm-sub">/ ${convMax}</span>` : `<span class="tm-none">-</span>`}</td>` : ""}
@@ -1528,7 +1529,7 @@ function renderMemberTests() {
   const waiting = memberTests.filter(t => !t.result && t.status === "공개").length;
   badge.innerHTML = waiting ? `<span class="cm-count">${waiting}</span>` : "";
   if (solvingTest) { box.innerHTML = solveHtml(); return; }
-  box.innerHTML = memberTests.length ? memberTests.slice().reverse().map(t => {
+  box.innerHTML = memberTests.length ? testOrder(memberTests).map(t => {
     if (t.result) return resultCardHtml(t);
     const going = !!t.progress, left = going ? t.progress.startedAt + t.limit * 60000 - srvNow() : 0;
     return `<div class="card tt-card"><div class="tt-top">
@@ -1742,8 +1743,9 @@ const ymLabel = ym => `${ym.slice(0, 4)}년 ${+ym.slice(5)}월`;
 // 고를 수 있는 달: 가장 오래된 기록이 있는 달 ~ 이번 달 (최대 24개월)
 function teamMonthOptions() {
   const cur = curYm(), first = (allHistory || []).map(r => ymOf(r[2])).filter(x => /^\d{4}-\d{2}$/.test(x)).sort()[0] || cur;
-  const out = lastMonths(24).filter(m => m >= first && m <= cur);
-  return (out.length ? out : [cur]).reverse();
+  const end = cur > "2027-12" ? cur : "2027-12";                // 2027년은 12월까지 미리 보여요
+  const out = lastMonths(48, end).filter(m => m >= first && m <= end);
+  return out.length ? out : [cur];
 }
 function monthChartSvg(data, sel) {
   const W = 900, H = 240, X0 = 44, X1 = W - 20, Y0 = 190, Y1 = 22, n = data.length, slot = (X1 - X0) / n;
@@ -1798,7 +1800,7 @@ function teamStats() {
 function renderTeam() {
   const box = document.getElementById("teamBody"); if (!box) return;
   if (!allHistory) { box.innerHTML = `<div class="history-empty">팀 전체 기록을 불러오는 중...</div>`; return; }
-  const opts = teamMonthOptions(); if (!teamMonth || !opts.includes(teamMonth)) teamMonth = opts[0];
+  const opts = teamMonthOptions(); if (!teamMonth || !opts.includes(teamMonth)) teamMonth = opts.includes(curYm()) ? curYm() : opts[opts.length - 1];
   const st = teamStats(), months = lastMonths(6, teamMonth), ym = teamMonth, M = +ym.slice(5), PM = +months[4].slice(5);
   const none = st.filter(x => !x.count), noMonth = st.filter(x => !x.thisMonth), stale = st.filter(x => x.days !== null && x.days >= 30);
   const withM = st.filter(x => x.mScore !== null);
