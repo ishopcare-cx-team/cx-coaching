@@ -497,6 +497,11 @@ body:not(.role-member) .member-only{display:none!important;}
 .has-tip::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 10px);z-index:50;width:max-content;max-width:420px;white-space:pre-line;background:#1B3F60;color:#fff;font-size:12px;font-weight:500;line-height:1.65;padding:10px 13px;border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.18);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s;pointer-events:none;}
 .has-tip::before{content:"";position:absolute;left:18px;top:calc(100% + 4px);border:6px solid transparent;border-bottom-color:#1B3F60;opacity:0;visibility:hidden;transition:opacity .15s;z-index:51;}
 .has-tip:hover::after,.has-tip:focus::after,.has-tip:hover::before,.has-tip:focus::before{opacity:1;visibility:visible;transform:none;}
+.rp-rep{max-height:330px;overflow-y:auto;padding-right:6px;margin:0;}
+.rp-rep::-webkit-scrollbar{width:6px;}.rp-rep::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:3px;}
+.ym-pick{display:inline-flex;gap:6px;align-items:center;}
+.rp-lg .lg-dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:2.5px solid #3E749F;background:#fff;box-sizing:border-box;margin-right:5px;vertical-align:-1px;}
+.rp-lg .lg-dia{display:inline-block;width:9px;height:9px;transform:rotate(45deg);margin:0 6px 0 2px;vertical-align:0;}
 .rp-cnt{font-size:12px;font-weight:700;color:#B91C1C;background:#FEF2F2;border-radius:999px;padding:1px 8px;white-space:nowrap;}
 .rp-state.mid{color:#92400E;}
 .hf-bar{display:flex;align-items:center;gap:8px;}
@@ -569,15 +574,10 @@ tr.has-cm>td{background:#FBFAFF;}
 .nt-del{margin-left:auto;border:1px solid var(--br);background:#fff;color:var(--mt);border-radius:6px;font-size:11px;padding:2px 8px;cursor:pointer;font-family:inherit;}
 .nt-del:hover{color:var(--rdt);border-color:var(--rdb);}
 .tt-card{padding:14px 18px;margin-bottom:12px;}
-/* 공개 중인 테스트: 은은하게 반짝이는 테두리 */
-.tt-live{position:relative;border:1.5px solid transparent !important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(110deg,#9CC7EA,#C9B8F5,#F7C6DD,#9CC7EA) border-box;background-size:100% 100%,300% 100%;animation:ttBorder 6s linear infinite;overflow:hidden;}
-.tt-live::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:ttShine 3.6s ease-in-out infinite;pointer-events:none;}
-@keyframes ttBorder{0%{background-position:0 0,0% 50%}100%{background-position:0 0,300% 50%}}
-@keyframes ttShine{0%,55%{left:-60%}100%{left:130%}}
-@media (prefers-reduced-motion:reduce){.tt-live,.tt-live::after{animation:none;}}
-.tt-resbtn{border:none;background:var(--pbt);color:#fff;border-radius:10px;padding:9px 18px;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 2px 6px rgba(62,116,159,.2);}
-.tt-resbtn:hover{filter:brightness(1.07);}
-.tt-resbtn.on{background:#fff;color:var(--pbtd);border:1px solid var(--pbd);box-shadow:none;}
+.tt-resbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--pbd);background:var(--pb);color:var(--pbtd);border-radius:10px;padding:9px 16px;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;}
+.tt-resbtn:hover{filter:brightness(.97);}
+.tt-resbtn svg{width:14px;height:14px;transition:transform .2s;}
+.tt-resbtn.on svg{transform:rotate(180deg);}
 .tt-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
 .tt-title{font-size:15px;font-weight:700;color:var(--pbtd);}
 .tt-meta{font-size:12.5px;color:var(--mt);margin-top:3px;}
@@ -672,6 +672,10 @@ tr.has-cm>td{background:#FBFAFF;}
 .tm-name:hover{background:var(--bll);border-color:var(--pbd);}
 .tm-name small{color:var(--mt);margin-left:5px;font-size:11px;}
 .tm-ok{font-size:13px;color:var(--gnt);}
+.tm-gcard{display:flex;flex-direction:column;}
+.tm-gcard>.card-body{flex:1;display:flex;flex-direction:column;justify-content:space-around;padding-top:10px;padding-bottom:10px;}
+.tm-gcard .tm-grade{flex:1;border-bottom:1px solid #F1F5F9;}
+.tm-gcard .tm-grade:last-child{border-bottom:none;}
 .tm-grade{display:grid;grid-template-columns:auto 120px 40px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #F1F5F9;font-size:13px;}
 .tm-gbar{height:8px;background:#EEF2F6;border-radius:9px;overflow:hidden;} .tm-gbar i{display:block;height:100%;border-radius:9px;opacity:.75;}
 .tm-gnames{font-size:12px;color:var(--mt);}
@@ -1426,18 +1430,17 @@ function renderHomeTests() {
     const rate = t.questions.map((q, i) => { const v = done.map(s => s.qrate[i]).filter(x => x !== null && x !== undefined); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 100) : null; });
     const essayTodo = done.reduce((n, s) => n + s.essays.filter(e => !e.manual).length, 0);
     return `
-    <div class="card tt-card${t.status === "공개" ? " tt-live" : ""}">
+    <div class="card tt-card">
       <div class="tt-top">
         <div><div class="tt-title">📝 ${esc(t.title)} ${testStatusBadge(t.status)}</div>
           <div class="tt-meta">⏱ ${t.limit}분 · ${kindsText({ kinds: testKinds(t) })} · 만점 ${t.questions.reduce((a, q) => a + q.points, 0)}점${t.fixed ? " · 🔒 문제 확정됨" : ""}${t.desc ? " · " + esc(t.desc) : ""}</div></div>
         <div class="tt-stats"><div><b>${done.length}</b><span>/ ${names.length}명 응시</span></div><div><b>${avg === null ? "-" : avg}</b><span>평균 점수</span></div>${convMax ? `<div><b>${avgConv === null ? "-" : avgConv}</b><span>/ ${convMax} 평균 반영</span></div>` : ""}</div>
       </div>
       <div class="tt-actions">
-        <button class="tt-resbtn${open ? " on" : ""}" onclick="openTestId=${open ? "null" : `'${t.id}'`};renderHomeTests()">${open ? "📊 결과 접기 ▴" : "📊 결과 보기 ▾"}</button>
+        <button class="tt-resbtn${open ? " on" : ""}" onclick="openTestId=${open ? "null" : `'${t.id}'`};renderHomeTests()">📊 ${open ? "결과 접기" : "결과 보기"}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.2h13.6a1.6 1.6 0 0 1 1.3 2.6l-6.8 8.4a1.6 1.6 0 0 1-2.6 0l-6.8-8.4a1.6 1.6 0 0 1 1.3-2.6z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
         ${!t.fixed && !subs.length ? "" : (t.changed && !subs.length ? `<button class="mini-btn" data-id="${esc(t.id)}" onclick="unfixTest(this)">시트 내용으로 다시 확정하기</button>` : "")}
         ${essayTodo ? `<span class="badge b-warn" style="align-self:center;">서술형 자동 채점 ${essayTodo}건 · 확인해 주세요</span>` : ""}
       </div>
-      ${t.issues && t.issues.length ? `<div class="tt-issue"><b>⚠️ 시트에서 고쳐야 할 곳 ${t.issues.length}건</b> · 고치기 전에는 팀원이 시작할 수 없어요.<ul>${t.issues.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
       ${t.changed ? `<div class="tt-warn" style="margin:10px 0 0;">📌 응시가 시작돼서 <b>문제가 확정</b>됐어요. 그 뒤에 시트에서 고친 내용은 이 테스트에 반영되지 않아요.${subs.length ? " 바꾸려면 새 테스트명으로 만들어주세요." : ""}</div>` : ""}
       ${open ? `
       <div class="tt-result">
@@ -1621,7 +1624,7 @@ function renderMemberTests() {
   box.innerHTML = memberTests.length ? testOrder(memberTests).map(t => {
     if (t.result) return resultCardHtml(t);
     const going = !!t.progress, left = going ? t.progress.startedAt + t.limit * 60000 - srvNow() : 0;
-    return `<div class="card tt-card${t.status === "공개" ? " tt-live" : ""}"><div class="tt-top">
+    return `<div class="card tt-card"><div class="tt-top">
       <div><div class="tt-title">📝 ${esc(t.title)} ${going ? `<span class="badge b-warn">⏱ 진행 중 · 남은 ${fmtClock(left)}</span>` : `<span class="badge" style="background:#F1F5F9;color:#64748B;">미응시</span>`}</div>
         <div class="tt-meta">⏱ 제한 시간 ${t.limit}분 · ${kindsText(t)} · 총 ${t.count}문항${t.desc ? " · " + esc(t.desc) : ""}</div></div>
       <button class="btn-edit-save" style="padding:9px 16px;font-size:13px;" data-id="${esc(t.id)}" onclick="${going ? "resumeTest" : "askStart"}(this.dataset.id)">${going ? "이어서 풀기 →" : "시작하기 →"}</button></div>
@@ -1934,7 +1937,7 @@ function renderTeam() {
   box.innerHTML = `
   <div class="card tm-alert"><div class="card-head" style="justify-content:flex-start;gap:10px;flex-wrap:wrap;">
     <span class="card-head-title has-tip" tabindex="0" data-tip="고른 달 기준으로 코칭 인원, 팀 평균 성장 점수, QA 70점 미만 인원과&#10;최근 6개월 팀 평균 성장 점수(막대)를 보여줘요.">📅 월별 현황 <i class="tip-i">?</i></span>
-    <select class="tm-msel" onchange="setTeamMonth(this.value)">${opts.map(m => `<option value="${m}" ${m === ym ? "selected" : ""}>${ymLabel(m)}${m === curYm() ? " (이번 달)" : ""}</option>`).join("")}</select>
+    ${ymPicker(ym, opts, "setTeamMonth")}
     <span class="rp-note" style="margin:0;">고른 달 기준으로 아래 숫자 · 그래프 · 등급 분포가 바뀌어요.</span>
   </div><div class="card-body">
     <div class="rp-kpis" style="grid-template-columns:repeat(3,1fr);">
@@ -1973,7 +1976,7 @@ function renderTeam() {
               <td class="${d === null ? "" : d >= 0 ? "up" : "dn"}">${d === null ? "-" : (d >= 0 ? "+" : "") + d + "%p"}</td></tr>`; }).join("") + `</table>`}
       ${curCats ? `<div class="rp-note">${M}월 팀 기록 ${curRecs.length}건 기준${weakest ? ` · 가장 낮은 항목: <b>${esc(CAT_SHORT[weakest.c] || weakest.c)} ${weakest.v}%</b> (보수교육 주제로 참고하세요)` : ""}</div>` : ""}
     </div></div>
-    <div class="card"><div class="card-head"><span class="card-head-title has-tip" tabindex="0" data-tip="QA 기준표 총점(100점)으로 나눈 등급이에요.&#10;90점 이상 최우수 · 70점 이상 우수 · 60점 이상 보통 · 60점 미만 미흡&#10;팀원별로 그 달 마지막 QA 기록(정기·비정기·민원·기타·보수교육)으로 정해요.">🏅 등급 분포 (${M}월 QA) <i class="tip-i">?</i></span></div><div class="card-body">
+    <div class="card tm-gcard"><div class="card-head"><span class="card-head-title has-tip" tabindex="0" data-tip="QA 기준표 총점(100점)으로 나눈 등급이에요.&#10;90점 이상 최우수 · 70점 이상 우수 · 60점 이상 보통 · 60점 미만 미흡&#10;팀원별로 그 달 마지막 QA 기록(정기·비정기·민원·기타·보수교육)으로 정해요.">🏅 등급 분포 (${M}월 QA) <i class="tip-i">?</i></span></div><div class="card-body">
       ${withM.length ? gradeCnt.map(x => `<div class="tm-grade"><span class="badge" style="background:${x.s.bg};color:${x.s.color};min-width:52px;text-align:center;">${x.g}</span>
         <div class="tm-gbar"><i style="width:${x.n / maxG * 100}%;background:${x.s.color};"></i></div><b>${x.n}명</b>
         <span class="tm-gnames">${withM.filter(y => y.mGrade.label === x.g).map(y => esc(y.name)).join(", ")}</span></div>`).join("") : `<div class="history-empty">${M}월 QA 기록이 쌓이면 보여요.</div>`}
@@ -2066,13 +2069,32 @@ function monthRange() {          // 2026년 1월 ~ 2027년 12월 (이후 기록�
   const start = [recMin, "2026-01"].sort()[0];
   return lastMonths(120, end).filter(m => m >= start && m <= end);
 }
+/* 년도 → 월 순서로 고르는 선택 칸 (handler: 고른 'YYYY-MM' 또는 'all'을 받는 함수 이름) */
+function ymPicker(cur, months, handler, o) {
+  o = o || {};
+  const years = [...new Set(months.map(m => m.slice(0, 4)))];
+  const y = cur === "all" ? "all" : cur.slice(0, 4);
+  const inY = months.filter(m => m.slice(0, 4) === y);
+  const ySel = `<select class="tm-msel ym-y${o.cls ? " " + o.cls : ""}" data-h="${handler}" data-cur="${cur}" data-months="${months.join(",")}" onchange="ymPickYear(this)">${years.map(v => `<option value="${v}" ${v === y ? "selected" : ""}>${v}년</option>`).join("")}${o.all ? `<option value="all" ${y === "all" ? "selected" : ""}>전체 기간${o.allCnt !== undefined ? ` (${o.allCnt})` : ""}</option>` : ""}</select>`;
+  const mSel = y === "all" ? "" : `<select class="tm-msel ym-m${o.cls ? " " + o.cls : ""}" onchange="${handler}(this.value)">${inY.map(m => `<option value="${m}" ${m === cur ? "selected" : ""}>${+m.slice(5)}월${o.cnt && o.cnt(m) ? ` (${o.cnt(m)})` : ""}</option>`).join("")}</select>`;
+  return `<span class="ym-pick">${ySel}${mSel}</span>`;
+}
+function ymPickYear(sel) {
+  const v = sel.value, h = window[sel.dataset.h]; if (!h) return;
+  if (v === "all") return h("all");
+  const months = sel.dataset.months.split(","), cur = sel.dataset.cur, mm = cur && cur !== "all" ? cur.slice(5) : curYm().slice(5);
+  const inY = months.filter(m => m.slice(0, 4) === v);
+  h(inY.find(m => m.slice(5) === mm) || (v === curYm().slice(0, 4) && inY.includes(curYm()) ? curYm() : inY[0]));
+}
+function setReportMonth(v) { reportMonth = v; renderReport(); }
+function setHistMonth(v) { histMonth = v; applyHistFilter(); }
 function applyHistFilter() {
   const rows = historyRowsCache || []; if (!rows.length) return;
   const months = monthRange();
   if (!histMonth || (histMonth !== "all" && !months.includes(histMonth))) histMonth = rows.some(r => ymOf(r[2]) === curYm()) ? curYm() : ymOf(rows[0][2]) || curYm();
   const cnt = m => rows.filter(r => m === "all" || ymOf(r[2]) === m).length;
   document.getElementById("histFilterBar").innerHTML = `
-    <select class="tm-msel hf-sel" onchange="histMonth=this.value;applyHistFilter()"><option value="all" ${histMonth === "all" ? "selected" : ""}>전체 기간 (${rows.length})</option>${months.slice().reverse().map(m => `<option value="${m}" ${m === histMonth ? "selected" : ""}>${ymLabel(m)}${cnt(m) ? ` (${cnt(m)})` : ""}</option>`).join("")}</select>
+    ${ymPicker(histMonth, months, "setHistMonth", { all: true, cls: "hf-sel" })}
     <button type="button" class="hf-sort" onclick="histDir=-histDir;applyHistFilter()" title="날짜 순서 바꾸기">${histDir < 0 ? "📅 최신순 ▼" : "📅 오래된순 ▲"}</button>`;
   const inMonth = rows.filter(r => histMonth === "all" || ymOf(r[2]) === histMonth);
   document.getElementById("histTypeChips").innerHTML = ["전체", ...HIST_TYPES].map(t => { const n = t === "전체" ? inMonth.length : inMonth.filter(r => recType(r) === t).length;
@@ -2776,7 +2798,7 @@ function renderReport() {
   const curList = qaOf(inM(RM)), prevList = qaOf(inM(PM));
   const curCats = avgCats(curList), prevCats = avgCats(prevList);
   const typeCnt = list => { const c = {}; list.forEach(r => c[recType(r)] = (c[recType(r)] || 0) + 1); return Object.entries(c).map(([k, v]) => `${k} ${v}`).join(" · "); };
-  html = html.replace('<button class="btn-edit" onclick="downloadReportPdf(this)">', `<span style="display:flex;gap:8px;align-items:center;"><select class="tm-msel" onchange="reportMonth=this.value;renderReport()">${months.slice().reverse().map(m => `<option value="${m}" ${m === RM ? "selected" : ""}>${ymLabel(m)}</option>`).join("")}</select><button class="btn-edit" onclick="downloadReportPdf(this)">`).replace('📘 성장 리포트 PDF 저장</button>', '📘 성장 리포트 PDF 저장</button></span>');
+  html = html.replace('<button class="btn-edit" onclick="downloadReportPdf(this)">', `<span style="display:flex;gap:8px;align-items:center;">${ymPicker(RM, months, "setReportMonth")}<button class="btn-edit" onclick="downloadReportPdf(this)">`).replace('📘 성장 리포트 PDF 저장</button>', '📘 성장 리포트 PDF 저장</button></span>');
 
   // ── KPI (고른 달 기준) ──
   if (!testsReady && !renderReport._wait) { renderReport._wait = true; (testsPromise || loadTests()).then(() => { renderReport._wait = false; if (currentMember) renderReport(); }); }
@@ -2833,11 +2855,11 @@ function renderReport() {
       ${catView}
       ${curCats ? `<div class="rp-note">${mLbl(RM)} 기록 ${curList.length}건 (${typeCnt(curList)}) 의 대항목별 배점 대비 % 평균이에요.</div>` : ""}
     </div></div>
-    <div class="card"><div class="card-head"><span class="card-head-title">🔁 반복 보완 항목 (${mLbl(RM)} · 기록 ${recent.length}건 · 감점 항목 ${rep.length}개)</span></div><div class="card-body">${repHtml}</div></div>
+    <div class="card"><div class="card-head"><span class="card-head-title">🔁 반복 보완 항목 (${mLbl(RM)})</span></div><div class="card-body">${repHtml}</div></div>
   </div>
   <div class="rp-grid" style="grid-template-columns:1fr;margin-top:12px;">
     <div class="card"><div class="card-head"><span class="card-head-title">📈 성장 점수 추이 (${ymLabel(RM)} · 일별)</span></div><div class="card-body">
-      <div class="rp-lg"><span><i style="background:#3E749F"></i>정기 QA</span><span><i style="background:#7C3AED;border-radius:2px;"></i>비정기 QA</span><span><i style="background:#DB2777;border-radius:2px;"></i>민원 코칭</span><span><i style="background:#64748B;border-radius:2px;"></i>기타</span><span><i style="background:#EA580C;border-radius:2px;"></i>보수교육</span><span style="margin-left:auto;">--- 우수 기준 70점</span></div>
+      <div class="rp-lg"><span><b class="lg-dot"></b>정기 QA</span><span><b class="lg-dia" style="background:#7C3AED"></b>비정기 QA</span><span><b class="lg-dia" style="background:#DB2777"></b>민원 코칭</span><span><b class="lg-dia" style="background:#EA580C"></b>보수교육</span><span><b class="lg-dia" style="background:#64748B"></b>기타</span><span style="margin-left:auto;">--- 우수 기준 70점</span></div>
       ${inM(RM).length ? dailySvg(inM(RM), RM) : `<div class="history-empty">${mLbl(RM)}에 기록이 없어요.</div>`}
     </div></div>
   </div>`;
