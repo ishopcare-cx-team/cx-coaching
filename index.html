@@ -542,6 +542,8 @@ tr.has-cm>td{background:#FBFAFF;}
 .tt-pick{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1.5px solid var(--br);border-radius:8px;margin-top:6px;cursor:pointer;font-size:13.5px;}
 .tt-pick:hover{background:var(--bll);} .tt-pick.on{border-color:var(--pbs);background:#EEF6FC;font-weight:600;}
 .tt-pick input{display:none;}
+.te-box{width:20px;height:20px;border-radius:5px;border:1.5px solid #CBD5E1;background:#fff;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tt-pick.multi.on .te-box{background:var(--pbs);border-color:var(--pbs);}
 .te-no{width:20px;height:20px;border-radius:50%;background:#EEF2F6;color:var(--mt);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
 .tt-pick.on .te-no,.te-opt.on .te-no{background:var(--pbs);color:#fff;}
 .tt-warn{background:var(--wn);border:1px solid var(--wnb);color:var(--wnt);border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:12px;}
@@ -1351,7 +1353,7 @@ function renderHomeTests() {
         <div class="tm-names">${notYet.length ? notYet.map(n => `<span class="tm-name" style="cursor:default;">🌱 ${esc(n)}</span>`).join("") : `<span class="tm-ok">모두 응시했어요 👏</span>`}</div>
         <div class="detail-label" style="margin-top:14px;">문항별 정답률 (팀 전체)</div>
         <table class="rp-table">${t.questions.map((q, i) => `<tr><td style="width:36px;"><b>${i + 1}</b></td>
-          <td>${q.type === "essay" ? `<span class="badge" style="background:#F5F3FF;color:#5B21B6;">서술형</span> ` : ""}${esc(q.q)}<div class="tm-sub">${q.type === "essay" ? "핵심 키워드: " + esc(q.keywords) : "정답: " + esc(q.options[q.answer])} · ${q.points}점</div></td>
+          <td>${q.type === "essay" ? `<span class="badge" style="background:#F5F3FF;color:#5B21B6;">서술형</span> ` : ""}${esc(q.q)}<div class="tm-sub">${q.type === "essay" ? "핵심 키워드: " + esc(q.keywords) : "정답: " + (q.multi ? q.answers.map(k => (k + 1) + ". " + esc(q.options[k])).join(" / ") + " (복수 정답)" : esc(q.options[q.answer]))} · ${q.points}점</div></td>
           <td style="width:160px;"><div class="rp-bar"><i style="width:${rate[i] || 0}%;background:${(rate[i] ?? 100) >= 70 ? "#6EA8D8" : "#F59E0B"};"></i></div></td><td style="width:50px;"><b>${rate[i] === null ? "-" : rate[i] + "%"}</b></td></tr>`).join("")}</table>
       </div>` : ""}
     </div>`;
@@ -1407,7 +1409,7 @@ function guideHtml() {
       <tr><td>2027년 1월 직무 테스트</td><td>서술형</td><td>민원 고객 첫 멘트를 써주세요.</td><td class="tm-none" colspan="4">(비워요)</td><td><b>모범 답안</b>을 적어요</td><td><b>죄송/사과, 불편, 답답</b></td><td>10</td><td></td></tr>
     </tbody></table></div>
     <ul class="tt-guide-tips">
-      <li><b>객관식 정답</b> = 정답 보기의 번호 (1~5) · <b>서술형 정답</b> = 모범 답안 문장</li>
+      <li><b>객관식 정답</b> = 정답 보기의 번호 (1~5). 정답이 여러 개면 <code>2,4</code>처럼 쉼표로 적어요 → 팀원은 여러 개를 고르고, <b>모두 정확히</b> 골라야 점수를 받아요 · <b>서술형 정답</b> = 모범 답안 문장</li>
       <li><b>핵심 키워드</b>(서술형만) = 쉼표로 나누고, 같은 뜻은 <code>/</code>로 묶어요. 들어간 키워드 수만큼 점수를 줘요.</li>
       <li><b>배점</b>을 비우면 5점이에요. 총점은 팀원에게 100점 만점으로 바꿔서 보여줘요.</li>
       <li>문제 순서는 시트에 적힌 순서예요. <b>지난달 테스트 줄은 지우지 말고 그대로 두세요.</b> (지난 결과를 볼 때 필요해요)</li>
@@ -1545,13 +1547,13 @@ function resumeTest(id) {
   const t = memberTests.find(x => x.id === id);
   if (!t || !t.progress) { renderMemberTests(); return; }
   solvingTest = { id: t.id, title: t.title, limit: t.limit, startedAt: t.progress.startedAt, questions: t.questions,
-                  answers: t.questions.map((q, i) => (t.progress.answers || [])[i] ?? (q.type === "essay" ? "" : null)) };
+                  answers: t.questions.map((q, i) => { const v = (t.progress.answers || [])[i]; return q.multi ? (Array.isArray(v) ? v : []) : (v ?? (q.type === "essay" ? "" : null)); }) };
   timeUp = false;
   clearInterval(timerId); timerId = setInterval(tickTimer, 1000);
   renderMemberTests(); tickTimer();
   window.scrollTo({ top: document.getElementById("mtestBody").getBoundingClientRect().top + scrollY - 90 });
 }
-const answeredCount = t => t.answers.filter((a, i) => t.questions[i].type === "essay" ? String(a || "").trim() : a !== null && a !== undefined).length;
+const answeredCount = t => t.answers.filter((a, i) => t.questions[i].type === "essay" ? String(a || "").trim() : Array.isArray(a) ? a.length > 0 : a !== null && a !== undefined).length;
 function solveHtml() {
   const t = solvingTest, done = answeredCount(t), n = t.questions.length;
   return `<div class="tt-timer" id="ttTimer"><span class="tt-tname">📝 ${esc(t.title)}</span>
@@ -1559,15 +1561,22 @@ function solveHtml() {
       <span class="tt-done" id="ttDone">${done} / ${n} 답함</span><span class="tt-saved" id="ttSaved"></span></div>
     <div class="tt-progress"><div><i id="ttBar" style="width:${done / n * 100}%"></i></div></div>
     ${t.questions.map((q, i) => `<div class="tt-solve">
-      <div class="tt-qq"><b>${i + 1}. ${esc(q.q)}</b> <span class="tm-sub">${q.type === "essay" ? "서술형 · " : ""}${q.points}점</span></div>
+      <div class="tt-qq"><b>${i + 1}. ${esc(q.q)}</b> <span class="tm-sub">${q.type === "essay" ? "서술형 · " : ""}${q.points}점</span>${q.multi ? ` <span class="badge" style="background:#FFF7ED;color:#9A3412;">정답을 모두 고르세요</span>` : ""}</div>
       ${q.type === "essay"
         ? `<textarea class="text-area tt-essay" maxlength="3000" placeholder="답을 자유롭게 써주세요. 핵심 내용이 들어가도록 써주세요." ${timeUp ? "disabled" : ""} oninput="autoGrow(this);setAnswer(${i}, this.value)">${esc(t.answers[i] || "")}</textarea>`
+        : q.multi
+        ? q.options.map((o, k) => { const on = t.answers[i].includes(k); return `<label class="tt-pick multi${on ? " on" : ""}"><input type="checkbox" ${on ? "checked" : ""} ${timeUp ? "disabled" : ""} onchange="toggleMulti(${i}, ${k})"/> <span class="te-box">${on ? "✓" : ""}</span> ${k + 1}. ${esc(o)}</label>`; }).join("")
         : q.options.map((o, k) => `<label class="tt-pick${t.answers[i] === k ? " on" : ""}"><input type="radio" name="sv-${i}" ${t.answers[i] === k ? "checked" : ""} ${timeUp ? "disabled" : ""} onchange="setAnswer(${i}, ${k}, true)"/> <span class="te-no">${k + 1}</span> ${esc(o)}</label>`).join("")}
     </div>`).join("")}
     <div class="te-foot"><button class="btn-edit-cancel" onclick="leaveTest()">잠시 나가기 (시간은 계속 흘러요)</button>
       <button class="btn-edit-save" onclick="submitTest(this)">제출하고 채점하기</button></div>
     <div class="rp-note" style="text-align:right;">답은 자동으로 저장돼요. ${n - done ? `아직 ${n - done}문제를 답하지 않았어요. 답하지 않은 문제는 0점이에요.` : "모든 문제에 답했어요."}</div>
     ${timeUp ? `<div class="tt-over"><div class="tt-over-box"><div style="font-size:42px;">⏰</div><b>시험 시간이 끝났어요</b><p>테스트가 종료됐어요. 더 이상 답을 바꿀 수 없고,<br>지금까지 쓴 답으로 채점하고 있어요.</p></div></div>` : ""}`;
+}
+function toggleMulti(i, k) {
+  if (!solvingTest || timeUp) return;
+  const cur = solvingTest.answers[i] || [];
+  setAnswer(i, (cur.includes(k) ? cur.filter(x => x !== k) : cur.concat(k)).sort((a, b) => a - b), true);
 }
 function setAnswer(i, v, rerender) {
   if (!solvingTest || timeUp) return;
@@ -1633,8 +1642,10 @@ function resultCardHtml(t) {
           ${d.explain ? `<div class="tt-ex">💡 ${esc(d.explain)}</div>` : ""}</div>`
         : `<div class="tt-qres ${d.earned ? "ok" : "no"}">
           <div class="tt-qq"><span class="tt-chip ${d.earned ? "ok" : "no"}">${d.earned ? "✓ 정답" : "✗ 오답"}</span> <b>${d.no}. ${esc(d.q)}</b> <span class="tm-sub">${d.points}점</span></div>
-          ${d.options.map((o, k) => `<div class="tt-o${k === d.answer ? " ans" : ""}${k === Number(d.picked) && d.picked !== null && !d.earned ? " wrong" : ""}">${k + 1}. ${esc(o)}${k === d.answer ? " <b>← 정답</b>" : ""}${d.picked !== null && k === Number(d.picked) ? " <span class='tm-sub'>(내 답)</span>" : ""}</div>`).join("")}
-          ${d.picked === null || d.picked === undefined ? `<div class="tm-sub" style="margin-top:4px;">답하지 않았어요</div>` : ""}
+          ${(() => { const ans = d.answers || [d.answer], mine = Array.isArray(d.picked) ? d.picked.map(Number) : (d.picked === null || d.picked === undefined ? [] : [Number(d.picked)]);
+            return (d.multi ? `<div class="tm-sub" style="margin:2px 0 4px;">복수 정답 문제 · 정답 ${ans.length}개를 모두 골라야 점수를 받아요</div>` : "") +
+              d.options.map((o, k) => `<div class="tt-o${ans.includes(k) ? " ans" : ""}${mine.includes(k) && !ans.includes(k) ? " wrong" : ""}">${k + 1}. ${esc(o)}${ans.includes(k) ? " <b>← 정답</b>" : ""}${mine.includes(k) ? " <span class='tm-sub'>(내 답)</span>" : ""}</div>`).join("") +
+              (!mine.length ? `<div class="tm-sub" style="margin-top:4px;">답하지 않았어요</div>` : ""); })()}
           ${d.explain ? `<div class="tt-ex">💡 ${esc(d.explain)}</div>` : ""}</div>`).join("")}
     </details></div>`;
 }
