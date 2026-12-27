@@ -599,6 +599,9 @@ tr.has-cm>td{background:#FBFAFF;}
 @media(max-width:700px){.tt-row{grid-template-columns:1fr;}.nt-form{grid-template-columns:1fr;}}
 .rp-kpi.warn{border-color:var(--wnb);background:#FFFDF5;} .rp-kpi.bad{border-color:var(--rdb);background:#FFFAFA;}
 .tm-alert{margin-bottom:12px;}
+.tm-monthbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.tm-mlabel{font-size:13px;font-weight:700;color:var(--pbtd);}
+.tm-msel{padding:7px 12px;border:1px solid var(--pbd);border-radius:10px;font-size:14px;font-weight:600;background:#fff;color:#0F172A;font-family:inherit;cursor:pointer;}
 .tm-row{display:grid;grid-template-columns:210px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #F1F5F9;align-items:center;}
 .tm-row:last-child{border-bottom:none;}
 .tm-lbl{font-size:13px;font-weight:700;color:var(--tx);} .tm-lbl b{color:var(--rdt);margin-left:4px;}
@@ -888,6 +891,8 @@ body:not(.at-home) #homePane{display:none!important;}
           <div class="form-grid" style="margin-top:12px;">
             <div class="field" style="grid-column:1/-1;"><label>제목</label><input type="text" id="f-summary" maxlength="80"/></div>
             <div class="field"><label>다음 목표</label><input type="text" id="f-goal" maxlength="120"/></div>
+            <div class="field hidden" id="complaintField" style="grid-column:1/-1;"><label>민원 구분 <span style="color:#DC2626;">*</span></label><select id="f-complaint"><option value="">민원 구분 선택</option><option>오안내</option><option>톤앤매너</option><option>팔로업 누락</option><option>단순 적재</option></select>
+              <div class="rp-note" style="margin-top:4px;">오안내 · 톤앤매너 · 팔로업 누락은 월별 성장 점수의 민원 항목에서 1건당 1점 차감돼요. 단순 적재는 차감하지 않아요.</div></div>
             <div class="field"><label>목표 상태</label><select id="f-goalState"><option value="진행 중">진행 중</option><option value="완료">완료</option><option value="미달성">미달성</option><option value="">선택 안 함</option></select></div>
           </div>
         </div>
@@ -1131,7 +1136,9 @@ let historyRowsCache = [];
 
 /* ── 기록 열 위치 (0부터) ── */
 const COL_TOTAL = 4 + QA_ITEMS.length * 2;          // 54 총점
-const COL_TYPE = COL_TOTAL + 5, COL_SUMMARY = COL_TOTAL + 6, COL_GOAL = COL_TOTAL + 7, COL_GSTATE = COL_TOTAL + 8;
+const COL_TYPE = COL_TOTAL + 5, COL_SUMMARY = COL_TOTAL + 6, COL_GOAL = COL_TOTAL + 7, COL_GSTATE = COL_TOTAL + 8, COL_CTYPE = COL_TOTAL + 9;
+const COMPLAINT_TYPES = ["오안내", "톤앤매너", "팔로업 누락", "단순 적재"];   // 단순 적재는 성장 점수 차감에서 빠져요
+const GROWTH_START = "2027-01";                                                // 월별 성장 점수는 이 달부터 계산
 const recType    = r => RECORD_TYPES.includes(r[COL_TYPE]) ? r[COL_TYPE] : "정기 QA";
 const recSimple  = r => SIMPLE_TYPES.includes(recType(r));
 function recQa(r) {
@@ -1235,7 +1242,7 @@ function showHome() {
   const active = allMembers.filter(m => !m.status || m.status === "재직").length;
   const waiting = commentsCache.filter(c => !c.reply).length;
   document.getElementById("homeStats").innerHTML = allMembers.length
-    ? `<div class="hs-num">${active}<span> 명</span></div><div class="hs-date">재직 중인 팀원 · 미답변 의견 ${waiting}건</div>`
+    ? (waiting ? `<div class="hs-date">💬 미답변 의견 <b>${waiting}</b>건</div>` : "")
     : `<div class="hs-date">⚠️ 팀원 목록을 불러올 수 없어요. Apps Script 배포와 '팀원목록' 탭을 확인해주세요.</div>`;
   renderMemberSide();
   renderInbox();
@@ -1663,14 +1670,41 @@ function resultCardHtml(t) {
 }
 
 /* ━━━━━━━━━━━━ 팀 전체 현황 (관리자 홈) ━━━━━━━━━━━━ */
-let allHistory = null, homeTab = "team", teamFilter = "all", teamSort = { key: "last", dir: -1 };
+let allHistory = null, homeTab = "team", teamFilter = "all", teamSort = { key: "last", dir: -1 }, teamMonth = "";
+let growthData = null;
 async function loadAllHistory() {
   try {
-    const d = await apiCall({ action: "read", kind: "history" });
+    const [d, g] = await Promise.all([apiCall({ action: "read", kind: "history" }), apiCall({ action: "read", kind: "growth" }).catch(() => null)]);
     if (d.status === "ok") allHistory = (d.values || []).filter(r => r && (r[0] || "").trim());
     else if (d.auth === false) { showLock(d.message); return; }
+    if (g && g.status === "ok") growthData = g;
   } catch (_) {}
   renderTeam();
+}
+async function reloadGrowth(btn) {
+  if (btn) { btn.disabled = true; btn.textContent = "불러오는 중..."; }
+  try { const g = await apiCall({ action: "read", kind: "growth" }); if (g.status === "ok") { growthData = g; showToast("✅ 시트의 NPS · 기준표를 다시 불러왔어요.", false); } else showToast("❌ " + (g.message || "불러오지 못했어요."), true); } catch (e) { showToast("❌ 불러오지 못했어요.", true); }
+  renderTeam();
+}
+/* 월별 성장 점수 (100점) = NPS 30 + 정기 QA 40 + 월말 테스트 15 + 민원 15 */
+const bandPts = (bands, v) => { const b = (bands || []).find(x => v >= x.min); return b ? b.pts : 0; };
+function growthOf(name, ym) {
+  if (ym < GROWTH_START) return null;
+  const G = growthData || { nps: [], bands: { nps: [], qa: [] }, tests: [], testMax: 15 };
+  const npsRow = G.nps.filter(x => x.name === name && x.ym === ym).pop();
+  const recs = (allHistory || []).filter(r => (r[0] || "").trim() === name && ymOf(r[2]) === ym).sort((a, b) => (a[2] || "").localeCompare(b[2] || ""));
+  const qaRec = recs.filter(r => recType(r) === "정기 QA").pop();
+  const tRow = G.tests.filter(x => x.name === name && x.ym === ym).pop();
+  const ded = recs.filter(r => recType(r) === "민원 코칭" && ["오안내", "톤앤매너", "팔로업 누락"].includes(r[COL_CTYPE] || ""));
+  const o = {
+    nps:  npsRow ? { raw: npsRow.nps, pts: bandPts(G.bands.nps, npsRow.nps) } : null,
+    qa:   qaRec ? { raw: recTotal(qaRec), pts: bandPts(G.bands.qa, recTotal(qaRec)) } : null,
+    test: tRow ? { raw: tRow.score, pts: tRow.pts } : null,
+    comp: { n: ded.length, pts: Math.max(0, 15 - ded.length), kinds: ded.map(r => r[COL_CTYPE]) }
+  };
+  o.complete = !!(o.nps && o.qa && o.test);
+  o.total = (o.nps ? o.nps.pts : 0) + (o.qa ? o.qa.pts : 0) + (o.test ? o.test.pts : 0) + o.comp.pts;
+  return o;
 }
 function switchHomeTab(t) {
   homeTab = t;
@@ -1690,8 +1724,8 @@ function daysSince(d) {
   const a = new Date(+m[1], +m[2] - 1, +m[3]), t = new Date(); t.setHours(0, 0, 0, 0);
   return Math.round((t - a) / 86400000);
 }
-function lastMonths(n) {
-  const out = [], t = new Date();
+function lastMonths(n, endYm) {
+  const out = [], m = String(endYm || "").match(/^(\d{4})-(\d{2})$/), t = m ? new Date(+m[1], +m[2] - 1, 1) : new Date();
   for (let k = n - 1; k >= 0; k--) { const d = new Date(t.getFullYear(), t.getMonth() - k, 1); out.push(d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0")); }
   return out;
 }
@@ -1703,8 +1737,41 @@ function sparkSvg(vals) {
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><polyline points="${pts}" fill="none" stroke="#6EA8D8" stroke-width="2"/>${vals.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${i === vals.length - 1 ? 3 : 2}" fill="${i === vals.length - 1 ? "#24527A" : "#6EA8D8"}"/>`).join("")}</svg>`;
 }
 
+const curYm = () => lastMonths(1)[0];
+const ymLabel = ym => `${ym.slice(0, 4)}년 ${+ym.slice(5)}월`;
+// 고를 수 있는 달: 가장 오래된 기록이 있는 달 ~ 이번 달 (최대 24개월)
+function teamMonthOptions() {
+  const cur = curYm(), first = (allHistory || []).map(r => ymOf(r[2])).filter(x => /^\d{4}-\d{2}$/.test(x)).sort()[0] || cur;
+  const out = lastMonths(24).filter(m => m >= first && m <= cur);
+  return (out.length ? out : [cur]).reverse();
+}
+function monthChartSvg(data, sel) {
+  const W = 900, H = 240, X0 = 44, X1 = W - 20, Y0 = 190, Y1 = 22, n = data.length, slot = (X1 - X0) / n;
+  const xs = i => X0 + slot * (i + .5), ys = v => Y0 - v / 100 * (Y0 - Y1);
+  let s = "";
+  [0, 25, 50, 75, 100].forEach(v => {
+    s += svgEl("line", { x1: X0, x2: X1, y1: ys(v).toFixed(1), y2: ys(v).toFixed(1), stroke: "#EEF2F6" });
+    s += svgEl("text", { x: X0 - 8, y: (ys(v) + 4).toFixed(1), "text-anchor": "end", "font-size": 11, fill: "#64748B" }, v);
+  });
+  data.forEach((d, i) => {
+    const on = d.ym === sel, bw = Math.min(70, slot * .52), x = xs(i);
+    if (on) s += svgEl("rect", { x: (x - slot / 2 + 4).toFixed(1), y: Y1 - 14, width: (slot - 8).toFixed(1), height: Y0 - Y1 + 14, rx: 10, fill: "#F3F8FC" });
+    if (d.g !== null) {
+      s += svgEl("rect", { x: (x - bw / 2).toFixed(1), y: ys(d.g).toFixed(1), width: bw.toFixed(1), height: (Y0 - ys(d.g)).toFixed(1), rx: 8, fill: on ? "#8DBDE3" : "#C7DFF2" });
+      s += svgEl("text", { x: x.toFixed(1), y: (ys(d.g) - 8).toFixed(1), "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#1B3F60" }, d.g.toFixed(1));
+      s += svgEl("text", { x: x.toFixed(1), y: (Y0 - 9).toFixed(1), "text-anchor": "middle", "font-size": 11, fill: "#1B3F60" }, d.gn + "명");
+    } else {
+      s += svgEl("text", { x: x.toFixed(1), y: (Y0 - 10).toFixed(1), "text-anchor": "middle", "font-size": 11, fill: "#94A3B8" }, d.ym < GROWTH_START ? "계산 전" : "-");
+    }
+    s += svgEl("text", { x: x.toFixed(1), y: Y0 + 20, "text-anchor": "middle", "font-size": 12.5, "font-weight": on ? 700 : 500, fill: on ? "#1B3F60" : "#64748B" }, `${d.ym.slice(2, 4)}.${d.ym.slice(5)}월`);
+    s += svgEl("text", { x: x.toFixed(1), y: Y0 + 38, "text-anchor": "middle", "font-size": 11, fill: "#94A3B8" }, `코칭 ${d.cnt}건`);
+  });
+  s += svgEl("line", { x1: X0, x2: X1, y1: Y0, y2: Y0, stroke: "#CBD5E1" });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;max-width:${W}px;margin:0 auto;">${s}</svg>`;
+}
+function setTeamMonth(v) { teamMonth = v; renderTeam(); }
 function teamStats() {
-  const months = lastMonths(6), thisMonth = months[5];
+  const months = lastMonths(6, teamMonth || curYm()), thisMonth = months[5];
   const active = allMembers.filter(m => !m.status || m.status === "재직");
   return active.map(m => {
     const recs = (allHistory || []).filter(r => (r[0] || "").trim() === m.name).sort((a, b) => (a[2] || "").localeCompare(b[2] || ""));
@@ -1712,6 +1779,8 @@ function teamStats() {
     const last = recs[recs.length - 1], lastQa = qa[qa.length - 1], firstQa = qa[0];
     const perMonth = months.map(ym => recs.filter(r => ymOf(r[2]) === ym).length);
     const recent = qa.slice(-6);
+    const qaM = qa.filter(r => ymOf(r[2]) === thisMonth), mQa = qaM[qaM.length - 1];   // 고른 달의 마지막 QA
+    const prevYm = months[4], qaP = qa.filter(r => ymOf(r[2]) === prevYm), pQa = qaP[qaP.length - 1];
     const rep = QA_ITEMS.map((q, i) => ({ q, n: recent.filter(r => recQa(r)[i].score < q.max).length })).filter(x => x.n >= 3).sort((a, b) => b.n - a.n)[0];
     const goalRec = recs.slice().reverse().find(r => (r[COL_GOAL] || "").trim() && r[COL_GSTATE] !== "완료");
     return {
@@ -1719,6 +1788,7 @@ function teamStats() {
       lastQa: lastQa ? recTotal(lastQa) : null, grade: lastQa ? qaGrade(recTotal(lastQa)) : null,
       diff: firstQa && lastQa && firstQa !== lastQa ? recTotal(lastQa) - recTotal(firstQa) : null,
       spark: reg.slice(-6).map(recTotal), perMonth, thisMonth: perMonth[5], recent6: perMonth.reduce((a, b) => a + b, 0),
+      mScore: mQa ? recTotal(mQa) : null, mGrade: mQa ? qaGrade(recTotal(mQa)) : null, mCats: mQa ? catPercents(mQa) : null, pCats: pQa ? catPercents(pQa) : null,
       cats: lastQa ? catPercents(lastQa) : null, rep: rep ? rep.q.name : "", goal: goalRec ? goalRec[COL_GOAL] : "",
       waiting: commentsCache.filter(c => c.member === m.name && !c.reply).length
     };
@@ -1728,55 +1798,89 @@ function teamStats() {
 function renderTeam() {
   const box = document.getElementById("teamBody"); if (!box) return;
   if (!allHistory) { box.innerHTML = `<div class="history-empty">팀 전체 기록을 불러오는 중...</div>`; return; }
-  const st = teamStats(), months = lastMonths(6), ym = months[5];
-  const none = st.filter(x => !x.count), noMonth = st.filter(x => x.count && !x.thisMonth), stale = st.filter(x => x.days !== null && x.days >= 30);
-  const low = st.filter(x => x.grade && x.lastQa < 70);
-  const withQa = st.filter(x => x.lastQa !== null);
-  const teamAvg = withQa.length ? withQa.reduce((a, x) => a + x.lastQa, 0) / withQa.length : null;
-  const doneMonth = st.filter(x => x.thisMonth).length;
-  const chipList = list => list.length ? list.map(x => `<button class="tm-name" data-name="${esc(x.name)}" onclick="openTeamMember(this.dataset.name)">🌱 ${esc(x.name)}${x.days !== null ? `<small>${x.days}일 전</small>` : ""}</button>`).join("") : `<span class="tm-ok">없어요 👏</span>`;
+  const opts = teamMonthOptions(); if (!teamMonth || !opts.includes(teamMonth)) teamMonth = opts[0];
+  const st = teamStats(), months = lastMonths(6, teamMonth), ym = teamMonth, M = +ym.slice(5), PM = +months[4].slice(5);
+  const none = st.filter(x => !x.count), noMonth = st.filter(x => !x.thisMonth), stale = st.filter(x => x.days !== null && x.days >= 30);
+  const withM = st.filter(x => x.mScore !== null);
+  const low = withM.filter(x => x.mScore < 70);
+  const teamAvg = withM.length ? withM.reduce((a, x) => a + x.mScore, 0) / withM.length : null;
+  const doneMonth = st.length - noMonth.length;
+  const chipList = (list, tagNone) => list.length ? list.map(x => `<button class="tm-name" data-name="${esc(x.name)}" onclick="openTeamMember(this.dataset.name)">🌱 ${esc(x.name)}${!x.count && tagNone ? `<small style="color:#B91C1C;">기록 없음</small>` : x.days !== null ? `<small>${x.days}일 전</small>` : ""}</button>`).join("") : `<span class="tm-ok">없어요 👏</span>`;
   const kpi = (l, v, sub, cls) => `<div class="rp-kpi ${cls || ""}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`;
 
-  // 팀 대항목 평균 · 등급 분포
-  const catAvg = QA_CATS.map((c, i) => { const v = withQa.filter(x => x.cats).map(x => x.cats[i]); return { c, v: v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null }; });
-  const gradeCnt = ["최우수", "우수", "보통", "미흡"].map(g => ({ g, n: withQa.filter(x => x.grade.label === g).length, s: qaGrade({ "최우수": 95, "우수": 80, "보통": 65, "미흡": 40 }[g]) }));
+  // 팀 다각형 (고른 달 vs 지난달, 팀원별 그 달 마지막 QA의 대항목 평균)
+  const avgCats = key => { const L = st.filter(x => x[key]); return L.length ? QA_CATS.map((c, i) => Math.round(L.reduce((a, x) => a + x[key][i], 0) / L.length)) : null; };
+  const curCats = avgCats("mCats"), prevCats = avgCats("pCats");
+  const gradeCnt = ["최우수", "우수", "보통", "미흡"].map(g => ({ g, n: withM.filter(x => x.mGrade.label === g).length, s: qaGrade({ "최우수": 95, "우수": 80, "보통": 65, "미흡": 40 }[g]) }));
   const maxG = Math.max(1, ...gradeCnt.map(x => x.n));
+  // 월별 그래프: 최근 6개월 (고른 달까지) — 코칭 건수 + 팀 평균 QA (팀원별 그 달 마지막 QA 평균)
+  const monthly = months.map(mm => {
+    const recs = (allHistory || []).filter(r => ymOf(r[2]) === mm && st.some(x => x.name === (r[0] || "").trim()));
+    const lastBy = {}; recs.filter(r => !recSimple(r)).sort((a, b) => (a[2] || "").localeCompare(b[2] || "")).forEach(r => lastBy[(r[0] || "").trim()] = recTotal(r));
+    const v = Object.values(lastBy);
+    const gs = st.map(x => growthOf(x.name, mm)).filter(g => g && g.complete).map(g => g.total);
+    return { ym: mm, cnt: recs.length, avg: v.length ? v.reduce((a, b) => a + b, 0) / v.length : null, g: gs.length ? gs.reduce((a, b) => a + b, 0) / gs.length : null, gn: gs.length };
+  });
+  const gRows = st.map(x => ({ name: x.name, g: growthOf(x.name, ym) }));
+  const gDone = gRows.filter(x => x.g && x.g.complete), gAvg = gDone.length ? gDone.reduce((a, x) => a + x.g.total, 0) / gDone.length : null;
+  gRows.sort((a, b) => ((b.g && b.g.complete ? b.g.total : -1) - (a.g && a.g.complete ? a.g.total : -1)) || a.name.localeCompare(b.name));
+  const gCell = (c, max, sub) => c ? `<b>${c.pts}</b><span class="tm-sub"> / ${max}</span><div class="tm-sub">${sub}</div>` : `<span class="tm-none">미입력</span>`;
+  const weakest = curCats ? QA_CATS.map((c, i) => ({ c, v: curCats[i] })).sort((a, b) => a.v - b.v)[0] : null;
 
   // 표
   let rows = st.slice();
   if (teamFilter === "none") rows = rows.filter(x => !x.count);
   if (teamFilter === "month") rows = rows.filter(x => !x.thisMonth);
-  if (teamFilter === "low") rows = rows.filter(x => x.lastQa !== null && x.lastQa < 70);
+  if (teamFilter === "low") rows = rows.filter(x => x.mScore !== null && x.mScore < 70);
   if (teamFilter === "wait") rows = rows.filter(x => x.waiting);
   const K = teamSort.key, D = teamSort.dir;
   const val = x => K === "name" ? x.name : K === "count" ? x.count : K === "recent6" ? x.recent6 : K === "score" ? (x.lastQa ?? -1) : K === "diff" ? (x.diff ?? -999) : (x.days ?? 99999);
   rows.sort((a, b) => { const A = val(a), B = val(b); return (typeof A === "string" ? A.localeCompare(B) : A - B) * D || a.name.localeCompare(b.name); });
   const th = (k, l, defDir) => `<th class="tm-sort${K === k ? " on" : ""}" onclick="setTeamSort('${k}', ${defDir})">${l}${K === k ? (D === 1 ? " ▲" : " ▼") : ""}</th>`;
-  const F = [["all", "전체", st.length], ["none", "기록 없음", none.length], ["month", "이번 달 미기록", st.filter(x => !x.thisMonth).length], ["low", "70점 미만", low.length], ["wait", "미답변 의견", st.filter(x => x.waiting).length]];
+  const F = [["all", "전체", st.length], ["month", `${M}월 미기록`, noMonth.length], ["none", "기록 없음", none.length], ["low", `${M}월 70점 미만`, low.length], ["wait", "미답변 의견", st.filter(x => x.waiting).length]];
 
   box.innerHTML = `
-  <div class="rp-kpis">
-    ${kpi("재직 팀원", `${st.length} <small>명</small>`, `기록 보유 ${st.length - none.length}명 · 기록 없음 ${none.length}명`)}
-    ${kpi(`이번 달 (${+ym.slice(5)}월) 코칭`, `${doneMonth} / ${st.length} <small>명</small>`, `미기록 ${st.length - doneMonth}명`, doneMonth < st.length ? "warn" : "")}
-    ${kpi("팀 평균 (최근 QA)", teamAvg === null ? "-" : `${teamAvg.toFixed(1)} <small>점</small>`, teamAvg === null ? "QA 기록이 없어요" : `${qaGrade(Math.round(teamAvg)).label} · ${withQa.length}명 기준`)}
-    ${kpi("관리 필요", `${low.length} <small>명</small>`, "최근 QA 70점 미만", low.length ? "bad" : "")}
-  </div>
+  <div class="card tm-alert"><div class="card-head" style="justify-content:flex-start;gap:10px;flex-wrap:wrap;">
+    <span class="card-head-title">📅 월별 현황</span>
+    <select class="tm-msel" onchange="setTeamMonth(this.value)">${opts.map(m => `<option value="${m}" ${m === ym ? "selected" : ""}>${ymLabel(m)}${m === curYm() ? " (이번 달)" : ""}</option>`).join("")}</select>
+    <span class="rp-note" style="margin:0;">고른 달 기준으로 아래 숫자 · 그래프 · 등급 분포가 바뀌어요.</span>
+  </div><div class="card-body">
+    <div class="rp-kpis" style="grid-template-columns:repeat(3,1fr);">
+      ${kpi(`${M}월 코칭`, `${doneMonth} / ${st.length} <small>명</small>`, `기록 ${monthly[5].cnt}건 · 미기록 ${noMonth.length}명`, noMonth.length ? "warn" : "")}
+      ${kpi(`${M}월 팀 평균 성장 점수`, gAvg === null ? "-" : `${gAvg.toFixed(1)} <small>/ 100점</small>`, ym < GROWTH_START ? "2027년 1월부터 계산돼요" : gAvg === null ? "NPS · 정기 QA · 월말 테스트가 모두 있는 팀원이 아직 없어요" : `${gDone.length}명 기준 · QA 평균 ${teamAvg === null ? "-" : teamAvg.toFixed(1)}점`)}
+      ${kpi("관리 필요", `${low.length} <small>명</small>`, `${M}월 QA 70점 미만`, low.length ? "bad" : "")}
+    </div>
+    <div class="rp-lg" style="margin-top:4px;"><span><i style="background:#B9D8F0;border-radius:3px;"></i>팀 평균 성장 점수 (100점 · NPS 30 + 정기 QA 40 + 월말 테스트 15 + 민원 15)</span></div>
+    ${monthChartSvg(monthly, ym)}
+  </div></div>
 
-  <div class="card tm-alert"><div class="card-head"><span class="card-head-title">⚠️ 코칭이 필요한 팀원</span></div><div class="card-body">
-    <div class="tm-row"><div class="tm-lbl">🚫 기록 없음 <b>${none.length}</b><span>아직 한 번도 기록이 없어요</span></div><div class="tm-names">${chipList(none)}</div></div>
-    <div class="tm-row"><div class="tm-lbl">🗓 이번 달 미기록 <b>${noMonth.length}</b><span>${+ym.slice(5)}월에 기록이 없어요</span></div><div class="tm-names">${chipList(noMonth.sort((a, b) => b.days - a.days))}</div></div>
-    <div class="tm-row"><div class="tm-lbl">⏰ 30일 이상 <b>${stale.length}</b><span>마지막 기록이 오래됐어요</span></div><div class="tm-names">${chipList(stale.sort((a, b) => b.days - a.days))}</div></div>
+  <div class="card"><div class="card-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><span class="card-head-title">🌳 ${M}월 성장 점수 (100점 만점)</span>
+    <button class="btn-edit" onclick="reloadGrowth(this)">🔄 시트 다시 불러오기</button></div><div class="card-body">
+    ${ym < GROWTH_START ? `<div class="history-empty">월별 성장 점수는 2027년 1월부터 계산돼요.</div>` : `
+    <div class="tm-wrap"><table class="tm-table" style="min-width:0;">
+      <thead><tr><th>이름</th><th>NPS (30)</th><th>정기 QA (40)</th><th>월말 테스트 (15)</th><th>민원 (15)</th><th>합계</th></tr></thead>
+      <tbody>${gRows.map(({ name, g }) => `<tr>
+        <td><button class="tm-link" data-name="${esc(name)}" onclick="openTeamMember(this.dataset.name)">🌱 ${esc(name)}</button></td>
+        <td>${gCell(g.nps, 30, g.nps ? `NPS ${g.nps.raw}점` : "")}</td>
+        <td>${gCell(g.qa, 40, g.qa ? `QA ${g.qa.raw}점` : "")}</td>
+        <td>${gCell(g.test, 15, g.test ? `테스트 ${g.test.raw}점` : "")}</td>
+        <td><b>${g.comp.pts}</b><span class="tm-sub"> / 15</span><div class="tm-sub ${g.comp.n ? "dn" : ""}">${g.comp.n ? `차감 ${g.comp.n}건 (${[...new Set(g.comp.kinds)].map(esc).join(", ")})` : "차감 없음"}</div></td>
+        <td>${g.complete ? `<b style="font-size:17px;color:var(--pbtd);">${g.total}</b><span class="tm-sub"> / 100</span>` : `<span class="tm-none">미완성</span><div class="tm-sub">지금까지 ${g.total}점</div>`}</td>
+      </tr>`).join("")}</tbody></table></div>
+    <div class="rp-note">NPS는 구글 시트 <b>'월별NPS'</b> 탭, 구간은 <b>'성장점수_기준'</b> 탭에서 바꿀 수 있어요. 정기 QA는 그 달 정기 QA(비정기·민원 코칭 제외), 월말 테스트는 테스트명의 'N월' 기준이에요. 민원은 15점에서 오안내·톤앤매너·팔로업 누락 1건당 1점 차감(단순 적재 제외). 세 항목이 모두 있어야 합계와 팀 평균에 들어가요.</div>`}
   </div></div>
 
   <div class="rp-grid">
-    <div class="card"><div class="card-head"><span class="card-head-title">📊 팀 대항목 평균 (팀원별 최근 QA 기준)</span></div><div class="card-body">
-      ${withQa.length ? `<table class="rp-table">${catAvg.slice().sort((a, b) => (a.v ?? 999) - (b.v ?? 999)).map((x, i) => `<tr><td>${esc(CAT_SHORT[x.c] || x.c)}${i === 0 ? ` <span class="badge b-warn">가장 낮음</span>` : ""}</td><td><b>${x.v ?? "-"}%</b></td><td><div class="rp-bar"><i style="width:${x.v || 0}%;background:${(x.v || 0) >= 80 ? "#6EA8D8" : "#F59E0B"};"></i></div></td></tr>`).join("")}</table>
-                     <div class="rp-note">낮은 항목부터 보여요. 팀 보수교육 주제를 고를 때 참고하세요.</div>` : `<div class="history-empty">QA 기록이 쌓이면 보여요.</div>`}
+    <div class="card"><div class="card-head"><span class="card-head-title">🕸 팀 대항목 역량 분포 (${M}월 · 팀원별 QA 평균)</span></div><div class="card-body">
+      ${curCats ? `<div class="rp-lg">${prevCats ? `<span><i style="background:#B9D3E8"></i>${PM}월 팀 평균</span>` : ""}<span><i style="background:#3E749F"></i>${M}월 팀 평균</span></div>
+        ${radarSvg(prevCats, curCats)}
+        <div class="rp-note">${withM.length}명의 ${M}월 QA 기준${prevCats ? ` · 점선은 ${PM}월` : ""}${weakest ? ` · 가장 낮은 항목: <b>${esc(CAT_SHORT[weakest.c] || weakest.c)} ${weakest.v}%</b> (보수교육 주제로 참고하세요)` : ""}</div>`
+      : `<div class="history-empty">${M}월 QA 기록이 쌓이면 보여요.</div>`}
     </div></div>
-    <div class="card"><div class="card-head"><span class="card-head-title">🏅 등급 분포 (팀원별 최근 QA)</span></div><div class="card-body">
-      ${withQa.length ? gradeCnt.map(x => `<div class="tm-grade"><span class="badge" style="background:${x.s.bg};color:${x.s.color};min-width:52px;text-align:center;">${x.g}</span>
+    <div class="card"><div class="card-head"><span class="card-head-title">🏅 등급 분포 (${M}월 QA)</span></div><div class="card-body">
+      ${withM.length ? gradeCnt.map(x => `<div class="tm-grade"><span class="badge" style="background:${x.s.bg};color:${x.s.color};min-width:52px;text-align:center;">${x.g}</span>
         <div class="tm-gbar"><i style="width:${x.n / maxG * 100}%;background:${x.s.color};"></i></div><b>${x.n}명</b>
-        <span class="tm-gnames">${withQa.filter(y => y.grade.label === x.g).map(y => esc(y.name)).join(", ")}</span></div>`).join("") : `<div class="history-empty">QA 기록이 쌓이면 보여요.</div>`}
+        <span class="tm-gnames">${withM.filter(y => y.mGrade.label === x.g).map(y => esc(y.name)).join(", ")}</span></div>`).join("") : `<div class="history-empty">${M}월 QA 기록이 쌓이면 보여요.</div>`}
     </div></div>
   </div>
 
@@ -1785,7 +1889,7 @@ function renderTeam() {
       <span class="rp-note" style="margin:0;">제목을 누르면 정렬 · 이름을 누르면 그 팀원의 성장 리포트로 이동</span></div>
     <div class="tm-wrap"><table class="tm-table">
       <thead><tr>${th("name", "이름", 1)}${th("count", "누적", -1)}${th("last", "최근 기록", -1)}${th("score", "최근 QA", -1)}<th>정기 QA 추이</th>${th("diff", "첫 기록 대비", -1)}
-        ${th("recent6", "최근 6개월 코칭", 1)}<th>반복 보완 · 집중 목표</th></tr>
+        ${th("recent6", `${months[0].slice(2,4) !== months[5].slice(2,4) ? months[0].slice(2,4) + "." : ""}${+months[0].slice(5)}월 ~ ${M}월 코칭`, 1)}<th>반복 보완 · 집중 목표</th></tr>
         <tr class="tm-months"><th colspan="6"></th><th><div class="tm-mcells">${months.map(m => `<span>${+m.slice(5)}월</span>`).join("")}</div></th><th></th></tr></thead>
       <tbody>${rows.map(x => `<tr class="${!x.count ? "tm-empty" : ""}">
         <td><button class="tm-link" data-name="${esc(x.name)}" onclick="openTeamMember(this.dataset.name)">🌱 ${esc(x.name)}</button>${x.waiting ? ` <span class="cm-count">💬 ${x.waiting}</span>` : ""}</td>
@@ -2044,7 +2148,8 @@ function histItemHtml(r, idx) {
   const coaching = r[COL_TOTAL + 1] || "", feedback = r[COL_TOTAL + 2] || "", note = r[COL_TOTAL + 3] || "";
   const deducted = simple ? [] : qaVals.filter(x => x.score < x.max);
 
-  const badges = typeBadge(type) +
+  const ctype = type === "민원 코칭" ? (r[COL_CTYPE] || "") : "";
+  const badges = typeBadge(type) + (ctype ? `<span class="badge" style="background:${ctype === "단순 적재" ? "#F1F5F9" : "#FEF2F2"};color:${ctype === "단순 적재" ? "#475569" : "#991B1B"};">민원 · ${esc(ctype)}</span>` : "") +
     (simple ? `<span class="badge" style="background:#EFF6FF;color:#1D4ED8;">${totalDisp}점</span>`
             : `<span class="badge" style="background:${grade.bg};color:${grade.color};">${grade.label} ${totalDisp}점</span>`) +
     goalBadge(gstate) +
@@ -2113,6 +2218,7 @@ function histItemHtml(r, idx) {
             <div class="form-grid">
               <div class="field"><label>작성자</label><select id="em-writer-${idx}">${writerOpts}</select></div>
               <div class="field"><label>목표 상태</label><select id="em-gstate-${idx}">${opt(["", "진행 중", "완료", "미달성"], gstate)}</select></div>
+              ${type === "민원 코칭" ? `<div class="field" style="grid-column:1/-1;"><label>민원 구분</label><select id="em-ctype-${idx}">${opt(["", ...COMPLAINT_TYPES], r[COL_CTYPE] || "")}</select></div>` : ""}
               <div class="field" style="grid-column:1/-1;"><label>제목</label><input type="text" id="em-summary-${idx}" maxlength="80" placeholder="예: ${esc(TITLE_GUIDE[type][0])}" value="${esc(summary)}"/></div>
               <div class="field" style="grid-column:1/-1;"><label>다음 목표</label><input type="text" id="em-goal-${idx}" placeholder="예: ${esc(TITLE_GUIDE[type][1])}" value="${esc(goal)}"/></div>
             </div>
@@ -2321,6 +2427,7 @@ async function saveRecord() {
   const simple = SIMPLE_TYPES.includes(type);
   const writer = document.getElementById("f-monitor").value;
   if (!writer) { showToast("작성자를 선택해주세요.", true); document.getElementById("f-monitor").focus(); return; }
+  if (type === "민원 코칭" && !document.getElementById("f-complaint").value) { showToast("민원 구분을 선택해주세요.", true); document.getElementById("f-complaint").focus(); return; }
   const date = document.getElementById("f-date").value;
   if (!date) { showToast("작성 일자를 입력해주세요.", true); return; }
   let simpleTotal = 0;
@@ -2343,6 +2450,7 @@ async function saveRecord() {
     summary:   document.getElementById("f-summary").value.trim(),
     goal:      document.getElementById("f-goal").value.trim(),
     goalState: document.getElementById("f-goalState").value,
+    complaint: type === "민원 코칭" ? document.getElementById("f-complaint").value : "",
     qa:        simple ? [] : QA_ITEMS.map((item, i) => ({
       score: Number(document.getElementById(`qa-score-${i}`)?.value) || 0,
       memo:  document.getElementById(`qa-memo-${i}`)?.value || ""
@@ -2384,6 +2492,7 @@ function onTypeChange() {
   document.getElementById("coachField").classList.toggle("hidden", simple);
   document.getElementById("sidePanel").classList.toggle("hidden", simple);
   document.querySelector(".new-layout").classList.toggle("no-side", simple);
+  document.getElementById("complaintField").classList.toggle("hidden", type !== "민원 코칭");
 }
 
 /* ━━━━━━━━━━━━ 성장 리포트 (시트에 쌓인 기록으로 계산 — 추가 입력 없음) ━━━━━━━━━━━━ */
@@ -3499,6 +3608,7 @@ async function saveEditMode(idx) {
     summary:   document.getElementById(`em-summary-${idx}`).value.trim(),
     goal:      document.getElementById(`em-goal-${idx}`).value.trim(),
     goalState: document.getElementById(`em-gstate-${idx}`).value,
+    complaint: document.getElementById(`em-ctype-${idx}`) ? document.getElementById(`em-ctype-${idx}`).value : "",
     qa, totalScore, coaching,
     feedback:  document.getElementById(`em-feedback-${idx}`).value,
     note:      document.getElementById(`em-note-${idx}`).value
@@ -3787,6 +3897,7 @@ function resetForm() {
   ["f-summary", "f-goal", "f-simpleTotal"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
   document.getElementById("f-type").value = "정기 QA";
   document.getElementById("f-goalState").value = "진행 중";
+  document.getElementById("f-complaint").value = "";
   onTypeChange();
   buildQaBody();
   clearStt();
@@ -3875,6 +3986,7 @@ function saveDraft() {
     summary:  document.getElementById("f-summary")?.value || "",
     goal:     document.getElementById("f-goal")?.value || "",
     goalState: document.getElementById("f-goalState")?.value || "",
+    complaint: document.getElementById("f-complaint")?.value || "",
     simpleTotal: document.getElementById("f-simpleTotal")?.value || "",
     monitor:  document.getElementById("f-monitor")?.value || "",
     coaching: getCoachingText(),
@@ -3910,6 +4022,7 @@ async function loadDraftById(id) {
   document.getElementById("f-summary").value = d.summary || "";
   document.getElementById("f-goal").value    = d.goal || "";
   document.getElementById("f-goalState").value = d.goalState !== undefined ? d.goalState : "진행 중";
+  document.getElementById("f-complaint").value = COMPLAINT_TYPES.includes(d.complaint) ? d.complaint : "";
   document.getElementById("f-simpleTotal").value = d.simpleTotal || "";
   onTypeChange();
   const hasQa = Array.isArray(d.qa);
