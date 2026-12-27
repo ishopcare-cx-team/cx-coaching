@@ -215,8 +215,15 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
 .qa-total-badge{font-size:14px;font-weight:700;color:var(--bld);white-space:nowrap;}
 .qa-cat{border-bottom:1px solid var(--br);}
 .qa-cat:last-child{border-bottom:none;}
-.qa-cat-head{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;background:#FAFBFC;}
-.qa-cat-head span:first-child{font-size:13px;font-weight:700;color:var(--tx);}
+.qa-cat-head{display:flex;align-items:center;gap:10px;width:100%;padding:12px 18px;background:#F3F8FC;border:none;border-bottom:1px solid var(--br);font-family:inherit;cursor:pointer;text-align:left;}
+.qa-cat-head:hover{background:#E8F2FA;}
+.qa-cat-chev{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:#fff;border:1px solid var(--pbd);color:var(--pbtd);font-size:15px;font-weight:700;transition:transform .15s;}
+.qa-cat.folded .qa-cat-chev{transform:rotate(-90deg);}
+.qa-cat.folded .qa-cat-body{display:none;}
+.qa-cat-name{font-size:14.5px;font-weight:700;color:var(--tx);flex:1;}
+.qa-cat-sum{font-size:11.5px;font-weight:700;}
+.qcs-ded{color:#B45309;background:#FFFBEB;border-radius:999px;padding:2px 9px;}
+.qcs-ok{color:#15803D;background:#F0FDF4;border-radius:999px;padding:2px 9px;}
 .qa-cat-max{font-size:11px;font-weight:700;color:var(--mt);}
 .qa-item{padding:10px 18px;border-top:1px solid #F1F5F9;}
 .qa-item-top{display:flex;justify-content:space-between;align-items:center;gap:10px;}
@@ -252,7 +259,7 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
 .qa-guide b{color:var(--bld);margin-right:4px;}
 .qa-guide .ded b{color:#B45309;}
 .hide-guide .qa-guide{display:none;}
-.guide-toggle{font-size:12px;color:#fff;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:500;}
+.guide-toggle{font-size:12px;color:var(--pbt);display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:500;}
 .mini-btn{padding:4px 10px;border:1px solid var(--blb);border-radius:999px;background:#fff;color:var(--bld);font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;}
 .mini-btn:hover{background:var(--bll);}
 /* 오른쪽 고정 패널 (녹취록 · QA 세부평가표) */
@@ -314,6 +321,8 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
 .lb-row{display:flex;gap:8px;align-items:flex-start;}
 .lb-row .cc-ta{flex:1;min-width:0;}
 .lb-sp{flex:0 0 26px;}
+.lb-tag{flex:0 0 auto;margin-top:5px;font-size:11px;font-weight:700;color:var(--pbtd);background:var(--pb);border-radius:999px;padding:2px 9px;}
+.nv-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;}
 .lb-add{align-self:flex-start;}
 .lb-state{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;padding-top:8px;border-top:1px dashed var(--br);}
 .lb-state select{width:auto;padding:6px 10px;font-size:12px;}
@@ -479,6 +488,21 @@ body:not(.role-member) .member-only{display:none!important;}
 .rp-kpi .l{font-size:12px;color:var(--mt);} .rp-kpi .v{font-size:24px;font-weight:800;margin-top:2px;}
 .rp-kpi .v small{font-size:13px;font-weight:600;color:var(--mt);} .rp-kpi .s{font-size:12px;color:var(--mt);}
 .rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+#historyList{display:flex;flex-direction:column;}
+/* 제목에 마우스를 올리면 뜻을 보여주는 말풍선 */
+.has-tip{position:relative;cursor:help;}
+.card:has(.has-tip){overflow:visible;}
+.card:has(.has-tip)>.card-head{border-radius:var(--r) var(--r) 0 0;}
+.tip-i{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid var(--pbd);color:var(--pbt);font-size:10.5px;font-style:normal;font-weight:700;margin-left:4px;vertical-align:1px;}
+.has-tip::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 10px);z-index:50;width:max-content;max-width:420px;white-space:pre-line;background:#1B3F60;color:#fff;font-size:12px;font-weight:500;line-height:1.65;padding:10px 13px;border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.18);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s;pointer-events:none;}
+.has-tip::before{content:"";position:absolute;left:18px;top:calc(100% + 4px);border:6px solid transparent;border-bottom-color:#1B3F60;opacity:0;visibility:hidden;transition:opacity .15s;z-index:51;}
+.has-tip:hover::after,.has-tip:focus::after,.has-tip:hover::before,.has-tip:focus::before{opacity:1;visibility:visible;transform:none;}
+.rp-cnt{font-size:12px;font-weight:700;color:#B91C1C;background:#FEF2F2;border-radius:999px;padding:1px 8px;white-space:nowrap;}
+.rp-state.mid{color:#92400E;}
+.hf-bar{display:flex;align-items:center;gap:8px;}
+.hf-sel{padding:5px 10px;font-size:13px;}
+.hf-sort{border:1px solid var(--pbd);background:#fff;border-radius:10px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--pbtd);cursor:pointer;font-family:inherit;}
+.hf-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
 .rp-vts{display:inline-flex;border:1px solid var(--pbd);border-radius:9px;overflow:hidden;background:#fff;}
 .rp-vt{border:none;background:#fff;padding:5px 11px;font-size:12px;font-weight:600;font-family:inherit;color:var(--mt);cursor:pointer;}
 .rp-vt.on{background:var(--pb);color:var(--pbtd);}
@@ -531,9 +555,29 @@ tr.has-cm>td{background:#FBFAFF;}
 .nt-head{display:flex;align-items:center;gap:8px;font-size:13px;}
 .nt-av{width:26px;height:26px;border-radius:50%;background:var(--pb);color:var(--pbtd);font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;}
 .nt-head .cm-at{margin-left:0;}
+.nt-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--br);}
+.nt-ack-l{font-size:11.5px;font-weight:700;color:var(--mt);margin-right:2px;}
+.nt-ack{border:1px solid var(--br);background:#fff;color:var(--mt);border-radius:999px;font-size:11.5px;padding:3px 10px;cursor:pointer;font-family:inherit;}
+.nt-ack:hover{border-color:var(--pbd);color:var(--pbtd);}
+.nt-ack.on{background:#ECFDF5;border-color:#6EE7B7;color:#047857;font-weight:700;}
+.nt-rbtn{margin-left:auto;border:none;background:var(--pb);color:var(--pbtd);border-radius:8px;font-size:12px;font-weight:700;padding:4px 10px;cursor:pointer;font-family:inherit;}
+.nt-thread{margin-bottom:10px;}
+.nt-thread .nt-item{margin-bottom:0;}
+.nt-replies{margin:6px 0 0 34px;padding-left:12px;border-left:2px solid var(--pb);display:flex;flex-direction:column;gap:6px;}
+.nt-reply{background:#FAFCFE;}
+.nt-rform{margin:2px 0 0;}
 .nt-del{margin-left:auto;border:1px solid var(--br);background:#fff;color:var(--mt);border-radius:6px;font-size:11px;padding:2px 8px;cursor:pointer;font-family:inherit;}
 .nt-del:hover{color:var(--rdt);border-color:var(--rdb);}
 .tt-card{padding:14px 18px;margin-bottom:12px;}
+/* 공개 중인 테스트: 은은하게 반짝이는 테두리 */
+.tt-live{position:relative;border:1.5px solid transparent !important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(110deg,#9CC7EA,#C9B8F5,#F7C6DD,#9CC7EA) border-box;background-size:100% 100%,300% 100%;animation:ttBorder 6s linear infinite;overflow:hidden;}
+.tt-live::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:ttShine 3.6s ease-in-out infinite;pointer-events:none;}
+@keyframes ttBorder{0%{background-position:0 0,0% 50%}100%{background-position:0 0,300% 50%}}
+@keyframes ttShine{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.tt-live,.tt-live::after{animation:none;}}
+.tt-resbtn{border:none;background:var(--pbt);color:#fff;border-radius:10px;padding:9px 18px;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 2px 6px rgba(62,116,159,.2);}
+.tt-resbtn:hover{filter:brightness(1.07);}
+.tt-resbtn.on{background:#fff;color:var(--pbtd);border:1px solid var(--pbd);box-shadow:none;}
 .tt-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
 .tt-title{font-size:15px;font-weight:700;color:var(--pbtd);}
 .tt-meta{font-size:12.5px;color:var(--mt);margin-top:3px;}
@@ -853,17 +897,9 @@ body:not(.at-home) #homePane{display:none!important;}
       <div class="card">
         <div class="card-head" style="display:flex;align-items:center;justify-content:space-between;">
           <span class="card-head-title">📂 성장 히스토리</span>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <div id="filterBadge" style="display:none;background:rgba(255,255,255,.25);color:#fff;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;align-items:center;gap:5px;cursor:pointer;" onclick="clearDateFilter()">
-              <span id="filterLabel"></span> ✕
-            </div>
-            <div style="position:relative;display:flex;align-items:center;">
-              <div style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;">📅</div>
-              <input type="date" id="histDateFilter" onchange="applyDateFilter()" style="position:absolute;right:0;top:0;width:30px;height:30px;opacity:0;cursor:pointer;"/>
-            </div>
-          </div>
+          <div class="hf-bar" id="histFilterBar"></div>
         </div>
-        <div class="card-body"><div id="historyList"><div class="history-empty">아직 코칭 기록이 없어요.</div></div></div>
+        <div class="card-body"><div id="histTypeChips" class="hf-chips cm-chips"></div><div id="historyList"><div class="history-empty">아직 코칭 기록이 없어요.</div></div></div>
       </div>
     </div>
 
@@ -886,7 +922,7 @@ body:not(.at-home) #homePane{display:none!important;}
 
     <!-- 관리자 메모 탭 (관리자끼리만) -->
     <div class="tab-pane" id="tab-notes">
-      <div class="card"><div class="card-head"><span class="card-head-title">🗒 관리자 메모 · 관리자끼리 나누는 댓글</span></div>
+      <div class="card"><div class="card-head"><span class="card-head-title" id="notesHeadTitle">🔒 관리자 4명만 볼 수 있어요.</span></div>
         <div class="card-body"><div id="notesBody"></div></div></div>
     </div>
 
@@ -902,10 +938,16 @@ body:not(.at-home) #homePane{display:none!important;}
           <div class="form-grid form-grid-3">
             <div class="field"><label>작성 일자</label><input type="date" id="f-date"/></div>
             <div class="field"><label>기록 유형</label><select id="f-type" onchange="onTypeChange()">
-              <option>정기 QA</option><option>비정기 QA</option><option>민원 코칭</option><option>기타</option><option>보수교육</option></select></div>
+              <option>정기 QA</option><option>비정기 QA</option><option>민원 코칭</option><option>보수교육</option><option>기타</option></select></div>
             <div class="field"><label>작성자 <span style="color:#DC2626;">*</span></label><select id="f-monitor"><option value="">작성자 선택</option></select></div>
           </div>
           <div class="form-grid" style="margin-top:12px;">
+            <div class="field" style="grid-column:1/-1;"><label>📅 진행 일자</label>
+              <div class="pd-grid" id="f-dates">
+                <div class="hidden" id="incidentBox"><div class="pd-lbl">민원 발생일</div><input type="date" id="f-incident"/></div>
+                <div><div class="pd-lbl">상담 진행일</div><input type="date" id="f-consult"/></div>
+                <div><div class="pd-lbl">코칭 진행일</div><input type="date" id="f-coachd"/></div>
+              </div></div>
             <div class="field" style="grid-column:1/-1;"><label>제목</label><input type="text" id="f-summary" maxlength="80"/></div>
             <div class="field hidden" id="complaintField" style="grid-column:1/-1;"><label>민원 구분 <span style="color:#DC2626;">*</span></label><select id="f-complaint"><option value="">민원 구분 선택</option><option>오안내</option><option>톤앤매너</option><option>팔로업 누락</option><option>단순 적재</option></select>
               <div class="rp-note" style="margin-top:4px;">오안내 · 톤앤매너 · 팔로업 누락은 월별 성장 점수의 민원 항목에서 1건당 1점 차감돼요. 단순 적재는 차감하지 않아요.</div></div>
@@ -943,18 +985,11 @@ body:not(.at-home) #homePane{display:none!important;}
         <div class="card-head"><span class="card-head-title">📈 코칭 결과</span></div>
         <div class="card-body">
           <div style="display:grid;gap:14px;">
-            <div class="field"><label>📅 진행 일자</label>
-              <div class="pd-grid" id="f-dates">
-                <div class="hidden" id="incidentBox"><div class="pd-lbl">민원 발생일</div><input type="date" id="f-incident"/></div>
-                <div><div class="pd-lbl">상담 진행일</div><input type="date" id="f-consult"/></div>
-                <div><div class="pd-lbl">코칭 진행일</div><input type="date" id="f-coachd"/></div>
-              </div></div>
             <div class="field" id="coachField">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><label>코칭 내용</label><button type="button" class="mini-btn" onclick="regenCoaching()">🔄 현재 점수 기준으로 다시 작성</button></div>
               <div id="coachEditor"></div>
               <div id="goalEditor"></div></div>
-            <div class="field"><label>비고</label>
-              <textarea class="text-area" id="f-note" oninput="autoGrow(this)" placeholder="기타 메모사항"></textarea></div>
+            <div class="field"><label>비고</label><div id="noteEditor"></div></div>
           </div>
           <div class="action-bar">
             <button class="btn-save" id="saveBtn" onclick="saveRecord()">
@@ -1288,33 +1323,58 @@ async function loadNotes() {
   if (!isAdmin()) return;
   try { const r = await apiCall({ action: "read", kind: "notes" }); if (r.status === "ok") notesCache = r.values || []; } catch (_) {}
 }
+let noteReplyOpen = {};
 function renderNotes() {
   const box = document.getElementById("notesBody"), badge = document.getElementById("noteTabCount");
   if (!box || !currentMember || !isAdmin()) return;
-  const list = notesCache.filter(n => n.member === currentMember.name).slice().reverse();
-  badge.textContent = list.length ? `(${list.length})` : "";
+  document.getElementById("notesHeadTitle").textContent = `🔒 관리자 4명만 볼 수 있어요. ${currentMember.name}님 화면에는 보이지 않아요.`;
+  const mine = notesCache.filter(n => n.member === currentMember.name);
+  const tops = mine.filter(n => !n.parent || !mine.some(x => x.id === n.parent)).slice().reverse();
+  badge.textContent = tops.length ? `(${tops.length})` : "";
+  const authorSel = id => `<select id="${id}" class="cm-sel" style="width:auto;margin:0;">${ADMINS.map(a => `<option>${esc(a)}</option>`).join("")}</select>`;
+  const itemHtml = (n, isReply) => {
+    const ack = n.ack || [], nRep = mine.filter(x => x.parent === n.id).length;
+    return `
+    <div class="nt-item${isReply ? " nt-reply" : ""}">
+      <div class="nt-head"><span class="nt-av">${esc((n.author || "?").slice(-2))}</span><b>${esc(n.author)}</b><span class="cm-at">${relTime(n.at)}</span>
+        <button class="nt-del" data-id="${esc(n.id)}" onclick="deleteNote(this)">삭제</button></div>
+      <div class="cm-text">${esc(n.text)}</div>
+      ${isReply ? "" : `<div class="nt-foot">
+        <span class="nt-ack-l">확인</span>${ADMINS.map(a => `<button type="button" class="nt-ack${ack.includes(a) ? " on" : ""}" data-id="${esc(n.id)}" data-name="${esc(a)}" onclick="ackNote(this)" title="${ack.includes(a) ? "확인 취소" : esc(a) + " 확인"}">${ack.includes(a) ? "✓ " : ""}${esc(a)}</button>`).join("")}
+        <button type="button" class="nt-rbtn" data-id="${esc(n.id)}" onclick="noteReplyOpen[this.dataset.id]=!noteReplyOpen[this.dataset.id];renderNotes()">💬 답글${nRep ? " " + nRep : ""}</button></div>`}
+    </div>`; };
   box.innerHTML = `
-    <div class="rp-note" style="margin:0 0 10px;">🔒 관리자 4명만 볼 수 있어요. ${esc(currentMember.name)}님 화면에는 보이지 않아요.</div>
     <div class="nt-form">
-      <select id="ntAuthor" class="cm-sel" style="width:auto;margin:0;">${ADMINS.map(a => `<option>${esc(a)}</option>`).join("")}</select>
+      ${authorSel("ntAuthor")}
       <textarea id="ntText" class="text-area" maxlength="2000" oninput="autoGrow(this)" placeholder="${esc(currentMember.name)}님 코칭에 대해 관리자끼리 나눌 이야기를 남겨요. (예: 다음 코칭 때 공감 표현 위주로 봐주세요)"></textarea>
       <button class="btn-edit-save" onclick="addNote(this)">댓글 남기기</button>
     </div>
-    ${list.length ? list.map(n => `
-      <div class="nt-item">
-        <div class="nt-head"><span class="nt-av">${esc((n.author || "?").slice(-2))}</span><b>${esc(n.author)}</b><span class="cm-at">${relTime(n.at)}</span>
-          <button class="nt-del" data-id="${esc(n.id)}" onclick="deleteNote(this)">삭제</button></div>
-        <div class="cm-text">${esc(n.text)}</div>
-      </div>`).join("") : `<div class="history-empty" style="padding:1.5rem;">아직 남긴 댓글이 없어요.</div>`}`;
+    ${tops.length ? tops.map(n => {
+      const reps = mine.filter(x => x.parent === n.id);
+      return `<div class="nt-thread">${itemHtml(n, false)}
+        ${reps.length || noteReplyOpen[n.id] ? `<div class="nt-replies">${reps.map(x => itemHtml(x, true)).join("")}
+          ${noteReplyOpen[n.id] ? `<div class="nt-form nt-rform">${authorSel("ntrA-" + n.id)}<textarea id="ntrT-${esc(n.id)}" class="text-area" maxlength="2000" oninput="autoGrow(this)" placeholder="답글을 남겨요"></textarea><button class="btn-edit-save" data-id="${esc(n.id)}" onclick="addNote(this, this.dataset.id)">답글 달기</button></div>` : ""}</div>` : ""}
+      </div>`; }).join("") : `<div class="history-empty" style="padding:1.5rem;">아직 남긴 댓글이 없어요.</div>`}`;
 }
-async function addNote(btn) {
-  const text = document.getElementById("ntText").value.trim();
+async function addNote(btn, parent) {
+  const tEl = document.getElementById(parent ? "ntrT-" + parent : "ntText"), aEl = document.getElementById(parent ? "ntrA-" + parent : "ntAuthor");
+  const text = tEl.value.trim();
   if (!text) { showToast("내용을 입력해주세요.", true); return; }
   btn.disabled = true;
   try {
-    const r = await apiCall({ action: "addNote", member: currentMember.name, author: document.getElementById("ntAuthor").value, text });
+    const r = await apiCall({ action: "addNote", member: currentMember.name, author: aEl.value, text, parent: parent || "" });
     if (r.status !== "ok") throw new Error(r.message);
-    await loadNotes(); renderNotes(); showToast("🗒 댓글을 남겼어요.", false);
+    if (parent) noteReplyOpen[parent] = false;
+    await loadNotes(); renderNotes(); showToast(parent ? "💬 답글을 남겼어요." : "🗒 댓글을 남겼어요.", false);
+  } catch (e) { showToast("❌ " + (e.message || "저장하지 못했어요."), true); btn.disabled = false; }
+}
+async function ackNote(btn) {
+  btn.disabled = true;
+  try {
+    const r = await apiCall({ action: "ackNote", id: btn.dataset.id, name: btn.dataset.name });
+    if (r.status !== "ok") throw new Error(r.message);
+    const n = notesCache.find(x => x.id === btn.dataset.id); if (n) n.ack = r.ack || [];
+    renderNotes();
   } catch (e) { showToast("❌ " + (e.message || "저장하지 못했어요."), true); btn.disabled = false; }
 }
 async function deleteNote(btn) {
@@ -1366,14 +1426,14 @@ function renderHomeTests() {
     const rate = t.questions.map((q, i) => { const v = done.map(s => s.qrate[i]).filter(x => x !== null && x !== undefined); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 100) : null; });
     const essayTodo = done.reduce((n, s) => n + s.essays.filter(e => !e.manual).length, 0);
     return `
-    <div class="card tt-card">
+    <div class="card tt-card${t.status === "공개" ? " tt-live" : ""}">
       <div class="tt-top">
         <div><div class="tt-title">📝 ${esc(t.title)} ${testStatusBadge(t.status)}</div>
           <div class="tt-meta">⏱ ${t.limit}분 · ${kindsText({ kinds: testKinds(t) })} · 만점 ${t.questions.reduce((a, q) => a + q.points, 0)}점${t.fixed ? " · 🔒 문제 확정됨" : ""}${t.desc ? " · " + esc(t.desc) : ""}</div></div>
         <div class="tt-stats"><div><b>${done.length}</b><span>/ ${names.length}명 응시</span></div><div><b>${avg === null ? "-" : avg}</b><span>평균 점수</span></div>${convMax ? `<div><b>${avgConv === null ? "-" : avgConv}</b><span>/ ${convMax} 평균 반영</span></div>` : ""}</div>
       </div>
       <div class="tt-actions">
-        <button class="mini-btn" onclick="openTestId=${open ? "null" : `'${t.id}'`};renderHomeTests()">${open ? "결과 접기 ▴" : "결과 보기 ▾"}</button>
+        <button class="tt-resbtn${open ? " on" : ""}" onclick="openTestId=${open ? "null" : `'${t.id}'`};renderHomeTests()">${open ? "📊 결과 접기 ▴" : "📊 결과 보기 ▾"}</button>
         ${!t.fixed && !subs.length ? "" : (t.changed && !subs.length ? `<button class="mini-btn" data-id="${esc(t.id)}" onclick="unfixTest(this)">시트 내용으로 다시 확정하기</button>` : "")}
         ${essayTodo ? `<span class="badge b-warn" style="align-self:center;">서술형 자동 채점 ${essayTodo}건 · 확인해 주세요</span>` : ""}
       </div>
@@ -1561,7 +1621,7 @@ function renderMemberTests() {
   box.innerHTML = memberTests.length ? testOrder(memberTests).map(t => {
     if (t.result) return resultCardHtml(t);
     const going = !!t.progress, left = going ? t.progress.startedAt + t.limit * 60000 - srvNow() : 0;
-    return `<div class="card tt-card"><div class="tt-top">
+    return `<div class="card tt-card${t.status === "공개" ? " tt-live" : ""}"><div class="tt-top">
       <div><div class="tt-title">📝 ${esc(t.title)} ${going ? `<span class="badge b-warn">⏱ 진행 중 · 남은 ${fmtClock(left)}</span>` : `<span class="badge" style="background:#F1F5F9;color:#64748B;">미응시</span>`}</div>
         <div class="tt-meta">⏱ 제한 시간 ${t.limit}분 · ${kindsText(t)} · 총 ${t.count}문항${t.desc ? " · " + esc(t.desc) : ""}</div></div>
       <button class="btn-edit-save" style="padding:9px 16px;font-size:13px;" data-id="${esc(t.id)}" onclick="${going ? "resumeTest" : "askStart"}(this.dataset.id)">${going ? "이어서 풀기 →" : "시작하기 →"}</button></div>
@@ -1700,6 +1760,7 @@ function resultCardHtml(t) {
 }
 
 /* ━━━━━━━━━━━━ 팀 전체 현황 (관리자 홈) ━━━━━━━━━━━━ */
+let teamCatView = "radar";
 let allHistory = null, homeTab = "team", teamFilter = "all", teamSort = { key: "last", dir: -1 }, teamMonth = "";
 let growthData = null;
 async function loadAllHistory() {
@@ -1771,10 +1832,7 @@ const curYm = () => lastMonths(1)[0];
 const ymLabel = ym => `${ym.slice(0, 4)}년 ${+ym.slice(5)}월`;
 // 고를 수 있는 달: 가장 오래된 기록이 있는 달 ~ 이번 달 (최대 24개월)
 function teamMonthOptions() {
-  const cur = curYm(), first = (allHistory || []).map(r => ymOf(r[2])).filter(x => /^\d{4}-\d{2}$/.test(x)).sort()[0] || cur;
-  const end = cur > "2027-12" ? cur : "2027-12";                // 2027년은 12월까지 미리 보여요
-  const out = lastMonths(48, end).filter(m => m >= first && m <= end);
-  return out.length ? out : [cur];
+  return monthRange();
 }
 function monthChartSvg(data, sel) {
   const W = 900, H = 240, X0 = 44, X1 = W - 20, Y0 = 190, Y1 = 22, n = data.length, slot = (X1 - X0) / n;
@@ -1840,8 +1898,11 @@ function renderTeam() {
   const kpi = (l, v, sub, cls) => `<div class="rp-kpi ${cls || ""}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`;
 
   // 팀 다각형 (고른 달 vs 지난달, 팀원별 그 달 마지막 QA의 대항목 평균)
-  const avgCats = key => { const L = st.filter(x => x[key]); return L.length ? QA_CATS.map((c, i) => Math.round(L.reduce((a, x) => a + x[key][i], 0) / L.length)) : null; };
-  const curCats = avgCats("mCats"), prevCats = avgCats("pCats");
+  // 팀 대항목: 그 달 팀원 모든 기록(정기·비정기·민원·기타·보수교육)의 대항목별 배점 대비 % 평균
+  const teamRecs = ym2 => (allHistory || []).filter(r => ymOf(r[2]) === ym2 && st.some(x => x.name === (r[0] || "").trim()) && !recSimple(r));
+  const avgCatsR = L => L.length ? QA_CATS.map((c, i) => Math.round(L.reduce((a, r) => a + catPercents(r)[i], 0) / L.length)) : null;
+  const curRecs = teamRecs(ym), prevRecs = teamRecs(months[4]);
+  const curCats = avgCatsR(curRecs), prevCats = avgCatsR(prevRecs);
   const gradeCnt = ["최우수", "우수", "보통", "미흡"].map(g => ({ g, n: withM.filter(x => x.mGrade.label === g).length, s: qaGrade({ "최우수": 95, "우수": 80, "보통": 65, "미흡": 40 }[g]) }));
   const maxG = Math.max(1, ...gradeCnt.map(x => x.n));
   // 월별 그래프: 최근 6개월 (고른 달까지) — 코칭 건수 + 팀 평균 QA (팀원별 그 달 마지막 QA 평균)
@@ -1872,7 +1933,7 @@ function renderTeam() {
 
   box.innerHTML = `
   <div class="card tm-alert"><div class="card-head" style="justify-content:flex-start;gap:10px;flex-wrap:wrap;">
-    <span class="card-head-title">📅 월별 현황</span>
+    <span class="card-head-title has-tip" tabindex="0" data-tip="고른 달 기준으로 코칭 인원, 팀 평균 성장 점수, QA 70점 미만 인원과&#10;최근 6개월 팀 평균 성장 점수(막대)를 보여줘요.">📅 월별 현황 <i class="tip-i">?</i></span>
     <select class="tm-msel" onchange="setTeamMonth(this.value)">${opts.map(m => `<option value="${m}" ${m === ym ? "selected" : ""}>${ymLabel(m)}${m === curYm() ? " (이번 달)" : ""}</option>`).join("")}</select>
     <span class="rp-note" style="margin:0;">고른 달 기준으로 아래 숫자 · 그래프 · 등급 분포가 바뀌어요.</span>
   </div><div class="card-body">
@@ -1885,7 +1946,7 @@ function renderTeam() {
     ${monthChartSvg(monthly, ym)}
   </div></div>
 
-  <div class="card"><div class="card-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><span class="card-head-title">🌳 ${M}월 성장 점수 (100점 만점)</span>
+  <div class="card"><div class="card-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><span class="card-head-title has-tip" tabindex="0" data-tip="팀원마다 매달 100점 만점으로 계산하는 점수예요.&#10;NPS 30점 + 정기 QA 40점 + 월말 테스트 15점 + 민원 15점&#10;· NPS: 시트 '월별NPS'에 적은 점수를 구간표로 환산&#10;· 정기 QA: 그 달 정기 QA 점수를 구간표로 환산&#10;· 월말 테스트: 그 달 테스트 점수를 구간표로 환산&#10;· 민원: 15점에서 오안내·톤앤매너·팔로업 누락 1건당 1점 차감&#10;세 항목(NPS·정기 QA·월말 테스트)이 모두 있어야 합계가 나와요. 2027년 1월부터 계산해요.">🌳 ${M}월 성장 점수 (100점 만점) <i class="tip-i">?</i></span>
     <button class="btn-edit" onclick="reloadGrowth(this)">🔄 시트 다시 불러오기</button></div><div class="card-body">
     ${ym < GROWTH_START ? `<div class="history-empty">월별 성장 점수는 2027년 1월부터 계산돼요.</div>` : `
     <div class="tm-wrap"><table class="tm-table" style="min-width:0;">
@@ -1902,13 +1963,17 @@ function renderTeam() {
   </div></div>
 
   <div class="rp-grid">
-    <div class="card"><div class="card-head"><span class="card-head-title">🕸 팀 대항목 역량 분포 (${M}월 · 팀원별 QA 평균)</span></div><div class="card-body">
-      ${curCats ? `<div class="rp-lg">${prevCats ? `<span><i style="background:#B9D3E8"></i>${PM}월 팀 평균</span>` : ""}<span><i style="background:#3E749F"></i>${M}월 팀 평균</span></div>
-        ${radarSvg(prevCats, curCats)}
-        <div class="rp-note">${withM.length}명의 ${M}월 QA 기준${prevCats ? ` · 점선은 ${PM}월` : ""}${weakest ? ` · 가장 낮은 항목: <b>${esc(CAT_SHORT[weakest.c] || weakest.c)} ${weakest.v}%</b> (보수교육 주제로 참고하세요)` : ""}</div>`
-      : `<div class="history-empty">${M}월 QA 기록이 쌓이면 보여요.</div>`}
+    <div class="card"><div class="card-head" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span class="card-head-title has-tip" tabindex="0" data-tip="QA 기준표 7개 대항목별로 '받은 점수 ÷ 배점'을 %로 바꿔, 그 달 팀 전체 기록의 평균을 낸 거예요.&#10;연한 색(점선)은 지난달 평균이에요.">🕸 팀 대항목 역량 분포 (${M}월 · 모든 기록 평균) <i class="tip-i">?</i></span>
+      <span class="rp-vts">${["radar", "bar"].map(k => `<button type="button" class="rp-vt ${teamCatView === k ? "on" : ""}" onclick="teamCatView='${k}';renderTeam()">${k === "radar" ? "🕸 다각형" : "📊 막대"}</button>`).join("")}</span></div><div class="card-body">
+      ${!curCats ? `<div class="history-empty">${M}월 QA 기록이 쌓이면 보여요.</div>`
+        : teamCatView === "radar" ? `<div class="rp-lg">${prevCats ? `<span><i style="background:#B9D3E8"></i>${PM}월 팀 평균 (${prevRecs.length}건)</span>` : ""}<span><i style="background:#3E749F"></i>${M}월 팀 평균 (${curRecs.length}건)</span></div>${radarSvg(prevCats, curCats)}`
+        : `<table class="rp-table"><tr><th>대항목</th><th>${M}월</th><th></th><th>${PM}월 대비</th></tr>` + QA_CATS.map((c, i) => {
+            const f = prevCats ? prevCats[i] : null, l = curCats[i], d = f === null ? null : l - f;
+            return `<tr><td>${esc(CAT_SHORT[c] || c)}</td><td><b>${l}%</b></td><td><div class="rp-bar">${f !== null ? `<i style="width:${f}%;background:#D6E6F2;"></i>` : ""}<i style="width:${l}%;background:${l >= 80 ? "#3E749F" : "#F59E0B"};opacity:.85;"></i></div></td>
+              <td class="${d === null ? "" : d >= 0 ? "up" : "dn"}">${d === null ? "-" : (d >= 0 ? "+" : "") + d + "%p"}</td></tr>`; }).join("") + `</table>`}
+      ${curCats ? `<div class="rp-note">${M}월 팀 기록 ${curRecs.length}건 기준${weakest ? ` · 가장 낮은 항목: <b>${esc(CAT_SHORT[weakest.c] || weakest.c)} ${weakest.v}%</b> (보수교육 주제로 참고하세요)` : ""}</div>` : ""}
     </div></div>
-    <div class="card"><div class="card-head"><span class="card-head-title">🏅 등급 분포 (${M}월 QA)</span></div><div class="card-body">
+    <div class="card"><div class="card-head"><span class="card-head-title has-tip" tabindex="0" data-tip="QA 기준표 총점(100점)으로 나눈 등급이에요.&#10;90점 이상 최우수 · 70점 이상 우수 · 60점 이상 보통 · 60점 미만 미흡&#10;팀원별로 그 달 마지막 QA 기록(정기·비정기·민원·기타·보수교육)으로 정해요.">🏅 등급 분포 (${M}월 QA) <i class="tip-i">?</i></span></div><div class="card-body">
       ${withM.length ? gradeCnt.map(x => `<div class="tm-grade"><span class="badge" style="background:${x.s.bg};color:${x.s.color};min-width:52px;text-align:center;">${x.g}</span>
         <div class="tm-gbar"><i style="width:${x.n / maxG * 100}%;background:${x.s.color};"></i></div><b>${x.n}명</b>
         <span class="tm-gnames">${withM.filter(y => y.mGrade.label === x.g).map(y => esc(y.name)).join(", ")}</span></div>`).join("") : `<div class="history-empty">${M}월 QA 기록이 쌓이면 보여요.</div>`}
@@ -1992,8 +2057,41 @@ function renderMemberComments() {
     : `<div class="history-empty" style="padding:2rem 1rem;">${all.length ? "해당하는 의견이 없어요." : "아직 남긴 의견이 없어요."}</div>`);
 }
 
+/* ── 성장 히스토리: 월 · 기록 유형 · 날짜 순서 ── */
+let histMonth = "", histType = "전체", histDir = -1;
+const HIST_TYPES = ["정기 QA", "비정기 QA", "민원 코칭", "보수교육", "기타"];
+function monthRange() {          // 2026년 1월 ~ 2027년 12월 (이후 기록이 있으면 그 달까지)
+  const cur = curYm(), recMax = (allHistory || historyRowsCache || []).map(r => ymOf(r && r[2])).filter(x => /^\d{4}-\d{2}$/.test(x)).sort().pop() || cur;
+  const end = [cur, recMax, "2027-12"].sort().pop(), recMin = (allHistory || historyRowsCache || []).map(r => ymOf(r && r[2])).filter(x => /^\d{4}-\d{2}$/.test(x)).sort()[0] || cur;
+  const start = [recMin, "2026-01"].sort()[0];
+  return lastMonths(120, end).filter(m => m >= start && m <= end);
+}
+function applyHistFilter() {
+  const rows = historyRowsCache || []; if (!rows.length) return;
+  const months = monthRange();
+  if (!histMonth || (histMonth !== "all" && !months.includes(histMonth))) histMonth = rows.some(r => ymOf(r[2]) === curYm()) ? curYm() : ymOf(rows[0][2]) || curYm();
+  const cnt = m => rows.filter(r => m === "all" || ymOf(r[2]) === m).length;
+  document.getElementById("histFilterBar").innerHTML = `
+    <select class="tm-msel hf-sel" onchange="histMonth=this.value;applyHistFilter()"><option value="all" ${histMonth === "all" ? "selected" : ""}>전체 기간 (${rows.length})</option>${months.slice().reverse().map(m => `<option value="${m}" ${m === histMonth ? "selected" : ""}>${ymLabel(m)}${cnt(m) ? ` (${cnt(m)})` : ""}</option>`).join("")}</select>
+    <button type="button" class="hf-sort" onclick="histDir=-histDir;applyHistFilter()" title="날짜 순서 바꾸기">${histDir < 0 ? "📅 최신순 ▼" : "📅 오래된순 ▲"}</button>`;
+  const inMonth = rows.filter(r => histMonth === "all" || ymOf(r[2]) === histMonth);
+  document.getElementById("histTypeChips").innerHTML = ["전체", ...HIST_TYPES].map(t => { const n = t === "전체" ? inMonth.length : inMonth.filter(r => recType(r) === t).length;
+    return `<button type="button" class="cm-chip${histType === t ? " on" : ""}" onclick="histType='${t}';applyHistFilter()">${t} ${n}</button>`; }).join("");
+  const order = rows.map((r, i) => ({ r, i })).sort((a, b) => ((a.r[2] || "").localeCompare(b.r[2] || "")) * histDir || a.i - b.i);
+  const pos = {}; order.forEach((o, k) => pos[o.i] = k);
+  let shown = 0;
+  document.querySelectorAll("#historyList .hist-item-wrap").forEach((el, i) => {
+    const r = rows[i]; if (!r) return;
+    const ok = (histMonth === "all" || ymOf(r[2]) === histMonth) && (histType === "전체" || recType(r) === histType);
+    el.style.display = ok ? "" : "none"; el.style.order = pos[i]; if (ok) shown++;
+  });
+  const nm = document.getElementById("histNoMatch");
+  if (nm) { nm.classList.toggle("hidden", !!shown); nm.textContent = `${histMonth === "all" ? "" : ymLabel(histMonth) + "에 "}${histType === "전체" ? "" : histType + " "}기록이 없어요.`; }
+}
+
 function openRecord(date, item) {
   switchTab("history");
+  { const r0 = historyRowsCache.find(r => (r[2] || "") === date); if (r0) { if (histMonth !== "all" && ymOf(date) !== histMonth) histMonth = ymOf(date); if (histType !== "전체" && recType(r0) !== histType) histType = "전체"; applyHistFilter(); } }
   const idx = historyRowsCache.findIndex(r => (r[2] || "") === date);
   if (idx < 0) return;
   if (!document.getElementById("hdet-" + idx).classList.contains("open")) toggleHist(idx);
@@ -2156,13 +2254,15 @@ async function loadHistory() {
     renderReport();
 
     if (!rows.length) {
+      document.getElementById("histFilterBar").innerHTML = ""; document.getElementById("histTypeChips").innerHTML = "";
       list.innerHTML = `<div class="history-empty">아직 성장 기록이 없어요 😊${isAdmin() ? `<br><small style="color:#94a3b8;">'새 성장 기록 작성' 탭에서 첫 기록을 남겨보세요.</small>` : ""}</div>`;
       return;
     }
 
-    list.innerHTML = rows.map((r, idx) => histItemHtml(r, idx)).join("");
-    rows.forEach((r, idx) => { if (!recSimple(r)) coachRender("em" + idx, parseCoaching(r[COL_TOTAL + 1] || "")); lbRender(`em-goal-${idx}`, goalSplit(r[COL_GOAL])); });
+    list.innerHTML = rows.map((r, idx) => histItemHtml(r, idx)).join("") + `<div class="history-empty hidden" id="histNoMatch"></div>`;
+    rows.forEach((r, idx) => { if (!recSimple(r)) coachRender("em" + idx, parseCoaching(r[COL_TOTAL + 1] || "")); lbRender(`em-goal-${idx}`, goalSplit(r[COL_GOAL])); lbRender(`em-note-${idx}`, noteSplit(r[COL_TOTAL + 3])); });
     renderAllComments();
+    applyHistFilter();
 
   } catch(e) {
     console.error("loadHistory error:", e);
@@ -2204,7 +2304,7 @@ function histItemHtml(r, idx) {
   const writerOpts = opt(writerList, r[3] || "");
 
   return `
-    <div class="hist-item-wrap" data-date="${esc(r[2] || '')}" data-key="${esc(ukey)}">
+    <div class="hist-item-wrap" data-date="${esc(r[2] || '')}" data-type="${esc(type)}" data-key="${esc(ukey)}">
     <div class="hist-item">
       <div class="hist-header" onclick="toggleHist(${idx})">
         <div class="hist-left">
@@ -2234,7 +2334,7 @@ function histItemHtml(r, idx) {
                 <div class="fold-bar" style="margin-top:6px;justify-content:flex-end;"><button class="mini-btn" onclick="toggleEvidence(this, true)">근거 발화 모두 펼치기</button><button class="mini-btn" onclick="toggleEvidence(this, false)">모두 접기</button></div></div>`}
           ${coaching ? `<details class="detail-section sec-fold" open><summary class="detail-label">코칭 결과</summary>${coachingHtml(coaching, "app")}</details>` : ""}
           ${feedback ? `<div class="detail-section"><div class="detail-label">추후 피드백 예정</div><div class="detail-text" style="white-space:pre-wrap;">${esc(feedback)}</div></div>` : ""}
-          ${note ? `<div class="detail-section"><div class="detail-label">비고</div><div class="detail-text" style="white-space:pre-wrap;">${esc(note)}</div></div>` : ""}
+          ${note ? `<div class="detail-section"><div class="detail-label">비고</div>${noteViewHtml(note)}</div>` : ""}
           <div class="detail-section cm-wrap" id="cm-${idx}"></div>
           <div style="text-align:center;margin-top:10px;"><button class="mini-btn" onclick="foldHist(${idx})">▲ 이 기록 접기</button></div>
         </div>
@@ -2276,8 +2376,7 @@ function histItemHtml(r, idx) {
             <div class="field">${goalEditorHtml(`em-goal-${idx}`, `em-gstate-${idx}`, gstate, "예: " + (TITLE_GUIDE[type] || TITLE_GUIDE["정기 QA"])[1])}</div>
             ${feedback ? `<div class="field"><label>추후 피드백 예정 (예전 기록)</label>
               <textarea class="text-area" id="em-feedback-${idx}" oninput="autoGrow(this)">${esc(feedback)}</textarea></div>` : ""}
-            <div class="field"><label>비고</label>
-              <textarea class="text-area" id="em-note-${idx}" oninput="autoGrow(this)" placeholder="기타 메모사항">${esc(note)}</textarea></div>
+            <div class="field"><label>비고</label>${noteEditorHtml(`em-note-${idx}`)}</div>
           </div>
         </div>
       </div>
@@ -2497,7 +2596,7 @@ async function saveRecord() {
     totalScore: simple ? simpleTotal : QA_ITEMS.reduce((s, item, i) => s + (Number(document.getElementById(`qa-score-${i}`)?.value) || 0), 0),
     coaching:   simple ? "" : getCoachingText(),
     feedback:   "",
-    note:       document.getElementById("f-note").value
+    note:       noteJoin(lbGet("f-note"))
   };
 
   try {
@@ -2668,9 +2767,7 @@ function renderReport() {
     <button class="btn-edit" onclick="downloadReportPdf(this)">📘 성장 리포트 PDF 저장</button></div>@@KPIS@@`;
 
   // ── 월 선택 (리포트 전체 그래프 기준) ──
-  const months = (() => { const cur = curYm(), first = all.map(r => ymOf(r[2])).filter(x => /^\d{4}-\d{2}$/.test(x)).sort()[0] || cur;
-    const end = all.map(r => ymOf(r[2])).sort().pop() > cur ? all.map(r => ymOf(r[2])).sort().pop() : cur;
-    return lastMonths(48, end).filter(m => m >= first && m <= end); })();
+  const months = monthRange();
   if (!reportMonth || !months.includes(reportMonth)) { const lastRec = ymOf(all[all.length - 1][2]); reportMonth = months.includes(curYm()) && all.some(r => ymOf(r[2]) === curYm()) ? curYm() : (months.includes(lastRec) ? lastRec : months[months.length - 1]); }
   const RM = reportMonth, PM = lastMonths(2, RM)[0], mLbl = ym => `${+ym.slice(5)}월`;
   const inM = ym => all.filter(r => ymOf(r[2]) === ym);
@@ -2720,16 +2817,15 @@ function renderReport() {
   const rep = QA_ITEMS.map((q, i) => {
     const marks = recent.map(r => recQa(r)[i].score < q.max);
     return { q, marks, cnt: marks.filter(Boolean).length };
-  }).filter(x => x.cnt >= 2).sort((a, b) => b.cnt - a.cnt).slice(0, 6);
+  }).filter(x => x.cnt >= 1).sort((a, b) => b.cnt - a.cnt || QA_ITEMS.indexOf(a.q) - QA_ITEMS.indexOf(b.q));
   const repHtml = !recent.length ? `<div class="history-empty">${mLbl(RM)}에 QA 점수가 있는 기록이 없어요.</div>`
-    : recent.length < 2 ? `<div class="history-empty" style="padding:2rem 1rem;">${mLbl(RM)} 기록이 1건이라 반복 여부를 아직 볼 수 없어요.<br><small style="color:#94a3b8;">같은 달에 기록이 2건 이상 쌓이면 보여요.</small></div>`
-    : !rep.length ? `<div class="history-empty" style="padding:2rem 1rem;">${mLbl(RM)} 기록 ${recent.length}건 중 2번 이상 감점된 항목이 없어요 👏</div>`
+    : !rep.length ? `<div class="history-empty" style="padding:2rem 1rem;">${mLbl(RM)} 기록 ${recent.length}건 모두 감점 항목이 없어요 👏</div>`
     : `<ul class="rp-rep">${rep.map(x => {
         const fixed = x.marks.length >= 2 && !x.marks[x.marks.length - 1] && !x.marks[x.marks.length - 2];
         return `<li><b>${esc(x.q.name)}</b><span class="rp-dots">${x.marks.map(m => `<span style="background:${m ? "#F87171" : "#34D399"}">${m ? "−" : "✓"}</span>`).join("")}</span>
-          <span class="rp-state ${fixed ? "up" : "dn"}">${fixed ? "개선됨" : x.cnt >= 3 ? "집중 필요" : "관리 필요"}</span></li>`;
+          <span class="rp-cnt">${x.cnt}건</span><span class="rp-state ${x.cnt >= 3 ? "dn" : fixed ? "up" : x.cnt >= 2 ? "dn" : "mid"}">${x.cnt >= 3 ? "집중 필요" : fixed ? "개선됨" : x.cnt >= 2 ? "관리 필요" : "1회 감점"}</span></li>`;
       }).join("")}</ul>
-      <div class="rp-note">칸 = ${mLbl(RM)} 기록 (${recent.map(r => `${shortDate(r[2])} ${recType(r)}`).join(" → ")}) · <span style="color:#F87171;">■</span> 감점 <span style="color:#34D399;">■</span> 만점 · 3회 이상 감점된 항목은 다음 코칭 목표로 추천해요</div>`;
+      <div class="rp-note">칸 = ${mLbl(RM)} 기록 (${recent.map(r => `${shortDate(r[2])} ${recType(r)}`).join(" → ")}) · <span style="color:#F87171;">■</span> 감점 <span style="color:#34D399;">■</span> 만점 · 'N건' = 그 달 기록 중 감점된 횟수 · 3건 이상은 다음 코칭 목표로 추천해요</div>`;
 
   html += `<div class="rp-grid">
     <div class="card"><div class="card-head" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span class="card-head-title">🕸️ 7개 대항목 역량 (${mLbl(RM)} · 모든 기록 평균)</span>
@@ -2737,7 +2833,7 @@ function renderReport() {
       ${catView}
       ${curCats ? `<div class="rp-note">${mLbl(RM)} 기록 ${curList.length}건 (${typeCnt(curList)}) 의 대항목별 배점 대비 % 평균이에요.</div>` : ""}
     </div></div>
-    <div class="card"><div class="card-head"><span class="card-head-title">🔁 반복 보완 항목 (${mLbl(RM)} · 기록 ${recent.length}건)</span></div><div class="card-body">${repHtml}</div></div>
+    <div class="card"><div class="card-head"><span class="card-head-title">🔁 반복 보완 항목 (${mLbl(RM)} · 기록 ${recent.length}건 · 감점 항목 ${rep.length}개)</span></div><div class="card-body">${repHtml}</div></div>
   </div>
   <div class="rp-grid" style="grid-template-columns:1fr;margin-top:12px;">
     <div class="card"><div class="card-head"><span class="card-head-title">📈 성장 점수 추이 (${ymLabel(RM)} · 일별)</span></div><div class="card-body">
@@ -2750,14 +2846,31 @@ function renderReport() {
 
 /* ── 유틸 ── */
 
+/* QA 대항목 접기 — 접은 상태는 이 브라우저에 기억해요 (다른 화면에 갔다 와도 그대로) */
+const QA_CATS_ALL = [...new Set(QA_ITEMS.map(q => q.cat))];
+function qaFoldGet() { try { return JSON.parse(localStorage.getItem("cx_qa_fold") || "[]"); } catch (_) { return []; } }
+function qaFoldToggle(btn) {
+  const box = btn.closest(".qa-cat"), cat = box.dataset.cat, f = qaFoldGet().filter(x => x !== cat);
+  if (box.classList.toggle("folded")) f.push(cat);
+  try { localStorage.setItem("cx_qa_fold", JSON.stringify(f)); } catch (_) {}
+}
+function qaCatSums() {
+  QA_CATS_ALL.forEach((cat, k) => {
+    const el = document.getElementById(`qa-cat-sum-${k}`); if (!el) return;
+    let got = 0, max = 0, ded = 0;
+    QA_ITEMS.forEach((q, i) => { if (q.cat !== cat) return; const v = Number(document.getElementById(`qa-score-${i}`)?.value); got += isNaN(v) ? q.max : v; max += q.max; if (!isNaN(v) && v < q.max) ded++; });
+    el.innerHTML = ded ? `<span class="qcs-ded">감점 ${ded}개 · ${got}/${max}</span>` : `<span class="qcs-ok">만점 ${got}/${max}</span>`;
+  });
+}
 function buildQaBody() {
   let html = "";
   let lastCat = null;
   QA_ITEMS.forEach((item, i) => {
     if (item.cat !== lastCat) {
-      if (lastCat !== null) html += `</div>`;
+      if (lastCat !== null) html += `</div></div>`;
       const catMax = QA_ITEMS.filter(x => x.cat === item.cat).reduce((s, x) => s + x.max, 0);
-      html += `<div class="qa-cat"><div class="qa-cat-head"><span>${item.cat}</span><span class="qa-cat-max">${catMax}점</span></div>`;
+      const folded = qaFoldGet().includes(item.cat);
+      html += `<div class="qa-cat${folded ? " folded" : ""}" data-cat="${esc(item.cat)}"><button type="button" class="qa-cat-head" onclick="qaFoldToggle(this)"><span class="qa-cat-chev">▾</span><span class="qa-cat-name">${item.cat}</span><span class="qa-cat-sum" id="qa-cat-sum-${QA_CATS_ALL.indexOf(item.cat)}"></span><span class="qa-cat-max">${catMax}점</span></button><div class="qa-cat-body">`;
       lastCat = item.cat;
     }
     html += `
@@ -2773,7 +2886,7 @@ function buildQaBody() {
         <textarea class="qa-memo hidden" id="qa-memo-${i}" rows="2" placeholder="감점 사유 · 통화 구간 · 근거 발화" oninput="autoGrow(this)" onfocus="setCiteTarget(${i})"></textarea>
       </div>`;
   });
-  html += `</div>`;
+  html += `</div></div>`;
   document.getElementById("qaBody").innerHTML = html;
   ensureCoachEditor();
   updateQaTotal();
@@ -3275,27 +3388,42 @@ function lbSecHtml(id, icon, title, ph, extra) {
     <div class="lb-b"><div class="lb-list" id="${id}" data-ph="${esc(ph)}"></div>
     <button type="button" class="mini-btn lb-add" onclick="lbAdd('${id}')">＋ 항목 추가</button>${extra || ""}</div></div>`;
 }
-function lbRowHtml(i, v, ph) {
-  return `<div class="lb-row"><span class="cc-sn">${i + 1}</span><textarea class="cc-ta" rows="1" oninput="autoGrow(this)" placeholder="${esc(ph)}">${esc(v || "")}</textarea>${i ? `<button type="button" class="cc-x" title="이 칸 지우기" onclick="lbRemove(this)">✕</button>` : `<span class="lb-sp"></span>`}</div>`;
+function lbRowHtml(i, v, ph, lbl) {
+  return `<div class="lb-row">${lbl ? `<span class="lb-tag">${lbl}${i + 1}</span>` : `<span class="cc-sn">${i + 1}</span>`}<textarea class="cc-ta" rows="1" oninput="autoGrow(this)" placeholder="${esc(ph)}">${esc(v || "")}</textarea>${i ? `<button type="button" class="cc-x" title="이 칸 지우기" onclick="lbRemove(this)">✕</button>` : `<span class="lb-sp"></span>`}</div>`;
 }
 function lbRender(id, vals) {
   const el = document.getElementById(id); if (!el) return;
   const v = (vals || []).filter(x => String(x).trim()); if (!v.length) v.push("");
-  el.innerHTML = v.map((x, i) => lbRowHtml(i, x, el.dataset.ph)).join("");
+  el.innerHTML = v.map((x, i) => lbRowHtml(i, x, el.dataset.ph, el.dataset.lbl)).join("");
   el.querySelectorAll("textarea").forEach(autoGrow);
 }
 function lbAdd(id) {
   const el = document.getElementById(id); if (!el) return;
-  el.insertAdjacentHTML("beforeend", lbRowHtml(el.children.length, "", el.dataset.ph));
+  el.insertAdjacentHTML("beforeend", lbRowHtml(el.children.length, "", el.dataset.ph, el.dataset.lbl));
   el.lastElementChild.querySelector("textarea").focus();
 }
 function lbRemove(btn) {
   const el = btn.closest(".lb-list"); btn.closest(".lb-row").remove();
-  [...el.children].forEach((row, i) => { row.querySelector(".cc-sn").textContent = i + 1; });
+  [...el.children].forEach((row, i) => { const n = row.querySelector(".cc-sn, .lb-tag"); n.textContent = (el.dataset.lbl || "") + (i + 1); });
 }
 function lbGet(id) {
   const el = document.getElementById(id); if (!el) return [];
-  return [...el.querySelectorAll("textarea")].map(t => t.value.replace(/^\s*[-•·]\s*/, "").trim()).filter(Boolean);
+  return [...el.querySelectorAll("textarea")].map(t => el.dataset.lbl ? t.value.trim() : t.value.replace(/^\s*[-•·]\s*/, "").trim()).filter(Boolean);
+}
+/* 비고: 메모1 · 메모2 … (여러 개면 시트에 [메모1] [메모2] 로 나눠 저장, 1개면 그대로) */
+function noteEditorHtml(id) {
+  return `<div class="lb-sec"><div class="lb-b"><div class="lb-list" id="${id}" data-ph="메모 내용" data-lbl="메모"></div>
+    <button type="button" class="mini-btn lb-add" onclick="lbAdd('${id}')">＋ 메모 추가</button></div></div>`;
+}
+function noteSplit(t) {
+  t = String(t || "").replace(/\r/g, "");
+  if (!/^\[메모\d+\]/m.test(t)) return t.trim() ? [t.trim()] : [];
+  return t.split(/^\[메모\d+\]\s?/m).map(x => x.trim()).filter(Boolean);
+}
+function noteJoin(list) { return list.length <= 1 ? (list[0] || "") : list.map((x, i) => `[메모${i + 1}] ${x}`).join("\n"); }
+function noteViewHtml(t) {
+  const L = noteSplit(t);
+  return L.map((x, i) => `<div class="nv-row">${L.length > 1 ? `<span class="lb-tag">메모${i + 1}</span>` : ""}<div class="detail-text" style="white-space:pre-wrap;flex:1;">${esc(x)}</div></div>`).join("");
 }
 /* 다음 상담 목표 + 목표 상태 (작성 폼 · 수정 폼 공용) */
 function goalEditorHtml(listId, stateId, gstate, ph) {
@@ -3400,6 +3528,8 @@ function coachRemove(btn, p) {
 function ensureCoachEditor() {
   const box = document.getElementById("coachEditor");
   if (box && !document.getElementById("f-good")) { box.innerHTML = coachEditorHtml("f"); coachRender("f", { good: [], bad: [], items: [], free: "" }); }
+  const nb = document.getElementById("noteEditor");
+  if (nb && !document.getElementById("f-note")) { nb.innerHTML = noteEditorHtml("f-note"); lbRender("f-note", []); }
   const gb = document.getElementById("goalEditor");
   if (gb && !document.getElementById("f-goal")) { gb.innerHTML = goalEditorHtml("f-goal", "f-goalState", "진행 중"); lbRender("f-goal", []); }
 }
@@ -3569,6 +3699,7 @@ function clearStt() {
 }
 
 function updateQaTotal() {
+  try { qaCatSums(); } catch (_) {}
   let total = 0;
   QA_ITEMS.forEach((item, i) => {
     const sel = document.getElementById(`qa-score-${i}`);
@@ -3593,26 +3724,6 @@ document.addEventListener("change", function(e) {
   }
 });
 
-function applyDateFilter() {
-  const d = document.getElementById("histDateFilter").value;
-  const badge = document.getElementById("filterBadge");
-  if (d) {
-    badge.style.display = "flex";
-    document.getElementById("filterLabel").textContent = d;
-    const allItems = document.querySelectorAll(".hist-item-wrap");
-    allItems.forEach(el => {
-      el.style.display = el.dataset.date === d ? "block" : "none";
-    });
-  } else {
-    clearDateFilter();
-  }
-}
-
-function clearDateFilter() {
-  document.getElementById("histDateFilter").value = "";
-  document.getElementById("filterBadge").style.display = "none";
-  document.querySelectorAll(".hist-item-wrap").forEach(el => { el.style.display = "block"; });
-}
 
 /* 이전 기록 → 새 기록으로 불러오기 */
 function fillPrevRecordSelect() {
@@ -3640,7 +3751,7 @@ function loadFromRecord() {
   setCoachingText(r[base + 1] || "");
   const fb = document.getElementById("f-feedback"), nt = document.getElementById("f-note"), mo = document.getElementById("f-monitor");
   if (fb) fb.value = r[base + 2] || "";
-  if (nt) nt.value = r[base + 3] || "";
+  if (nt) lbRender("f-note", noteSplit(r[base + 3]));
   if (mo && !mo.value && ADMINS.includes(r[3])) mo.value = r[3];
   document.querySelectorAll("#tab-new textarea").forEach(autoGrow);
   showToast("📋 불러왔어요. 작성 일자는 새로 지정해주세요. (같은 날짜면 기존 기록을 덮어써요)", false);
@@ -3762,7 +3873,7 @@ async function saveEditMode(idx) {
     complaint: document.getElementById(`em-ctype-${idx}`) ? document.getElementById(`em-ctype-${idx}`).value : "",
     qa, totalScore, coaching,
     feedback:  document.getElementById(`em-feedback-${idx}`) ? document.getElementById(`em-feedback-${idx}`).value : "",
-    note:      document.getElementById(`em-note-${idx}`).value
+    note:      noteJoin(lbGet(`em-note-${idx}`))
   };
 
   try {
@@ -3837,7 +3948,7 @@ function buildReportBlocks(r, member) {
 
   coachingBlocks(coaching, "pdf").forEach(h => blocks.push({ type: "html", html: `<div style="margin-top:14px;">${h}</div>` }));
   const sec = (label, v) => v ? { type: "html", html: `<div style="margin:6px 0 14px;"><div style="font-size:11px;font-weight:700;color:#64748B;margin-bottom:6px;">${label}</div><div style="font-size:13px;white-space:pre-wrap;">${esc(v)}</div></div>` } : null;
-  [sec("추후 피드백 예정", feedback), sec("비고", note)].filter(Boolean).forEach(b => blocks.push(b));
+  [sec("추후 피드백 예정", feedback), sec("비고", noteSplit(note).map((x, i, L) => (L.length > 1 ? `메모${i + 1}  ` : "") + x).join("\n\n"))].filter(Boolean).forEach(b => blocks.push(b));
   return blocks;
 }
 
@@ -4057,9 +4168,7 @@ function resetForm() {
   buildQaBody();
   clearStt();
   setCoachingText("");
-  ["f-note"].forEach(id => {
-    const el = document.getElementById(id); if (el) el.value = "";
-  });
+  lbRender("f-note", []);
 }
 
 function switchTab(id) {
@@ -4148,7 +4257,7 @@ function saveDraft() {
     simpleTotal: document.getElementById("f-simpleTotal")?.value || "",
     monitor:  document.getElementById("f-monitor")?.value || "",
     coaching: getCoachingText(),
-    note:     document.getElementById("f-note")?.value || "",
+    note:     noteJoin(lbGet("f-note")),
     savedAt:  new Date().toLocaleString("ko-KR")
   }, captureFormState());
   const drafts = getDrafts();
@@ -4189,8 +4298,7 @@ async function loadDraftById(id) {
   const hasQa = Array.isArray(d.qa);
   if (hasQa) restoreFormState(d);
   setCoachingText(d.coaching || "");
-  const nt = document.getElementById("f-note");
-  nt.value = d.note || ""; autoGrow(nt);
+  lbRender("f-note", noteSplit(d.note));
   toggleDraftSidebar(false);
   showToast(hasQa ? "📋 임시저장 내용을 불러왔어요!" : "📋 불러왔어요. (예전 임시저장이라 점수·녹취는 저장돼 있지 않아요)", false);
 }
